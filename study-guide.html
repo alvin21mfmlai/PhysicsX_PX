@@ -52,7 +52,7 @@ mark { background: var(--mark); color: inherit; }
 </style></head>
 <body><button class="menu" id="menu">Contents</button>
 <div class="layout"><aside><input id="filter" type="search" placeholder="Filter the contents…" aria-label="Filter the contents">
-<a class='h1' href='#technical-study-guide-mesh-data-machine-learning-fastapi-mlops-deploying-ml-models'>Technical study guide: mesh data, machine learning, FastAPI, MLOps, deploying ML models</a><a class='h1' href='#part-1-mesh-data'>Part 1. Mesh data</a><a class='h2' href='#11-what-a-mesh-is-made-of'>1.1 What a mesh is made of</a><a class='h2' href='#12-file-formats'>1.2 File formats</a><a class='h2' href='#13-identify-the-type-of-a-mesh-eight-questions'>1.3 Identify the type of a mesh: eight questions</a><a class='h2' href='#14-geometry-from-a-mesh'>1.4 Geometry from a mesh</a><a class='h2' href='#15-data-on-a-mesh-point-data-and-cell-data'>1.5 Data on a mesh: point data and cell data</a><a class='h2' href='#16-a-wing-on-a-mesh'>1.6 A wing on a mesh</a><a class='h2' href='#17-from-a-mesh-to-model-input'>1.7 From a mesh to model input</a><a class='h2' href='#18-size-and-speed'>1.8 Size and speed</a><a class='h2' href='#19-the-traps-in-one-list'>1.9 The traps, in one list</a><a class='h2' href='#say-it-in-one-minute-mesh-data'>Say it in one minute: mesh data</a><a class='h1' href='#part-2-machine-learning'>Part 2. Machine learning</a><a class='h2' href='#21-the-pipeline-and-the-reason-for-each-step'>2.1 The pipeline, and the reason for each step</a><a class='h2' href='#22-validation-how-to-split'>2.2 Validation: how to split</a><a class='h2' href='#23-model-families-what-each-is-when-to-use-it'>2.3 Model families: what each is, when to use it</a><a class='h2' href='#24-metrics'>2.4 Metrics</a><a class='h2' href='#25-features-for-physical-data'>2.5 Features for physical data</a><a class='h2' href='#26-uncertainty'>2.6 Uncertainty</a><a class='h2' href='#27-deep-learning-on-geometry-what-to-know-at-interview-depth'>2.7 Deep learning on geometry: what to know at interview depth</a><a class='h2' href='#28-when-a-model-is-good-in-the-test-and-bad-in-use'>2.8 When a model is good in the test and bad in use</a><a class='h2' href='#29-how-do-you-interpret-or-evaluate-the-modelling-result'>2.9 "How do you interpret or evaluate the modelling result?"</a><a class='h2' href='#say-it-in-one-minute-machine-learning'>Say it in one minute: machine learning</a><a class='h1' href='#part-3-fastapi'>Part 3. FastAPI</a><a class='h2' href='#31-the-mental-model'>3.1 The mental model</a><a class='h2' href='#32-the-smallest-useful-service'>3.2 The smallest useful service</a><a class='h2' href='#33-where-input-comes-from'>3.3 Where input comes from</a><a class='h2' href='#34-pydantic-describing-and-checking-data'>3.4 Pydantic: describing and checking data</a><a class='h2' href='#35-status-codes-and-errors'>3.5 Status codes and errors</a><a class='h2' href='#36-def-or-async-def'>3.6 def or async def</a><a class='h2' href='#37-lifespan-load-the-model-once'>3.7 Lifespan: load the model once</a><a class='h2' href='#38-dependencies'>3.8 Dependencies</a><a class='h2' href='#39-routers-and-versions'>3.9 Routers and versions</a><a class='h2' href='#310-middleware'>3.10 Middleware</a><a class='h2' href='#311-long-jobs-background-tasks-and-queues'>3.11 Long jobs: background tasks and queues</a><a class='h2' href='#312-files-in-and-out'>3.12 Files in and out</a><a class='h2' href='#313-testing'>3.13 Testing</a><a class='h2' href='#314-running-it-for-real'>3.14 Running it for real</a><a class='h2' href='#315-making-it-fast-enough'>3.15 Making it fast enough</a><a class='h2' href='#316-security-checklist'>3.16 Security checklist</a><a class='h2' href='#317-fastapi-and-flask-in-three-sentences'>3.17 FastAPI and Flask, in three sentences</a><a class='h2' href='#say-it-in-one-minute-fastapi'>Say it in one minute: FastAPI</a><a class='h1' href='#part-4-mlops'>Part 4. MLOps</a><a class='h2' href='#41-what-it-is-and-why-it-exists'>4.1 What it is and why it exists</a><a class='h2' href='#42-three-levels-of-maturity'>4.2 Three levels of maturity</a><a class='h2' href='#43-what-gets-versioned'>4.3 What gets versioned</a><a class='h2' href='#44-pipelines'>4.4 Pipelines</a><a class='h2' href='#45-testing-an-ml-system'>4.5 Testing an ML system</a><a class='h2' href='#46-monitoring'>4.6 Monitoring</a><a class='h2' href='#47-releasing-a-new-model-safely'>4.7 Releasing a new model safely</a><a class='h2' href='#48-reproducibility'>4.8 Reproducibility</a><a class='h2' href='#49-mlops-for-simulation-data-and-physics-models'>4.9 MLOps for simulation data and physics models</a><a class='h2' href='#say-it-in-one-minute-mlops'>Say it in one minute: MLOps</a><a class='h1' href='#part-5-deploying-ml-models'>Part 5. Deploying ML models</a><a class='h2' href='#51-five-ways-to-serve-a-model'>5.1 Five ways to serve a model</a><a class='h2' href='#52-from-notebook-to-service-step-by-step'>5.2 From notebook to service, step by step</a><a class='h2' href='#53-packaging-the-model'>5.3 Packaging the model</a><a class='h2' href='#54-containers-and-kubernetes-in-plain-words'>5.4 Containers and Kubernetes, in plain words</a><a class='h2' href='#55-scaling-and-performance'>5.5 Scaling and performance</a><a class='h2' href='#56-reliability'>5.6 Reliability</a><a class='h2' href='#57-rollout-and-rollback'>5.7 Rollout and rollback</a><a class='h2' href='#58-what-to-observe'>5.8 What to observe</a><a class='h2' href='#59-security-and-where-the-model-runs'>5.9 Security and where the model runs</a><a class='h2' href='#510-cost'>5.10 Cost</a><a class='h2' href='#511-a-worked-design-serve-a-wing-surrogate-that-takes-a-mesh'>5.11 A worked design: "serve a wing surrogate that takes a mesh"</a><a class='h2' href='#say-it-in-one-minute-deploying-ml-models'>Say it in one minute: deploying ML models</a><a class='h1' href='#part-6-linking-the-questions-to-your-own-work-alf-and-the-water-network-digital-twin'>Part 6. Linking the questions to your own work: ALF and the water-network digital twin</a><a class='h2' href='#61-why-this-part-matters'>6.1 Why this part matters</a><a class='h2' href='#62-the-public-facts-about-alf'>6.2 The public facts about ALF</a><a class='h2' href='#63-the-same-ideas-in-three-vocabularies'>6.3 The same ideas in three vocabularies</a><a class='h2' href='#64-five-stories-to-prepare'>6.4 Five stories to prepare</a><a class='h2' href='#65-follow-up-questions-to-expect-and-what-a-good-answer-contains'>6.5 Follow-up questions to expect, and what a good answer contains</a><a class='h2' href='#66-bridge-sentences-ready-to-use'>6.6 Bridge sentences, ready to use</a><a class='h2' href='#67-cautions'>6.7 Cautions</a><a class='h2' href='#68-fill-in-sheet'>6.8 Fill-in sheet</a><a class='h1' href='#part-7-review-sheets-for-the-last-evening'>Part 7. Review sheets for the last evening</a><a class='h2' href='#mesh-data-ten-lines'>Mesh data: ten lines</a><a class='h2' href='#machine-learning-ten-lines'>Machine learning: ten lines</a><a class='h2' href='#fastapi-ten-lines'>FastAPI: ten lines</a><a class='h2' href='#mlops-ten-lines'>MLOps: ten lines</a><a class='h2' href='#deploying-ml-models-ten-lines'>Deploying ML models: ten lines</a><a class='h2' href='#your-own-numbers-to-quote-without-looking'>Your own numbers, to quote without looking</a><a class='h2' href='#sentences-for-moments-when-you-are-stuck'>Sentences for moments when you are stuck</a><a class='h2' href='#before-the-session'>Before the session</a></aside>
+<a class='h1' href='#technical-study-guide-mesh-data-machine-learning-fastapi-mlops-deploying-ml-models'>Technical study guide: mesh data, machine learning, FastAPI, MLOps, deploying ML models</a><a class='h1' href='#part-1-mesh-data'>Part 1. Mesh data</a><a class='h2' href='#11-what-a-mesh-is-made-of'>1.1 What a mesh is made of</a><a class='h2' href='#12-file-formats'>1.2 File formats</a><a class='h2' href='#13-identify-the-type-of-a-mesh-eight-questions'>1.3 Identify the type of a mesh: eight questions</a><a class='h2' href='#14-geometry-from-a-mesh'>1.4 Geometry from a mesh</a><a class='h2' href='#15-data-on-a-mesh-point-data-and-cell-data'>1.5 Data on a mesh: point data and cell data</a><a class='h2' href='#16-a-wing-on-a-mesh'>1.6 A wing on a mesh</a><a class='h2' href='#17-from-a-mesh-to-model-input'>1.7 From a mesh to model input</a><a class='h2' href='#18-size-and-speed'>1.8 Size and speed</a><a class='h2' href='#19-the-traps-in-one-list'>1.9 The traps, in one list</a><a class='h2' href='#say-it-in-one-minute-mesh-data'>Say it in one minute: mesh data</a><a class='h1' href='#part-2-machine-learning'>Part 2. Machine learning</a><a class='h2' href='#21-the-pipeline-and-the-reason-for-each-step'>2.1 The pipeline, and the reason for each step</a><a class='h2' href='#22-validation-how-to-split'>2.2 Validation: how to split</a><a class='h2' href='#23-model-families-what-each-is-when-to-use-it'>2.3 Model families: what each is, when to use it</a><a class='h2' href='#24-metrics'>2.4 Metrics</a><a class='h2' href='#25-features-for-physical-data'>2.5 Features for physical data</a><a class='h2' href='#26-uncertainty'>2.6 Uncertainty</a><a class='h2' href='#27-deep-learning-on-geometry-what-to-know-at-interview-depth'>2.7 Deep learning on geometry: what to know at interview depth</a><a class='h2' href='#28-when-a-model-is-good-in-the-test-and-bad-in-use'>2.8 When a model is good in the test and bad in use</a><a class='h2' href='#29-how-do-you-interpret-or-evaluate-the-modelling-result'>2.9 "How do you interpret or evaluate the modelling result?"</a><a class='h2' href='#say-it-in-one-minute-machine-learning'>Say it in one minute: machine learning</a><a class='h1' href='#part-3-fastapi'>Part 3. FastAPI</a><a class='h2' href='#31-the-mental-model'>3.1 The mental model</a><a class='h2' href='#32-the-smallest-useful-service'>3.2 The smallest useful service</a><a class='h2' href='#33-where-input-comes-from'>3.3 Where input comes from</a><a class='h2' href='#34-pydantic-describing-and-checking-data'>3.4 Pydantic: describing and checking data</a><a class='h2' href='#35-status-codes-and-errors'>3.5 Status codes and errors</a><a class='h2' href='#36-def-or-async-def'>3.6 def or async def</a><a class='h2' href='#37-lifespan-load-the-model-once'>3.7 Lifespan: load the model once</a><a class='h2' href='#38-dependencies'>3.8 Dependencies</a><a class='h2' href='#39-routers-and-versions'>3.9 Routers and versions</a><a class='h2' href='#310-middleware'>3.10 Middleware</a><a class='h2' href='#311-long-jobs-background-tasks-and-queues'>3.11 Long jobs: background tasks and queues</a><a class='h2' href='#312-files-in-and-out'>3.12 Files in and out</a><a class='h2' href='#313-testing'>3.13 Testing</a><a class='h2' href='#314-running-it-for-real'>3.14 Running it for real</a><a class='h2' href='#315-making-it-fast-enough'>3.15 Making it fast enough</a><a class='h2' href='#316-security-checklist'>3.16 Security checklist</a><a class='h2' href='#317-fastapi-and-flask-in-three-sentences'>3.17 FastAPI and Flask, in three sentences</a><a class='h2' href='#say-it-in-one-minute-fastapi'>Say it in one minute: FastAPI</a><a class='h1' href='#part-4-mlops'>Part 4. MLOps</a><a class='h2' href='#41-what-it-is-and-why-it-exists'>4.1 What it is and why it exists</a><a class='h2' href='#42-three-levels-of-maturity'>4.2 Three levels of maturity</a><a class='h2' href='#43-what-gets-versioned'>4.3 What gets versioned</a><a class='h2' href='#44-pipelines'>4.4 Pipelines</a><a class='h2' href='#45-testing-an-ml-system'>4.5 Testing an ML system</a><a class='h2' href='#46-monitoring'>4.6 Monitoring</a><a class='h2' href='#47-releasing-a-new-model-safely'>4.7 Releasing a new model safely</a><a class='h2' href='#48-reproducibility'>4.8 Reproducibility</a><a class='h2' href='#49-mlops-for-simulation-data-and-physics-models'>4.9 MLOps for simulation data and physics models</a><a class='h2' href='#say-it-in-one-minute-mlops'>Say it in one minute: MLOps</a><a class='h1' href='#part-5-deploying-ml-models'>Part 5. Deploying ML models</a><a class='h2' href='#51-five-ways-to-serve-a-model'>5.1 Five ways to serve a model</a><a class='h2' href='#52-from-notebook-to-service-step-by-step'>5.2 From notebook to service, step by step</a><a class='h2' href='#53-packaging-the-model'>5.3 Packaging the model</a><a class='h2' href='#54-containers-and-kubernetes-in-plain-words'>5.4 Containers and Kubernetes, in plain words</a><a class='h2' href='#55-scaling-and-performance'>5.5 Scaling and performance</a><a class='h2' href='#56-reliability'>5.6 Reliability</a><a class='h2' href='#57-rollout-and-rollback'>5.7 Rollout and rollback</a><a class='h2' href='#58-what-to-observe'>5.8 What to observe</a><a class='h2' href='#59-security-and-where-the-model-runs'>5.9 Security and where the model runs</a><a class='h2' href='#510-cost'>5.10 Cost</a><a class='h2' href='#511-a-worked-design-serve-a-wing-surrogate-that-takes-a-mesh'>5.11 A worked design: "serve a wing surrogate that takes a mesh"</a><a class='h2' href='#say-it-in-one-minute-deploying-ml-models'>Say it in one minute: deploying ML models</a><a class='h1' href='#part-6-your-alf-work-as-the-case-study-for-mlops-fastapi-and-deployment'>Part 6. Your ALF work as the case study for MLOps, FastAPI and deployment</a><a class='h2' href='#61-how-to-use-this-part'>6.1 How to use this part</a><a class='h2' href='#62-what-is-public-about-alf'>6.2 What is public about ALF</a><a class='h2' href='#63-alf-as-an-ml-system-stage-by-stage'>6.3 ALF as an ML system, stage by stage</a><a class='h2' href='#64-alf-through-the-mlops-lens'>6.4 ALF through the MLOps lens</a><a class='h2' href='#65-alf-through-the-fastapi-lens'>6.5 ALF through the FastAPI lens</a><a class='h2' href='#66-alf-through-the-deployment-lens'>6.6 ALF through the deployment lens</a><a class='h2' href='#67-ten-draft-stories'>6.7 Ten draft stories</a><a class='h2' href='#68-questions-to-expect-with-draft-answers'>6.8 Questions to expect, with draft answers</a><a class='h2' href='#69-bridge-sentences-ready-to-use'>6.9 Bridge sentences, ready to use</a><a class='h2' href='#610-cautions'>6.10 Cautions</a><a class='h2' href='#611-edit-checklist'>6.11 Edit checklist</a><a class='h2' href='#612-sources-for-this-part'>6.12 Sources for this part</a><a class='h1' href='#part-7-review-sheets-for-the-last-evening'>Part 7. Review sheets for the last evening</a><a class='h2' href='#mesh-data-ten-lines'>Mesh data: ten lines</a><a class='h2' href='#machine-learning-ten-lines'>Machine learning: ten lines</a><a class='h2' href='#fastapi-ten-lines'>FastAPI: ten lines</a><a class='h2' href='#mlops-ten-lines'>MLOps: ten lines</a><a class='h2' href='#deploying-ml-models-ten-lines'>Deploying ML models: ten lines</a><a class='h2' href='#your-own-numbers-to-quote-without-looking'>Your own numbers, to quote without looking</a><a class='h2' href='#sentences-for-moments-when-you-are-stuck'>Sentences for moments when you are stuck</a><a class='h2' href='#before-the-session'>Before the session</a></aside>
 <main><h1 id="technical-study-guide-mesh-data-machine-learning-fastapi-mlops-deploying-ml-models">Technical study guide: mesh data, machine learning, FastAPI, MLOps, deploying ML models</h1>
 <p><em>Written on 3 December 2026 for the PhysicsX pair-programming session. Thomas named the question topics:
 "ML ops, FastAPI, mesh data, machine learning" and "FastAPI, MLOps type questions, deploying ML models". He also
@@ -2392,301 +2392,1166 @@ to workers. A readiness check keeps traffic away until the model is loaded. New 
 rolling back means pointing at the previous version. I monitor latency and errors, the inputs against the
 training range, the predictions, and the true error when it becomes available, and that is what triggers
 retraining."</em></p>
-<h1 id="part-6-linking-the-questions-to-your-own-work-alf-and-the-water-network-digital-twin">Part 6. Linking the questions to your own work: ALF and the water-network digital twin</h1>
-<h2 id="61-why-this-part-matters">6.1 Why this part matters</h2>
+<h1 id="part-6-your-alf-work-as-the-case-study-for-mlops-fastapi-and-deployment">Part 6. Your ALF work as the case study for MLOps, FastAPI and deployment</h1>
+<h2 id="61-how-to-use-this-part">6.1 How to use this part</h2>
 <p>"FastAPI, MLOps, deploying ML models" can be answered from a textbook or from experience. You have the
 experience: an AI system for a national water network that runs around the clock. Interviewers believe a
 concrete story far more readily than a list of best practices, and a pair-programming session leaves room for
 "tell us about a time you…" between the coding steps.</p>
-<p>The aim of this part is to let you answer a general question in three moves:</p>
+<p>The aim is to answer a general question in three moves:</p>
 <ol>
 <li><strong>the principle</strong>, in one sentence (parts 3 to 5);</li>
-<li><strong>what you did on ALF</strong>, with one number;</li>
+<li><strong>what was done on ALF</strong>, with one number;</li>
 <li><strong>the bridge</strong>: what the same idea looks like for a wing surrogate at PhysicsX.</li>
 </ol>
-<p>Everything in section 6.2 comes from Bentley's own published user story. Everything in square brackets
-<code>[like this]</code> is something only you know: fill it in before the session. I have not guessed at your personal
-contribution, the technology stack or anything not in the public article.</p>
-<h2 id="62-the-public-facts-about-alf">6.2 The public facts about ALF</h2>
-<p>From Bentley's user story on PUB, Singapore's national water agency
-(<a href="https://www.bentley.com/en/user-stories/water-leak-detection-ai-hydraulic-modeling/">link</a>):</p>
+<p>This part is written as <strong>drafts for you to edit</strong>. To keep fact and draft apart, every line that matters
+carries one of three labels:</p>
+<div class='tw'><table>
+<thead>
+<tr>
+<th>Label</th>
+<th>What it means</th>
+<th>What to do with it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>P</strong> (public)</td>
+<td>stated in a published source; the source is given as a tag such as <code>[S2]</code>, listed in section 6.2</td>
+<td>safe to say; check the number against the source once</td>
+</tr>
+<tr>
+<td><strong>D</strong> (draft)</td>
+<td>my best reconstruction: how a system of this kind is normally built and run, written the way you might say it. <strong>I do not know that it is true of ALF</strong></td>
+<td>read it against what you know, then keep, correct or delete it</td>
+</tr>
+<tr>
+<td><strong>Y</strong> (yours)</td>
+<td>something only you know: your role, an incident, a decision. Shown as <code>[brackets]</code></td>
+<td>fill it in</td>
+</tr>
+</tbody>
+</table></div>
+<p>Three rules for using the drafts:</p>
+<ul>
+<li><strong>Nothing marked D goes into the interview unchecked.</strong> A plausible sentence that turns out to be wrong about
+  your own system is the worst thing you can say.</li>
+<li><strong>True is not the same as shareable.</strong> ALF serves a government customer. The published sources in section 6.2
+  mark what is already public; for everything else, decide what you may disclose. "I can't go into that detail
+  for a public-sector customer, but the approach was…" is a good answer in its own right.</li>
+<li><strong>"We" for the team, "I" for what you did.</strong> Be exact about your own part. If your part was leading the
+  product or the project more than writing the code, say so plainly. For an ML engineering interview that is
+  still a strong position when you can explain the mechanism and the decision: <em>"I set the acceptance metric
+  and the release criteria and worked daily with the engineers who built the pipeline; here is how it works
+  and why we chose it."</em> What does not work is a vague "we built".</li>
+</ul>
+<p>Several of the sources are papers by the Bentley and PUB team. <strong>If you are an author of any of them, say so.</strong>
+"This part is published; I can point you to the paper" is the cleanest way to discuss technical detail.</p>
+<h2 id="62-what-is-public-about-alf">6.2 What is public about ALF</h2>
+<h3 id="the-sources">The sources</h3>
+<div class='tw'><table>
+<thead>
+<tr>
+<th>Tag</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[S1]</code></td>
+<td>Bentley user story, "PUB Singapore Refines Digital Anomaly and Leak Detection Practices for Their Smart Water Grid Program" (dated 24 April 2026), and the case-study PDF with the same content</td>
+</tr>
+<tr>
+<td><code>[S2]</code></td>
+<td>Chew, Wu, Zhang, Cao, Kalfarisi, Meng, Pok, Wong, Lai, Seow, Wong: "A 24/7 Cloud-Hosted Solution Evaluation for Anomaly Detection and Localization of Large-Scale Water Distribution Networks in Singapore", <em>Engineering Proceedings</em> 69(1), 147 (WDSA/CCWI 2024), open access</td>
+</tr>
+<tr>
+<td><code>[S3]</code></td>
+<td>Zhang, Cao, Chew, Wu and co-authors: "Anomaly Localization by Applying Data-Driven Analysis and Parallel Optimization of Hydraulic Model Calibration", <em>Engineering Proceedings</em> 69(1), 6 (2024), open access</td>
+</tr>
+<tr>
+<td><code>[S4]</code></td>
+<td>"Near Real-Time Anomaly Event Localization by Pressure Drop Interpolation, Clustering, and Parallel Optimization of Hydraulic Model Calibration", <em>Journal of Water Resources Planning and Management</em> (ASCE); abstract</td>
+</tr>
+<tr>
+<td><code>[S5]</code></td>
+<td>Wu, Chew, Meng and co-authors: "Data-driven and model-based framework for smart water grid anomaly detection and localization" (2022); abstract</td>
+</tr>
+<tr>
+<td><code>[S6]</code></td>
+<td>Chew and Wu: "MNF Data Feature-based Anomaly Detection and Localization in Singapore's Water Distribution Networks", EWRI Congress 2025; abstract</td>
+</tr>
+</tbody>
+</table></div>
+<p>Links are in section 6.12. I worked from the user story, the two open-access papers and the abstracts of the
+others. <strong>Check each number against its source once before you quote it.</strong></p>
+<h3 id="the-published-facts">The published facts</h3>
 <div class='tw'><table>
 <thead>
 <tr>
 <th>Aspect</th>
-<th>Published fact</th>
+<th>What is published</th>
+<th>Source</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Problem</td>
-<td>hidden leaks in an underground network; costly manual surveys of the network twice a year; data from many sources that did not fit together</td>
+<td>leaks that are underground and hidden; in 2022 about 4.5 reported leaks per 100 km of pipe; costly manual surveys of the network twice a year</td>
+<td><code>[S1]</code></td>
 </tr>
 <tr>
 <td>Network</td>
-<td>about 6,000 km of underground pipes</td>
-</tr>
-<tr>
-<td>Monitoring</td>
-<td>more than 450 sensor stations, monitored 24/7</td>
-</tr>
-<tr>
-<td>Solution</td>
-<td>the Anomaly Leak Finder (ALF): hydraulic models <strong>recalibrated daily</strong> with monitoring data, combined with adaptive AI and machine learning, forming a digital twin that detects and localises leaks and anomalies in near real time</td>
-</tr>
-<tr>
-<td>Software</td>
-<td>Bentley iTwin and OpenFlows</td>
-</tr>
-<tr>
-<td>Where it runs</td>
-<td>Singapore's Government Commercial Cloud, with a cloud-based interface and user management; used by PUB's engineers and operators</td>
-</tr>
-<tr>
-<td>Validation</td>
-<td>benchmarked on 40 weeks of historical monitoring data: 95 pressure stations and eight flow meters across three supply zones with more than 1,000 km of pipe</td>
-</tr>
-<tr>
-<td>Result of the benchmark</td>
-<td>45 events detected, 38 of them confirmed as true (the article summarises this as over 80 % accuracy)</td>
-</tr>
-<tr>
-<td>Result in the field</td>
-<td>crews search <strong>one kilometre or less</strong> of pipe per detected event; two operational leaks were detected and then verified by field crews</td>
+<td>about 6,000 km of underground pipes; more than 450 sensor stations monitored 24/7</td>
+<td><code>[S1]</code></td>
 </tr>
 <tr>
 <td>Project</td>
 <td>an SGD 2.3 million anomaly detection and localisation project within PUB's Smart Water Grid programme</td>
+<td><code>[S1]</code></td>
+</tr>
+<tr>
+<td>What ALF is</td>
+<td>cloud-hosted software built on a digital twin that combines <strong>data-driven prediction</strong> models with <strong>physics-based simulation</strong> (hydraulic) models; it gives PUB's engineers daily and near-real-time results</td>
+<td><code>[S2]</code></td>
+</tr>
+<tr>
+<td>Software</td>
+<td>Bentley iTwin and OpenFlows; the localisation step uses the Darwin Optimization Framework</td>
+<td><code>[S1]</code> <code>[S3]</code></td>
+</tr>
+<tr>
+<td>Where it runs</td>
+<td>Singapore's Government Commercial Cloud, with a cloud-based user interface</td>
+<td><code>[S1]</code></td>
+</tr>
+<tr>
+<td>Scope</td>
+<td>four water distribution zones, more than 1,000 km, over 90 sensors measuring flow, pressure, tank level and pump flow (papers); three zones, 95 pressure stations and eight flow meters (benchmark)</td>
+<td><code>[S2]</code> <code>[S1]</code></td>
+</tr>
+<tr>
+<td>Data</td>
+<td>readings every 5 minutes, resampled to 15 minutes, with missing and duplicated time steps corrected; daily operational data such as pump status, tank levels and boundary flows</td>
+<td><code>[S3]</code> <code>[S2]</code></td>
+</tr>
+<tr>
+<td>Baseline model</td>
+<td><strong>EKF-DBN</strong>: a deep belief network combined with an extended Kalman filter, forecasting flow and pressure <strong>24 hours ahead</strong>; described as able to adapt to operational changes in the network</td>
+<td><code>[S2]</code> <code>[S3]</code></td>
+</tr>
+<tr>
+<td>Flag rules</td>
+<td>four kinds of flag from comparing forecast and measurement: <strong>data offset</strong> (a constant deviation of at least 0.5 m), <strong>anomalous pressure</strong> (correlation below 70 %), <strong>network operational change</strong> (sudden flow changes across the whole network), <strong>hydraulic outlier</strong> (low pressure or high flow at one sensor or more)</td>
+<td><code>[S2]</code></td>
+</tr>
+<tr>
+<td>Events</td>
+<td>flags are grouped into system events that point to a possible hidden leak</td>
+<td><code>[S2]</code></td>
+</tr>
+<tr>
+<td>Hydraulic model</td>
+<td><strong>recalibrated daily</strong> with the monitoring data (tank and pump outflows), so that it follows the network as it is operated now</td>
+<td><code>[S1]</code> <code>[S2]</code></td>
+</tr>
+<tr>
+<td>Localisation</td>
+<td>pressure drop at each sensor = measured minus baseline; drops interpolated to the network junctions by inverse-distance weighting; junctions clustered along the pipe connections to cut the search area and keep simultaneous leaks apart; a <strong>genetic algorithm</strong> places candidate leaks in the hydraulic model as pressure-dependent demands and fits them; the model runs are <strong>parallelised</strong> with a manager–worker scheme; the chain is fully automated inside ALF</td>
+<td><code>[S3]</code> <code>[S4]</code></td>
+</tr>
+<tr>
+<td>Model health</td>
+<td>the error of the models is tracked <strong>every day</strong> for every zone and graded: good (below 5 %), fair (5–10 %), bad (above 10 %)</td>
+<td><code>[S2]</code></td>
+</tr>
+<tr>
+<td>People</td>
+<td>automated alerts go to PUB's field team; engineers review how well the two kinds of model agree and can feed their input back</td>
+<td><code>[S2]</code></td>
+</tr>
+<tr>
+<td>Benchmark</td>
+<td>40 weeks of historical monitoring data: 45 events detected, 38 confirmed</td>
+<td><code>[S1]</code></td>
+</tr>
+<tr>
+<td>In the field</td>
+<td>crews search one kilometre or less of pipe per event; two operational leaks detected and verified</td>
+<td><code>[S1]</code></td>
+</tr>
+<tr>
+<td>A documented case</td>
+<td>low-pressure outliers on 30–31 January 2024 in one zone; a leak confirmed about 220 m from that pressure station in mid-February: a lead time of almost two weeks</td>
+<td><code>[S2]</code></td>
+</tr>
+<tr>
+<td>Localisation tests</td>
+<td>on two events from 2022 the predicted hotspot was 250 m and 220 m from the reported leak; in one of them the clustering first cut the search to 8.6 km of pipe</td>
+<td><code>[S3]</code></td>
+</tr>
+<tr>
+<td>Later work</td>
+<td>features from the minimum-night-flow hours to improve near-real-time detection</td>
+<td><code>[S6]</code></td>
 </tr>
 </tbody>
 </table></div>
-<p>Two things to have straight before anyone asks:</p>
+<h3 id="what-the-public-sources-do-not-say">What the public sources do not say</h3>
+<p>The programming languages and the web framework. The scheduler or orchestrator. How models and calibrations are
+stored and versioned. How a new version is tested, released and rolled back. Hardware and cost. Recall, and the
+number of false alarms per week in operation. All of these are <strong>Y</strong>: only you can fill them. Do not let a
+draft line stand in for any of them unchecked.</p>
+<h3 id="two-things-to-have-straight-before-anyone-asks">Two things to have straight before anyone asks</h3>
 <ul>
-<li>38 confirmed out of 45 detected is <strong>84 % precision</strong> (how many alarms were real). It says nothing about
-  <strong>recall</strong> (how many real leaks were found). Know what you can say about missed events: <code>[recall or miss rate,
-  and how it was estimated]</code>.</li>
-<li>"Accuracy" is the article's word. In the session use the precise terms, and say why precision matters here:
-  every false alarm sends a crew into the field.</li>
+<li>38 confirmed out of 45 detected is <strong>84 % precision</strong> (how many alarms were real). The article rounds this to
+  "over 80 % accuracy". Precision says nothing about <strong>recall</strong> (how many real leaks were found). Know what you
+  can say about missed events: <code>[recall or miss rate, and how it was estimated]</code>.</li>
+<li>In the session use the precise terms, and say why precision is the right headline here: every false alarm
+  sends a crew into the field.</li>
 </ul>
-<h2 id="63-the-same-ideas-in-three-vocabularies">6.3 The same ideas in three vocabularies</h2>
+<h2 id="63-alf-as-an-ml-system-stage-by-stage">6.3 ALF as an ML system, stage by stage</h2>
+<p>The published pipeline, drawn as a flow:</p>
+<pre><code class="language-text">sensors, every 5 min
+      |
+      v
+ingest, clean, resample to 15 min
+      |
+      v
+baseline forecast, 24 h ahead (EKF-DBN)  &lt;----  retrained / updated daily
+      |
+      |        hydraulic model  &lt;----  recalibrated daily
+      v
+compare measured with expected  ---&gt;  four flag rules  ---&gt;  events
+                                                                |
+                                                                v
+                              localisation: interpolate, cluster, genetic algorithm on parallel workers
+                                                                |
+                                                                v
+                              alert to the field team  ---&gt;  crew checks  ---&gt;  confirmed / not found
+                                                                |
+      daily model-health report (good / fair / bad)  &lt;----------+----  engineers' feedback
+</code></pre>
+<p>Each stage has a name in MLOps and an equivalent for a wing surrogate. This table is the heart of the chapter:
+if you can say the middle column for any row, you can answer most "how did you…" questions.</p>
 <div class='tw'><table>
 <thead>
 <tr>
-<th>What ALF does (from the published article unless marked)</th>
-<th>The MLOps or deployment concept</th>
+<th>Stage (as published)</th>
+<th>The MLOps or deployment name</th>
 <th>The same thing for a wing surrogate</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Hydraulic models are recalibrated daily with monitoring data</td>
-<td><strong>continuous training</strong> on a schedule, triggered by new data; a pipeline, not a hand-run notebook</td>
-<td>the surrogate is retrained or fine-tuned when new simulations arrive</td>
+<td>Readings resampled; missing and duplicated time steps corrected</td>
+<td><strong>data validation</strong> and a <strong>data contract</strong> at the boundary of the system</td>
+<td>meshes arrive in different formats and units; each is checked before the model sees it</td>
 </tr>
 <tr>
-<td>More than 450 stations feed the system 24/7</td>
-<td><strong>online / streaming inference</strong>; input validation at the boundary; the service must tolerate missing and faulty inputs</td>
-<td>requests with geometry arrive from engineers' tools; each is checked before the model sees it</td>
+<td>A 24-hour forecast for every signal</td>
+<td><strong>batch inference on a schedule</strong>: predictions are produced before anyone asks</td>
+<td>a surrogate scoring a batch of candidate designs overnight</td>
 </tr>
 <tr>
-<td>A physics model (hydraulics) combined with machine learning</td>
-<td>a <strong>grey-box</strong> model: physics gives the baseline, the learned part explains the remainder; anomalies are departures from what physics expects</td>
-<td>physics-shaped features, a theory baseline plus a learned correction, conservation checks</td>
+<td>Baseline updated and hydraulic model recalibrated every day</td>
+<td><strong>continuous training</strong> (CT), triggered by the calendar and new data</td>
+<td>retraining or fine-tuning when new simulations arrive</td>
 </tr>
 <tr>
-<td>Benchmarked on 40 weeks of historical data before going live</td>
-<td><strong>offline validation by backtesting</strong>, on data the system had not been tuned on; a quality gate before release</td>
-<td>evaluation on held-out designs before a model is released; in-distribution and out-of-distribution tests</td>
+<td>Four flag rules applied to forecast and measurement</td>
+<td>a <strong>decision layer</strong> with explicit thresholds, kept separate from the model</td>
+<td>thresholds on predicted error, on distance from the training data</td>
 </tr>
 <tr>
-<td>38 of 45 detected events confirmed</td>
-<td>choosing the <strong>metric that matches the cost</strong>: precision when a false alarm is expensive</td>
-<td>rank correlation when the model is used to pick the best designs; error of the integrated force when forces matter</td>
+<td>"Data offset" and "network operational change" kept apart from real anomalies</td>
+<td><strong>data-quality and drift detection</strong>, so that a broken input is not reported as a finding</td>
+<td>a design unlike anything in training; a changed solver setting</td>
 </tr>
 <tr>
-<td>Crews search one kilometre or less per event</td>
-<td>a <strong>decision-level metric</strong>: what the user gains, not what the model scores</td>
-<td>"how many candidate designs can be discarded without simulation"</td>
+<td>Flags grouped into events</td>
+<td><strong>alert de-duplication</strong>: one alert per real-world problem</td>
+<td>grouping many cell-level errors into "this region of this design"</td>
 </tr>
 <tr>
-<td>Field crews verify detected leaks</td>
-<td><strong>human in the loop</strong> and <strong>delayed ground truth</strong>: the true label arrives days later, from an expensive source</td>
-<td>the true answer arrives when the real simulation or a test is run; log predictions so they can be joined to it</td>
+<td>Localisation by a genetic algorithm with parallel model runs</td>
+<td>a <strong>long-running, compute-heavy job</strong> started by an event: asynchronous, on a queue, with workers</td>
+<td>launching the real CFD run for the designs the surrogate selects</td>
 </tr>
 <tr>
-<td>It runs on the Government Commercial Cloud with user management</td>
-<td>deployment under <strong>constraints on where data may live</strong>; authentication, authorisation, audit</td>
-<td>on-premises or isolated deployments for aerospace and defence customers</td>
+<td>Alert to the field; the crew confirms or not</td>
+<td><strong>human in the loop</strong> and <strong>delayed ground truth</strong></td>
+<td>the truth arrives when the real simulation or a test is run</td>
 </tr>
 <tr>
-<td><em>(true of any water network; not from the article)</em> The network itself changes: valves are operated, pipes replaced, sensors drift</td>
-<td><strong>data drift and concept drift</strong>; monitoring of inputs; versioning of the physical model along with the ML model</td>
-<td>new families of shapes, a new mesher, a new solver setting</td>
+<td>Daily error graded good / fair / bad</td>
+<td><strong>model monitoring</strong> with thresholds, on a metric that needs no labels</td>
+<td>error on a sample of predictions that is sent to the solver</td>
 </tr>
 <tr>
-<td>Many data sources had to be made compatible</td>
-<td><strong>data validation and integration</strong> as the first stage of the pipeline: schemas, units, timestamps</td>
-<td>meshes in different formats and units; results on points or on cells</td>
+<td>Engineers feed their input back</td>
+<td>a <strong>feedback loop</strong>: labels and corrections for the next version</td>
+<td>new simulations extend the training set</td>
 </tr>
 <tr>
-<td>Operators use it for network-health analytics around the clock</td>
-<td><strong>observability and on-call</strong>: someone must know when it is wrong</td>
-<td>dashboards for latency, out-of-range inputs, prediction drift</td>
+<td>Government Commercial Cloud, cloud interface</td>
+<td>deployment under <strong>data-residency constraints</strong>; authentication, authorisation, audit</td>
+<td>isolated deployments for aerospace and defence customers</td>
+</tr>
+<tr>
+<td>40 weeks of history replayed before going live</td>
+<td><strong>offline validation by backtesting</strong>; a release gate</td>
+<td>evaluation on held-out designs before release</td>
 </tr>
 </tbody>
 </table></div>
-<h2 id="64-five-stories-to-prepare">6.4 Five stories to prepare</h2>
-<p>Each is a frame: Situation, Task, Action, Result, then the bridge. Keep each to about ninety seconds. Write your
-own words into the brackets, then say it aloud twice.</p>
-<h3 id="story-1-tell-us-about-an-ml-system-you-put-into-production">Story 1. "Tell us about an ML system you put into production."</h3>
+<h2 id="64-alf-through-the-mlops-lens">6.4 ALF through the MLOps lens</h2>
+<p>Each topic below has the principle in a sentence, what the public sources show (<strong>P</strong>), a draft of what you
+could say (<strong>D</strong>) and the blank only you can fill (<strong>Y</strong>).</p>
+<h3 id="641-where-it-sits-on-the-maturity-scale">6.4.1 Where it sits on the maturity scale</h3>
+<p><em>Principle.</em> Level 0: every step by hand. Level 1: an automated pipeline retrains and redeploys the model
+(continuous training). Level 2: the pipeline code itself is built, tested and released automatically (part 4).</p>
 <ul>
-<li><strong>Situation.</strong> PUB monitors about 6,000 km of pipes with more than 450 stations. Hidden leaks were found by
-  manual surveys twice a year.</li>
-<li><strong>Task.</strong> <code>[Your role and what you were responsible for: the part you designed, built or led.]</code></li>
-<li><strong>Action.</strong> A digital twin that combines a hydraulic model, recalibrated daily with the monitoring data, with
-  machine learning that flags departures from expected behaviour and localises them.
-  <code>[Two or three concrete technical things you did yourself: for example the anomaly-scoring method, the
-  recalibration pipeline, the data-quality checks, the service that delivers alerts.]</code>
-  <code>[How it is deployed: services, schedule, how a new model version is released.]</code></li>
-<li><strong>Result.</strong> In a 40-week benchmark on historical data, 45 events detected and 38 confirmed. In operation,
-  crews search a kilometre or less per event, and two operational leaks were found and verified.</li>
-<li><strong>Bridge.</strong> <em>"The pattern is the one PhysicsX uses: a physics model and a learned model together, validated
-  against ground truth that is expensive to obtain, and delivered into the daily workflow of engineers."</em></li>
+<li><strong>P</strong> Data assimilation, recalibration, baseline updating and performance tracking run every day <code>[S2]</code>.</li>
+<li><strong>D</strong> <em>"I would place ALF at level 1. The calibration and training pipeline runs every day without a person
+  starting it, and its quality is measured every day. That is the defining feature of continuous training."</em></li>
+<li><strong>Y</strong> <code>[How a change to the pipeline code itself reaches production: tests, review, who approves, how often.
+  That decides whether you can claim anything towards level 2.]</code></li>
 </ul>
-<h3 id="story-2-how-did-you-know-it-kept-working-after-go-live">Story 2. "How did you know it kept working after go-live?"</h3>
+<h3 id="642-continuous-training-why-every-day">6.4.2 Continuous training: why every day</h3>
+<p><em>Principle.</em> Retrain when the world the model describes has changed; choose the trigger by cost.</p>
 <ul>
-<li><strong>Principle.</strong> Monitor the service, the inputs, the outputs and, when the truth arrives, the quality.</li>
-<li><strong>Action on ALF.</strong> <code>[What you monitored: sensor availability and data gaps, the distribution of residuals
-  between model and measurement, the number of alarms per week, the outcome of field verification.]</code>
-  <code>[What raised an alert, and who received it.]</code>
-  <code>[How field-crew findings came back into the system and what was done with them.]</code></li>
-<li><strong>Result.</strong> <code>[One example of a problem the monitoring caught: a drifting sensor, a network change, a jump in
-  alarms.]</code></li>
-<li><strong>Bridge.</strong> <em>"For a surrogate the equivalent of the field crew is the real simulation: I would log every
-  prediction with the model version and send a sample to the solver, so that quality is measured continuously
-  and the new results extend the training set."</em></li>
+<li><strong>P</strong> The hydraulic model is recalibrated daily, and the forecast model is updated daily <code>[S1]</code> <code>[S2]</code>.</li>
+<li><strong>D</strong> <em>"A water network is operated differently every day: pumps, tank levels and valve settings change. A
+  model calibrated last month would call today's normal behaviour an anomaly. Recalibration is cheap next to
+  a false alarm, which sends a crew out, so a daily schedule is the simple and safe trigger."</em></li>
+<li><strong>D</strong> The trap worth naming, because few candidates do: <strong>an anomaly detector that retrains on recent data
+  can learn the leak as normal.</strong> If a hidden leak has been running for a week and the baseline is updated on
+  that week, the leak disappears into the baseline. A good answer says how that is prevented.</li>
+<li><strong>Y</strong> <code>[How ALF keeps a running leak out of the baseline: for example, leaving out windows with an open
+  event, limiting how fast the baseline may move, or comparing against a longer history.]</code></li>
 </ul>
-<h3 id="story-3-tell-us-about-drift-or-a-time-the-data-changed-under-you">Story 3. "Tell us about drift, or a time the data changed under you."</h3>
+<h3 id="643-data-validation-at-the-boundary">6.4.3 Data validation at the boundary</h3>
+<p><em>Principle.</em> Check the data before the model, with the same code in training and in operation.</p>
 <ul>
-<li><strong>Situation.</strong> A water network is not static: valves are operated, pipes are replaced, demand follows weather
-  and holidays, sensors drift or fail.</li>
-<li><strong>Action.</strong> Daily recalibration keeps the physical model aligned with the network as it is today.
-  <code>[How you told a real anomaly from a change in normal behaviour.]</code>
-  <code>[How a faulty sensor was detected and kept from producing false alarms.]</code>
-  <code>[What triggered retraining of the ML part, and how a retrained model was checked before it replaced the old one.]</code></li>
-<li><strong>Bridge.</strong> <em>"In physics AI drift means new kinds of geometry or a changed simulation set-up. The same
-  discipline applies: detect that the input is unlike the training data, say so in the answer, and retrain on
-  data that cover it."</em></li>
+<li><strong>P</strong> Readings are resampled from 5 to 15 minutes and missing or duplicated time steps are corrected <code>[S3]</code>.
+  A constant deviation of half a metre or more is flagged as a <strong>data offset</strong>, not as a leak <code>[S2]</code>.</li>
+<li><strong>D</strong> <em>"The first stage is a set of plain checks per sensor: is the timestamp in order and on the grid, is
+  the value in the physical range, is the signal a flat line, how long is the gap. A sensor that fails is left
+  out of that day's analysis and shown to the operator as a data problem. It must never produce a leak alarm,
+  and it must never fail silently."</em></li>
+<li><strong>D</strong> The link to the term <em>training–serving skew</em>: the cleaning that prepares history for training and the
+  cleaning that prepares today's data for the forecast must be one piece of code, or the model sees slightly
+  different data in the two places.</li>
+<li><strong>Y</strong> <code>[The actual checks, and what happens to a sensor that fails them.]</code></li>
 </ul>
-<h3 id="story-4-how-did-you-validate-it-before-anyone-relied-on-it">Story 4. "How did you validate it before anyone relied on it?"</h3>
+<h3 id="644-monitoring-at-two-speeds">6.4.4 Monitoring at two speeds</h3>
+<p><em>Principle.</em> Monitor the service, the inputs, the outputs and, when the truth arrives, the quality.</p>
 <ul>
-<li><strong>Action.</strong> A backtest on 40 weeks of historical monitoring data from three supply zones, 95 pressure
-  stations and eight flow meters, compared against the record of real events.
-  <code>[How the historical events were established as ground truth, and how you avoided tuning on the same period
-  you reported.]</code>
-  <code>[Why precision was the metric you emphasised, and what you can say about missed events.]</code>
-  <code>[How the detection threshold was chosen: the cost of a false alarm against the cost of a missed leak.]</code></li>
-<li><strong>Result.</strong> 38 of 45 detections confirmed; localisation to within about a kilometre.</li>
-<li><strong>Bridge.</strong> <em>"That is the same care as splitting by design for a surrogate: the test has to imitate the real
-  use, and the metric has to match the decision."</em></li>
+<li><strong>P</strong> The error of the models is computed every day for every zone and graded good, fair or bad at 5 % and
+  10 % <code>[S2]</code>. Alerts go to the field team automatically <code>[S2]</code>.</li>
+<li><strong>D</strong> This is the point to make, and it is a strong one: ALF has <strong>two feedback loops with different delays.</strong><ul>
+<li>A <strong>fast</strong> one: yesterday's forecast against yesterday's measurement. It needs no labels and arrives the
+  next morning. It tells you whether the <em>model</em> still describes the network.</li>
+<li>A <strong>slow</strong> one: an alert, then a crew, then "confirmed" or "not found", days or weeks later. It tells you
+  whether the <em>alarms</em> are right, and it is the only source of precision.</li>
 </ul>
-<h3 id="story-5-tell-us-about-working-with-a-customer-under-constraints">Story 5. "Tell us about working with a customer under constraints."</h3>
+</li>
+<li><strong>D</strong> <em>"We watched four things: how many sensors delivered data, the daily error band of every zone, the
+  number of alerts per week, and the outcome of field checks. A zone in the bad band for several days went to
+  an engineer before any of its alerts were trusted."</em></li>
+<li><strong>Y</strong> <code>[What is on the dashboard, what raises an internal alert, who receives it, and one problem this
+  monitoring caught.]</code></li>
+</ul>
+<h3 id="645-drift-and-telling-it-from-an-anomaly">6.4.5 Drift, and telling it from an anomaly</h3>
+<p><em>Principle.</em> Data drift: the inputs change. Concept drift: the relation between inputs and outputs changes.
+Both look like "the model is wrong", and neither is the thing the system exists to find.</p>
 <ul>
-<li><strong>Situation.</strong> A national utility, critical infrastructure, data that must stay in a government cloud.</li>
-<li><strong>Action.</strong> <code>[What the constraints meant in practice: where the system could run, how updates were approved
-  and released, access control, what could and could not be logged.]</code>
-  <code>[How you built trust with operators: explanations of each alert, a trial period, a way to give feedback.]</code></li>
-<li><strong>Result.</strong> <code>[Adoption: who uses it, how often, what changed in their routine.]</code></li>
-<li><strong>Bridge.</strong> <em>"PhysicsX's customers in aerospace and defence have the same kind of constraint. I am used to
-  delivering into an environment I do not control, with a change process and an audit trail."</em></li>
+<li><strong>P</strong> One of the four flags is <strong>network operational change</strong>: sudden flow changes across the whole network
+  <code>[S2]</code>. The baseline model is described as able to adapt to operational changes <code>[S3]</code>. The hydraulic model
+  is recalibrated daily <code>[S1]</code>.</li>
+<li><strong>D</strong> The mapping to say out loud:</li>
 </ul>
-<h2 id="65-follow-up-questions-to-expect-and-what-a-good-answer-contains">6.5 Follow-up questions to expect, and what a good answer contains</h2>
 <div class='tw'><table>
 <thead>
 <tr>
-<th>Question</th>
-<th>A good answer contains</th>
+<th>What changes in a water network</th>
+<th>Kind of drift</th>
+<th>How the system copes</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>"What exactly did <em>you</em> build?"</td>
-<td>a clear line between your own work and the team's; one piece you can explain at code level <code>[which one]</code></td>
+<td>demand follows weather, holidays, a new estate</td>
+<td>data drift</td>
+<td>the forecast is updated daily</td>
 </tr>
 <tr>
-<td>"Why combine a hydraulic model with ML and not use ML alone?"</td>
-<td>physics gives an expectation where data are sparse and makes an anomaly a departure from it; it extrapolates to conditions never seen; ML covers what the model cannot represent. The limits: the model must be kept calibrated</td>
+<td>a valve is operated, a pipe replaced, a zone boundary moved</td>
+<td>concept drift: the same demand now gives different pressures</td>
+<td>the hydraulic model is recalibrated; an operational-change flag suppresses leak alarms</td>
 </tr>
 <tr>
-<td>"How was the model served?"</td>
-<td><code>[batch runs on a schedule, a streaming job, an API; what triggers a run; where results go]</code> and why that pattern fits a system nobody queries by hand</td>
+<td>a sensor loses calibration</td>
+<td>a fault in the input, not drift in the network</td>
+<td>the data-offset flag</td>
 </tr>
 <tr>
-<td>"What happens when a sensor fails?"</td>
-<td>detection of the fault (flat line, out of range, disagreement with neighbours), exclusion or imputation, a visible flag to operators, no silent alarm</td>
-</tr>
-<tr>
-<td>"How do you release a new version?"</td>
-<td><code>[testing on replayed historical data, a parallel run next to the current version, the approval step, rollback]</code></td>
-</tr>
-<tr>
-<td>"What was the hardest failure?"</td>
-<td>one real incident, its cause, the fix, and the check that now prevents it <code>[fill in]</code></td>
-</tr>
-<tr>
-<td>"What would you do differently?"</td>
-<td>one honest improvement, ideally in testing, monitoring or automation</td>
-</tr>
-<tr>
-<td>"How does this relate to our work?"</td>
-<td>the mapping in section 6.3, in two sentences</td>
+<td>a leak</td>
+<td><strong>the anomaly</strong></td>
+<td>local, persistent, and not explained by any of the above</td>
 </tr>
 </tbody>
 </table></div>
-<h2 id="66-bridge-sentences-ready-to-use">6.6 Bridge sentences, ready to use</h2>
+<ul>
+<li><strong>D</strong> <em>"The difference between a leak and a change in operations is where and when. An operational change
+  shows across the whole zone at once and usually matches the operations log. A leak is local, it starts at
+  one moment, and it stays."</em></li>
+<li><strong>Y</strong> <code>[An example of a network change that first looked like a leak, and how it was resolved.]</code></li>
+</ul>
+<h3 id="646-evaluation-when-labels-are-late-and-incomplete">6.4.6 Evaluation when labels are late and incomplete</h3>
+<p><em>Principle.</em> Choose the metric that matches the cost, and be honest about what cannot be measured.</p>
+<ul>
+<li><strong>P</strong> 45 events in 40 weeks of history, 38 confirmed <code>[S1]</code>. One kilometre or less to search per event <code>[S1]</code>.
+  In one documented case the alert came almost two weeks before the leak was confirmed <code>[S2]</code>.</li>
+<li><strong>D</strong> Four metrics, each answering a different question:</li>
+</ul>
+<div class='tw'><table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Question it answers</th>
+<th>Status for ALF</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>precision</td>
+<td>when it raises an alarm, how often is it right?</td>
+<td>published: 38 of 45</td>
+</tr>
+<tr>
+<td>recall</td>
+<td>of the real leaks, how many did it find?</td>
+<td>not published, and hard: a hidden leak nobody found is not in any record</td>
+</tr>
+<tr>
+<td>length of pipe to search</td>
+<td>what does the user gain per alert?</td>
+<td>published: one kilometre or less</td>
+</tr>
+<tr>
+<td>lead time</td>
+<td>how much earlier than the old practice?</td>
+<td>published for one case: almost two weeks</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>D</strong> <em>"Recall is the hard one. The leaks we know about are the ones somebody found. So recall can only be
+  estimated: against the repair records for the same period, or with controlled tests in which a hydrant is
+  opened to imitate a leak."</em></li>
+<li><strong>D</strong> On the threshold: <em>"A missed leak costs water for weeks. A false alarm costs a crew half a day and,
+  more importantly, trust: after a few false alarms nobody goes out. So we set the thresholds for precision
+  first and accepted that small leaks would be found later."</em></li>
+<li><strong>Y</strong> <code>[What you can say about recall, and how the thresholds were chosen.]</code></li>
+</ul>
+<h3 id="647-versions-and-reproducibility">6.4.7 Versions and reproducibility</h3>
+<p><em>Principle.</em> A prediction is reproducible only if everything that produced it is recorded.</p>
+<ul>
+<li><strong>D</strong> An alert on a given day depends on five things: the data of that day, the forecast model as it was
+  that day, the hydraulic calibration of that day, the rule thresholds, and the version of the code. <em>"To
+  explain in March why an alert fired on 30 January I need all five, so each event is stored with the
+  identifiers of the model, the calibration, the thresholds and the code that produced it."</em> This is what a
+  <strong>model registry</strong> and <strong>lineage</strong> are for; with daily retraining the registry holds a version per day and
+  a retention rule.</li>
+<li><strong>Y</strong> <code>[How models and calibrations are stored and identified; how long old versions are kept.]</code></li>
+</ul>
+<h3 id="648-testing-and-release">6.4.8 Testing and release</h3>
+<p><em>Principle.</em> A new version must prove itself on the old version's ground before it replaces it.</p>
+<ul>
+<li><strong>P</strong> The system was benchmarked on 40 weeks of historical data before it was relied on <code>[S1]</code>.</li>
+<li><strong>D</strong> <em>"That benchmark is also the regression test. Any change to the models, the rules or the code is
+  replayed over the same period: it must still find the known events and must not raise more false alarms.
+  Then it runs next to the current version on live data for a while, without sending alerts, and the two are
+  compared. Only then is it switched on. Rolling back means pointing at yesterday's models and thresholds,
+  which are kept."</em> The terms: <strong>backtest</strong>, <strong>shadow deployment</strong>, <strong>rollback</strong>.</li>
+<li><strong>Y</strong> <code>[The real release process: what is tested, who approves, how a rollback is done.]</code></li>
+</ul>
+<h3 id="649-compute-and-cost">6.4.9 Compute and cost</h3>
+<p><em>Principle.</em> Put the expensive step behind a cheap filter.</p>
+<ul>
+<li><strong>P</strong> Localisation runs a genetic algorithm over many hydraulic simulations, in parallel with a
+  manager–worker scheme <code>[S3]</code>. It starts when an event has been detected <code>[S3]</code>.</li>
+<li><strong>D</strong> <em>"It is a two-stage design. The cheap stage, forecast and flags, runs for every sensor all the time.
+  The expensive stage runs only for the handful of events it produces. So the cost grows with the number of
+  events and not with the amount of data, and it scales by adding workers."</em></li>
+<li><strong>Y</strong> <code>[Roughly how long a localisation takes, and on what.]</code></li>
+</ul>
+<h3 id="6410-people-in-the-loop">6.4.10 People in the loop</h3>
+<ul>
+<li><strong>P</strong> Alerts go to the field team; engineers review the models and feed input back <code>[S2]</code>.</li>
+<li><strong>D</strong> <em>"Our users were operators and engineers, not data scientists, so an alert had to explain itself:
+  which sensors, which rule, by how much, with the measured curve drawn against the expected one. And the crew's
+  result came back as a simple record, confirmed or not found and how far from the predicted place, because
+  that record is the label for everything else."</em></li>
+<li><strong>Y</strong> <code>[How feedback is actually recorded, and what is done with it.]</code></li>
+</ul>
+<h3 id="6411-security-and-compliance">6.4.11 Security and compliance</h3>
+<ul>
+<li><strong>P</strong> ALF runs on the Government Commercial Cloud with a cloud-based interface <code>[S1]</code>.</li>
+<li><strong>D</strong> <em>"Data had to stay inside the government cloud. In practice that shapes the engineering: no production
+  data in development, access by role, an audit trail of who changed what, and a release that passes an
+  approval step. I am used to delivering into an environment I do not control."</em></li>
+<li><strong>Y</strong> <code>[What the constraints meant in practice, as far as you may say.]</code></li>
+</ul>
+<h2 id="65-alf-through-the-fastapi-lens">6.5 ALF through the FastAPI lens</h2>
+<p><strong>Start from the truth.</strong> The public sources do not name the web framework behind ALF. <code>[Y: is FastAPI used
+anywhere in ALF? If not, what is?]</code> If it is not FastAPI, do not imply that it is. The honest and equally
+effective framing is:</p>
+<blockquote>
+<p><em>"ALF's services are built with <code>[stack]</code>. If I wrote that interface today in FastAPI, it would look like
+this."</em></p>
+</blockquote>
+<p>To make that sentence true, there is a runnable sketch in <code>study_guide/examples/alf_style_service.py</code>. It is
+<strong>not ALF's code</strong>: it is a small teaching example on synthetic data that follows the published pattern
+(baseline, flag rules, an event, a background localisation job, feedback from the field). It checks itself:
+<code>python alf_style_service.py</code> prints <code>ALF-style service sketch OK</code>. Rebuild it once from an empty file.</p>
+<h3 id="651-the-serving-pattern-comes-before-the-framework">6.5.1 The serving pattern comes before the framework</h3>
+<p>The first thing to say about serving ALF is that <strong>nobody calls the model by hand.</strong> Forecasts are produced on
+a schedule, flags are computed when data arrive, and the interface reads stored results. So the API is thin:
+take data in, give results out, start a long job, record feedback, report health. This is worth a sentence in
+the interview: <em>"Not every model needs an online prediction endpoint. Here the predictions are made in batch
+and the API serves results."</em> A wing surrogate that engineers query interactively is the opposite case, and
+you can say which pattern fits which need.</p>
+<h3 id="652-an-api-for-a-system-like-this">6.5.2 An API for a system like this</h3>
+<div class='tw'><table>
+<thead>
+<tr>
+<th>Endpoint</th>
+<th>What it does</th>
+<th>The FastAPI idea it shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET /health</code></td>
+<td>the process answers</td>
+<td>liveness: cheap, no model, no database</td>
+</tr>
+<tr>
+<td><code>GET /ready</code></td>
+<td>the models of every zone are loaded</td>
+<td>readiness; <code>503</code> until the <code>lifespan</code> start-up has finished</td>
+</tr>
+<tr>
+<td><code>POST /v1/zones/{zone_id}/readings</code></td>
+<td>accepts a batch of readings and returns the flags</td>
+<td>Pydantic models as the data contract; <code>422</code> before any model runs; a plain <code>def</code> for CPU work</td>
+</tr>
+<tr>
+<td><code>GET /v1/zones/{zone_id}/forecast</code></td>
+<td>the stored 24-hour baseline</td>
+<td><code>response_model</code>; results read, not recomputed</td>
+</tr>
+<tr>
+<td><code>GET /v1/events</code></td>
+<td>events, filtered by zone, state and date</td>
+<td>query parameters, pagination</td>
+</tr>
+<tr>
+<td><code>POST /v1/events/{event_id}/localization</code></td>
+<td>starts the expensive step</td>
+<td><code>202 Accepted</code> with a job identifier; idempotent</td>
+</tr>
+<tr>
+<td><code>GET /v1/jobs/{job_id}</code></td>
+<td>the state and result of a job</td>
+<td>polling; <code>404</code> for an unknown job</td>
+</tr>
+<tr>
+<td><code>POST /v1/events/{event_id}/feedback</code></td>
+<td>the crew's result</td>
+<td>closes the loop; the source of precision</td>
+</tr>
+<tr>
+<td><code>GET /v1/metrics/precision</code></td>
+<td>confirmed alarms / checked alarms</td>
+<td>a monitoring number served like any other</td>
+</tr>
+</tbody>
+</table></div>
+<p>The sketch implements the rows that carry an idea: health, readiness, readings, localisation job, polling,
+feedback and precision.</p>
+<h3 id="653-twelve-fastapi-ideas-each-tied-to-this-system">6.5.3 Twelve FastAPI ideas, each tied to this system</h3>
+<ol>
+<li><strong><code>lifespan</code>.</strong> Load the models of every zone once, before the first request, and release them at shutdown.
+   Loading inside a request would make the first caller wait and would load again in every worker.</li>
+<li><strong>Pydantic as the data contract.</strong> A reading has a timestamp and a pressure between 0 and 120 m; a batch
+   has readings in order, exactly 15 minutes apart. A <code>model_validator</code> checks the spacing. Bad data are
+   answered with <code>422</code> and a precise message, and the model never sees them.</li>
+<li><strong><code>def</code> or <code>async def</code>.</strong> Comparing a day of readings with a baseline is NumPy work on the CPU: a plain
+   <code>def</code>, which FastAPI runs in its thread pool. <code>async def</code> is for waiting on something else: a database, a
+   queue, another service. CPU work inside <code>async def</code> blocks every other request.</li>
+<li><strong><code>202 Accepted</code> and a job.</strong> Localisation takes minutes. The request returns at once with a job
+   identifier; the client asks for the state later. Holding the connection open for minutes fails at the
+   first proxy timeout.</li>
+<li><strong><code>BackgroundTasks</code> or a queue.</strong> <code>BackgroundTasks</code> runs the job in the web process after the response:
+   fine for a sketch and for small follow-up work. A job that is long, heavy or must survive a restart
+   belongs on a queue with separate workers, which is also how the published method scales (a manager and
+   workers).</li>
+<li><strong><code>Depends</code>.</strong> The API key check and the access to the loaded models are dependencies. In tests,
+   <code>app.dependency_overrides</code> swaps them, so the API is tested without real models or secrets.</li>
+<li><strong>Idempotency.</strong> Asking twice to localise the same event returns the same job. Clients retry; a retry must
+   not start a second expensive run.</li>
+<li><strong>Versioned routes and <code>response_model</code>.</strong> <code>/v1/...</code> and declared response models give the interface a
+   stable contract, so that the service can change inside without breaking the user interface.</li>
+<li><strong>Health and readiness are different questions.</strong> "Is the process alive?" (restart it if not) and "can it
+   take traffic?" (wait if not). An orchestrator asks both.</li>
+<li><strong>Honest status codes.</strong> <code>404</code> unknown zone or event, <code>422</code> invalid data, <code>401</code> no key, <code>503</code> not ready.
+    Never a <code>500</code> with a stack trace for something the client did wrong.</li>
+<li><strong>Tests with <code>TestClient</code> inside <code>with</code>.</strong> The <code>with</code> block runs the <code>lifespan</code>. Three synthetic days
+    make a good test set: a normal day (no flags), a sensor reading 0.8 m too high all day (an offset, no
+    event), a leak (an event, then a job). The sketch has exactly these.</li>
+<li><strong>Observability.</strong> A middleware gives every request an identifier and logs zone, event, status and
+    duration as structured fields, so that one alert can be traced through the system.</li>
+</ol>
+<h3 id="654-the-spoken-answer-how-would-you-serve-it-with-fastapi">6.5.4 The spoken answer: "How would you serve it with FastAPI?"</h3>
+<p>About ninety seconds. Every sentence is <strong>D</strong> except the first.</p>
+<blockquote>
+<p><strong>Y</strong> <em>"ALF's own services use <code>[stack]</code>.</em> <strong>D</strong> <em>If I built the interface in FastAPI, I would begin with the
+serving pattern: predictions are made in batch, so the API mostly serves results. At start-up a <code>lifespan</code>
+function loads the models for each zone, and a readiness endpoint stays at 503 until that is done. Incoming
+readings are Pydantic models, so a gap or an out-of-range value is rejected with a 422 before any model runs.
+The comparison with the baseline is CPU work, so the endpoint is a plain <code>def</code> and runs in the thread pool.
+Localisation takes minutes, so that endpoint returns 202 with a job identifier and the client polls; the job
+itself goes to a queue with workers and is idempotent per event. Authentication and the model store are
+dependencies, which I override in tests. And there is an endpoint for the crew's result, because that record
+is the label that tells us the precision of the alarms."</em></p>
+</blockquote>
+<h3 id="655-exercises-with-the-sketch">6.5.5 Exercises with the sketch</h3>
+<ul>
+<li>Rebuild <code>alf_style_service.py</code> from an empty file in 40 minutes, tests included.</li>
+<li>Add <code>GET /v1/events</code> with filters and pagination (<code>limit</code>, <code>offset</code>).</li>
+<li>Add a middleware that sets an <code>X-Request-ID</code> header and logs the duration.</li>
+<li>Replace <code>BackgroundTasks</code> by a small in-memory queue and a worker thread, and explain what a real queue adds.</li>
+<li>Add <code>GET /v1/zones/{zone_id}/model-health</code> that returns the error band (good, fair, bad) of each sensor.</li>
+</ul>
+<h2 id="66-alf-through-the-deployment-lens">6.6 ALF through the deployment lens</h2>
+<p>The left column is the question an interviewer asks; the middle column is a draft answer in the shape of this
+system; the right column is yours.</p>
+<div class='tw'><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Draft answer (<strong>D</strong>: check every line)</th>
+<th><strong>Y</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Batch or online?</td>
+<td><em>"Mostly batch. A daily run recalibrates and forecasts; a near-real-time run compares new readings with the forecast. Nothing waits on a person, so latency is measured in minutes, and reliability matters more than speed."</em></td>
+<td><code>[the real cadence of each run]</code></td>
+</tr>
+<tr>
+<td>What starts a run?</td>
+<td><em>"A scheduler. Each job is written to be idempotent: running it twice for the same day gives the same result and no duplicates, so a failed run can simply be run again, and a missed day can be filled in afterwards."</em></td>
+<td><code>[scheduler or orchestrator]</code></td>
+</tr>
+<tr>
+<td>How is it packaged?</td>
+<td><em>"As container images with pinned versions, one process per container, the same image in every environment and only the configuration different."</em></td>
+<td><code>[how it is really packaged]</code></td>
+</tr>
+<tr>
+<td>Which environments?</td>
+<td><em>"Development with synthetic or anonymised data, a staging environment that replays history, and production. Customer data stay in production."</em></td>
+<td><code>[environments]</code></td>
+</tr>
+<tr>
+<td>Where does it run?</td>
+<td><strong>P</strong> Government Commercial Cloud <code>[S1]</code>. <strong>D</strong> <em>"That fixes data residency and the approval path for changes."</em></td>
+<td><code>[what you may say]</code></td>
+</tr>
+<tr>
+<td>How does it scale?</td>
+<td><em>"Zones are independent, so they run in parallel. The heavy step, localisation, scales with the number of workers and is needed only for events."</em> <strong>P</strong> manager–worker parallelism <code>[S3]</code></td>
+<td><code>[figures]</code></td>
+</tr>
+<tr>
+<td>What if a run fails?</td>
+<td><em>"Three cases. The data feed is late: the run waits, then proceeds with what it has and marks the result as partial. A job crashes: it is retried, and it is safe to retry because it is idempotent. A job does not start at all: a separate check raises an alert when the daily result is missing by a set time. The third is the one people forget."</em></td>
+<td><code>[a real failure]</code></td>
+</tr>
+<tr>
+<td>How do you release?</td>
+<td><em>"Replay on history, a shadow run beside the current version, approval, switch, with yesterday's version kept for rollback."</em> (section 6.4.8)</td>
+<td><code>[process]</code></td>
+</tr>
+<tr>
+<td>What about secrets and access?</td>
+<td><em>"Secrets in the platform's secret store, never in the image or the code; access by role; every change and every alert decision logged."</em></td>
+<td><code>[as far as you may say]</code></td>
+</tr>
+<tr>
+<td>What does it cost to run?</td>
+<td><em>"The always-on part is small. The cost follows the number of events, because that is what triggers the heavy computation."</em></td>
+<td><code>[rough figures, if shareable]</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="67-ten-draft-stories">6.7 Ten draft stories</h2>
+<p>Each story is about ninety seconds when spoken: Situation, Task, Action, Result, then the bridge to PhysicsX.
+The label at the start of a line says where it comes from. Rewrite each in your own words, then say it aloud
+twice.</p>
+<h3 id="story-1-tell-us-about-an-ml-system-you-put-into-production">Story 1. "Tell us about an ML system you put into production."</h3>
+<ul>
+<li><strong>P</strong> <em>"PUB runs about 6,000 km of water pipes and monitors them with more than 450 sensor stations. Hidden
+  leaks used to be found by manual surveys twice a year."</em></li>
+<li><strong>Y</strong> <em>"My role was <code>[role]</code>. I was responsible for <code>[the part you designed, built or led]</code>."</em></li>
+<li><strong>P</strong> <em>"The system, ALF, combines two kinds of model. A data-driven model forecasts flow and pressure for the
+  next 24 hours. A hydraulic model of the network is recalibrated every day. Where the measurement departs from
+  what both expect, rules raise flags, flags are grouped into events, and an optimisation on the hydraulic
+  model locates the likely leak."</em></li>
+<li><strong>D</strong> <em>"It runs as a pipeline, not as a notebook: scheduled jobs, checks on the incoming data, daily error
+  tracking, and alerts that go to the field team without anyone pressing a button."</em></li>
+<li><strong>P</strong> <em>"On 40 weeks of historical data it raised 45 events, 38 of them confirmed. In operation the crews
+  search a kilometre or less per event."</em></li>
+<li><strong>Bridge.</strong> <em>"It is the pattern PhysicsX works with: a physics model and a learned model together, validated
+  against ground truth that is expensive to obtain, and delivered into engineers' daily work."</em></li>
+</ul>
+<h3 id="story-2-how-did-you-know-it-kept-working-after-go-live">Story 2. "How did you know it kept working after go-live?"</h3>
+<ul>
+<li><strong>Principle.</strong> <em>"I monitor the inputs, the model and, when the truth arrives, the outcome."</em></li>
+<li><strong>P</strong> <em>"Every day the error of the models is computed for every zone and graded good, fair or bad, at 5 and
+  10 per cent."</em></li>
+<li><strong>D</strong> <em>"That is the fast signal: it needs no labels and it is there the next morning. The slow signal is the
+  crew's result, days or weeks after an alert, and it is the only measure of whether the alarms are right. We
+  watched both, together with how many sensors were delivering data and how many alerts were raised per week."</em></li>
+<li><strong>Y</strong> <em>"One thing this caught: <code>[a drifting sensor, a network change, a jump in alerts]</code>."</em></li>
+<li><strong>Bridge.</strong> <em>"For a surrogate the crew is the real simulation. I would log every prediction with the model
+  version and send a sample to the solver, so that quality is measured continuously and the new results
+  extend the training set."</em></li>
+</ul>
+<h3 id="story-3-tell-us-about-drift-or-a-time-the-data-changed-under-you">Story 3. "Tell us about drift, or a time the data changed under you."</h3>
+<ul>
+<li><strong>D</strong> <em>"A water network is never static: valves are operated, pipes are replaced, demand follows weather and
+  holidays, sensors lose calibration."</em></li>
+<li><strong>P</strong> <em>"Three mechanisms deal with that. The hydraulic model is recalibrated daily. The forecast model adapts
+  to operational changes. And two of the flag rules exist to catch things that are not leaks: a constant
+  offset of half a metre points to the sensor, and a sudden change across the whole network points to
+  operations."</em></li>
+<li><strong>D</strong> <em>"So the system separates three things that all look like 'the model is wrong': a broken input, a
+  changed network, and the anomaly we are looking for. A leak is local and it persists; the others are not."</em></li>
+<li><strong>Y</strong> <em>"<code>[An example, and what you changed afterwards.]</code>"</em></li>
+<li><strong>Bridge.</strong> <em>"In physics AI drift is a new family of shapes or a changed simulation set-up. The discipline is
+  the same: detect that the input is unlike the training data, say so with the answer, and retrain on data
+  that cover it."</em></li>
+</ul>
+<h3 id="story-4-how-did-you-validate-it-before-anyone-relied-on-it">Story 4. "How did you validate it before anyone relied on it?"</h3>
+<ul>
+<li><strong>P</strong> <em>"With a backtest: 40 weeks of historical monitoring data from three supply zones, 95 pressure stations
+  and eight flow meters, replayed through the system and compared with the record of real events. 45 events
+  raised, 38 confirmed."</em></li>
+<li><strong>D</strong> <em>"I report that as precision, 84 per cent, and I am careful not to call it accuracy. Recall is harder,
+  because a hidden leak nobody found is in no record."</em></li>
+<li><strong>Y</strong> <em>"<code>[How the historical events were established as ground truth; how you avoided tuning on the period you
+  reported; what you can say about missed events.]</code>"</em></li>
+<li><strong>D</strong> <em>"We leaned towards precision because a false alarm costs a crew's time and, after a few of them, the
+  users' trust."</em></li>
+<li><strong>Bridge.</strong> <em>"It is the same care as splitting by design for a surrogate: the test has to imitate the real
+  use, and the metric has to match the decision."</em></li>
+</ul>
+<h3 id="story-5-tell-us-about-working-with-a-customer-under-constraints">Story 5. "Tell us about working with a customer under constraints."</h3>
+<ul>
+<li><strong>P</strong> <em>"The customer is a national water agency, and the system runs in Singapore's Government Commercial
+  Cloud."</em></li>
+<li><strong>D</strong> <em>"That shaped the engineering more than the modelling. Data stay in that environment, so development
+  uses other data. Changes pass an approval step, so releases are planned and reversible. And the users are
+  operators, so every alert has to explain itself."</em></li>
+<li><strong>Y</strong> <em>"<code>[What the constraints meant in practice; how trust was built: a trial period, explanations, a
+  feedback route; who uses it now and how often.]</code>"</em></li>
+<li><strong>Bridge.</strong> <em>"PhysicsX's customers in aerospace and defence have the same kind of constraint. Delivering into
+  an environment I do not control, with a change process and an audit trail, is familiar ground."</em></li>
+</ul>
+<h3 id="story-6-design-the-api-for-it">Story 6. "Design the API for it."</h3>
+<ul>
+<li>Use the spoken answer in section 6.5.4.</li>
+<li><strong>Bridge.</strong> <em>"A surrogate that engineers query interactively needs the opposite pattern: an online endpoint
+  with a tight latency budget, the model loaded once at start-up, the geometry validated on the way in, and
+  an out-of-range warning returned with the prediction."</em></li>
+</ul>
+<h3 id="story-7-how-do-you-handle-a-prediction-that-takes-minutes">Story 7. "How do you handle a prediction that takes minutes?"</h3>
+<ul>
+<li><strong>P</strong> <em>"Locating a leak is the expensive step: a genetic algorithm proposes leak positions, a hydraulic
+  simulation scores each proposal, and the simulations run in parallel on workers."</em></li>
+<li><strong>D</strong> <em>"So it is never part of a request. Detecting an event puts a job on a queue; workers pick it up; the
+  result is stored with the event and the alert is sent when it is ready. If the interface starts it by hand,
+  the answer is 202 Accepted with a job identifier, and the job is idempotent, so a retry does not start a
+  second run."</em></li>
+<li><strong>D</strong> <em>"It also keeps the cost down: the cheap screening runs all the time, the heavy step only for the few
+  events."</em></li>
+<li><strong>Bridge.</strong> <em>"That is the relationship between a surrogate and the solver: the fast model screens thousands
+  of designs, and the expensive simulation runs as a queued job for the few worth checking."</em></li>
+</ul>
+<h3 id="story-8-how-do-you-retrain-and-release-without-breaking-production">Story 8. "How do you retrain and release without breaking production?"</h3>
+<ul>
+<li><strong>P</strong> <em>"The models are updated every day, so retraining is routine, not an event."</em></li>
+<li><strong>D</strong> <em>"Two things make that safe. A gate: the new baseline is compared with recent measurements before it
+  is used, and a zone in the bad error band is flagged, not trusted. And a guard against the trap of anomaly
+  detection: if the baseline is updated on a week that contains a leak, it learns the leak as normal."</em></li>
+<li><strong>Y</strong> <em>"<code>[How that is prevented, and how a change to the code or the rules is released and rolled back.]</code>"</em></li>
+<li><strong>Bridge.</strong> <em>"For a surrogate I would retrain when new simulations arrive, compare the candidate with the
+  current model on a fixed benchmark and on the newest designs, and move an alias such as 'champion' only when
+  it wins."</em></li>
+</ul>
+<h3 id="story-9-tell-us-about-false-alarms">Story 9. "Tell us about false alarms."</h3>
+<ul>
+<li><strong>P</strong> <em>"In the benchmark 7 of 45 events were not confirmed."</em></li>
+<li><strong>D</strong> <em>"False alarms matter more than their number suggests, because each one costs a crew's time and some
+  of the users' trust. The first source is the data: a sensor that drifts looks exactly like a pressure drop.
+  That is why a constant offset is flagged as a data problem and kept out of the events. The second is
+  operations: a valve change moves pressures across a zone. The third is the threshold itself, which we set
+  for precision."</em></li>
+<li><strong>Y</strong> <em>"<code>[A real false alarm, its cause, and the check that now prevents it.]</code>"</em></li>
+<li><strong>Bridge.</strong> <em>"The equivalent for a surrogate is a confident wrong prediction for a design outside the
+  training range. The answer has the same shape: validate the input, flag what is out of range, and attach an
+  uncertainty."</em></li>
+</ul>
+<h3 id="story-10-how-would-you-scale-it-from-four-zones-to-the-whole-network">Story 10. "How would you scale it from four zones to the whole network?"</h3>
+<ul>
+<li><strong>P</strong> <em>"The published work covers four zones with more than 1,000 km and over 90 sensors; the whole network
+  is about 6,000 km with more than 450 stations."</em></li>
+<li><strong>D</strong> <em>"Zones are hydraulically separate, so they are independent units of work: scaling out means more
+  zones in parallel, not a bigger model. What does not scale by itself is the people: every zone needs a
+  calibrated hydraulic model and someone who trusts it. So I would invest in three things: an automated
+  set-up and health check for a new zone, per-zone monitoring with the same error bands, and a queue for
+  localisation so that a day with many events degrades by waiting, not by failing."</em></li>
+<li><strong>Y</strong> <em>"<code>[What onboarding a new zone really takes.]</code>"</em></li>
+<li><strong>Bridge.</strong> <em>"The same question at PhysicsX is going from one component to a family of products: the model
+  code stays, and the work is in data pipelines, validation and monitoring per product."</em></li>
+</ul>
+<h2 id="68-questions-to-expect-with-draft-answers">6.8 Questions to expect, with draft answers</h2>
+<p>Short answers, to be said in two or three sentences. All are <strong>D</strong> unless marked.</p>
+<h3 id="about-your-role">About your role</h3>
+<div class='tw'><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Draft answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"What exactly did <em>you</em> do?"</td>
+<td><strong>Y</strong> <code>[One sentence on your role, then one piece you can explain at the level of code or of a decision you owned.]</code></td>
+</tr>
+<tr>
+<td>"Which part are you proudest of?"</td>
+<td><strong>Y</strong> <code>[One part, why it was hard, what it changed for the user.]</code></td>
+</tr>
+<tr>
+<td>"What would you do differently?"</td>
+<td>One honest improvement in testing, monitoring or automation: for example, <em>"I would make the replay over history an automated test from the first day, not something run before a release."</em> <strong>Y</strong> <code>[yours]</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="about-the-machine-learning">About the machine learning</h3>
+<div class='tw'><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Draft answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Why combine a hydraulic model with ML? Why not ML alone?"</td>
+<td>Physics gives an expectation where data are sparse and makes an anomaly a departure from it; it also locates the cause, which a purely data-driven model cannot. ML covers what the physical model does not represent, such as demand patterns. The price: the physical model must be kept calibrated.</td>
+</tr>
+<tr>
+<td>"What is the baseline model?"</td>
+<td><strong>P</strong> A deep belief network combined with an extended Kalman filter, forecasting flow and pressure 24 hours ahead <code>[S2]</code>. In plain words (<strong>D</strong>): a neural network gives the forecast, and the filter corrects it as new measurements arrive, which lets it follow slow changes.</td>
+</tr>
+<tr>
+<td>"Is this supervised or unsupervised?"</td>
+<td>The forecast is supervised: yesterday's data predict today's. The detection is not: there are too few labelled leaks to train a classifier, so an anomaly is defined as a departure from the forecast. The few labels are used to evaluate.</td>
+</tr>
+<tr>
+<td>"Why rules on top of the model and not a learned classifier?"</td>
+<td>Few labels; rules are transparent to operators and each has a physical meaning; thresholds can be changed without retraining. With more confirmed events, a classifier on the same features becomes possible.</td>
+</tr>
+<tr>
+<td>"How does the localisation work?"</td>
+<td><strong>P</strong> Pressure drops at the sensors are interpolated to the junctions; junctions are clustered along the pipes to narrow the area; a genetic algorithm then fits leaks in the hydraulic model so that it reproduces the measured drops <code>[S3]</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="about-mlops">About MLOps</h3>
+<div class='tw'><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Draft answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"How often is it retrained, and why?"</td>
+<td><strong>P</strong> Daily. <strong>D</strong> The network is operated differently every day, and a stale model raises false alarms; recalibration is cheap by comparison.</td>
+</tr>
+<tr>
+<td>"How do you stop the model learning a leak as normal?"</td>
+<td><strong>Y</strong> <code>[the real mechanism]</code>. <strong>D</strong> The principle: keep periods with open events out of the update, and compare against a longer history.</td>
+</tr>
+<tr>
+<td>"How do you monitor it?"</td>
+<td>Two speeds: daily model error per zone, graded at 5 % and 10 % (<strong>P</strong>), and the outcome of field checks, which gives precision. Plus sensor availability and alerts per week.</td>
+</tr>
+<tr>
+<td>"How do you detect drift?"</td>
+<td>The daily error band is the drift signal for the model. A network-wide flow change is flagged as operational change, a constant offset as a sensor problem (<strong>P</strong>).</td>
+</tr>
+<tr>
+<td>"What is your ground truth?"</td>
+<td>The crew's finding, days or weeks later. So labels are late, expensive and incomplete, and every prediction must be stored so that it can be joined to them.</td>
+</tr>
+<tr>
+<td>"What about recall?"</td>
+<td>Not directly measurable for hidden leaks. Estimated against repair records or with controlled tests. <strong>Y</strong> <code>[what you can say]</code></td>
+</tr>
+<tr>
+<td>"How do you version things?"</td>
+<td>An alert depends on data, forecast model, calibration, thresholds and code. Each event stores the identifiers of all five. <strong>Y</strong> <code>[the real mechanism]</code></td>
+</tr>
+<tr>
+<td>"How do you test a change?"</td>
+<td>Replay over the benchmark period as a regression test, then a shadow run on live data, then the switch, with rollback to the previous version. <strong>Y</strong> <code>[the real process]</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="about-serving-and-fastapi">About serving and FastAPI</h3>
+<div class='tw'><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Draft answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"How is the model served?"</td>
+<td>In batch: forecasts on a schedule, flags as data arrive, results stored and read by the interface. No online prediction endpoint is needed, because nobody queries the model by hand. <strong>Y</strong> <code>[confirm]</code></td>
+</tr>
+<tr>
+<td>"Did you use FastAPI?"</td>
+<td><strong>Y</strong> <code>[yes / no, and what was used]</code>. If no: <em>"No, the services use <code>[stack]</code>. I have built the same interface in FastAPI as an exercise, and the design would be…"</em> then section 6.5.4.</td>
+</tr>
+<tr>
+<td>"What would the request validation check?"</td>
+<td>Timestamps in order and on the 15-minute grid, values in the physical range, known zone and sensor. Invalid data are refused with 422 before a model runs.</td>
+</tr>
+<tr>
+<td>"How would you expose a job that takes minutes?"</td>
+<td>202 Accepted with a job identifier, a status endpoint to poll, the work on a queue with workers, idempotent per event.</td>
+</tr>
+<tr>
+<td>"<code>def</code> or <code>async def</code> for the scoring endpoint?"</td>
+<td><code>def</code>: it is CPU work in NumPy, and FastAPI runs it in the thread pool. <code>async def</code> only where the code waits on I/O.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="about-deployment">About deployment</h3>
+<div class='tw'><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Draft answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Where does it run?"</td>
+<td><strong>P</strong> Singapore's Government Commercial Cloud <code>[S1]</code>. <strong>Y</strong> <code>[what else you may say]</code></td>
+</tr>
+<tr>
+<td>"What happens when a sensor fails?"</td>
+<td>Detection (flat line, out of range, constant offset), exclusion from that day's analysis, a visible data flag for the operator, and no leak alarm.</td>
+</tr>
+<tr>
+<td>"What happens when the daily run fails?"</td>
+<td>Retry, which is safe because the job is idempotent; a partial result is marked as partial; and a separate check alerts when the result is missing by a set time.</td>
+</tr>
+<tr>
+<td>"How would you scale it?"</td>
+<td>By zone, in parallel; localisation on a queue with more workers. The limit is not compute but a calibrated hydraulic model for each new zone.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="the-bridge-to-physicsx">The bridge to PhysicsX</h3>
+<div class='tw'><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Draft answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"How does this relate to our work?"</td>
+<td>Both are a physics model plus a learned model, validated against expensive ground truth and delivered into engineers' daily work. The MLOps is the same: validation at the boundary, scheduled retraining, monitoring at two speeds, a release gate.</td>
+</tr>
+<tr>
+<td>"What is new for you here?"</td>
+<td><em>"Geometry as the input. I have prepared for that specifically: reading and checking meshes, turning them into model input, and splitting by design."</em> Naming the gap yourself, with what you have done about it, reads as judgement.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="69-bridge-sentences-ready-to-use">6.9 Bridge sentences, ready to use</h2>
 <ul>
 <li><em>"A pipe network and a wing surrogate look different, but both are a physics model plus a learned model, and
   both live or die by validation against expensive ground truth."</em></li>
-<li><em>"On ALF the retraining trigger was the calendar and the incoming data; for a surrogate I would add a trigger
+<li><em>"On ALF the retraining trigger is the calendar and the incoming data; for a surrogate I would add a trigger
   on how far new designs are from the training set."</em></li>
-<li><em>"A false alarm cost us a crew's morning. Here a wrong ranking costs a wasted simulation or a missed design.
-  In both cases the threshold and the metric come from that cost."</em></li>
-<li><em>"Our users were operators, not data scientists, so every alert had to explain itself. An engineer using a
+<li><em>"A false alarm costs a crew's morning. Here a wrong ranking costs a wasted simulation or a missed design. In
+  both cases the threshold and the metric come from that cost."</em></li>
+<li><em>"The users are operators, not data scientists, so every alert has to explain itself. An engineer using a
   surrogate needs the same: a prediction, how far to trust it, and why."</em></li>
-<li><em>"I have deployed into an environment with strict rules on where data may live, so an isolated customer site
-  is familiar ground."</em></li>
-<li><em>"What is new for me is geometry as the input. I have prepared for that specifically: reading and checking
-  meshes, turning them into model input, and splitting by design."</em></li>
+<li><em>"There are two feedback loops: a fast one without labels and a slow one with them. A surrogate has the same
+  pair: input and prediction monitoring every day, and the solver's verdict when it arrives."</em></li>
+<li><em>"The expensive step sits behind a cheap filter. That is also what a surrogate is for."</em></li>
+<li><em>"I have delivered into an environment with strict rules on where data may live, so an isolated customer
+  site is familiar ground."</em></li>
+<li><em>"What is new for me is geometry as the input, and I have prepared for exactly that."</em></li>
 </ul>
-<p>The last sentence is worth saying. Naming the gap yourself, with what you have done about it, reads as
-judgement.</p>
-<h2 id="67-cautions">6.7 Cautions</h2>
+<h2 id="610-cautions">6.10 Cautions</h2>
 <ul>
-<li><strong>Stay within what is public or what you are free to share.</strong> The facts in section 6.2 are published by
-  Bentley. For anything else about a government customer, describe the approach and leave out specifics you are
-  not sure you may disclose. Saying "I can't go into that detail for a public-sector customer, but the approach
-  was…" is a good answer in its own right.</li>
-<li><strong>Use precise metric names.</strong> Say precision and recall, not "accuracy", and have the numbers that back them.</li>
-<li><strong>Do not stretch the analogy.</strong> If asked about something ALF did not have (GPU serving, a model registry, a
-  FastAPI service), say so, then describe how you would do it: parts 3 to 5 and the <code>deployment/</code> exercise give
-  you that.</li>
+<li><strong>Check before you speak.</strong> Every <strong>D</strong> line is a draft. Delete the ones that are not true of ALF.</li>
+<li><strong>Stay within what is public or what you are free to share.</strong> Section 6.2 lists what is published. For the
+  rest, describe the approach and leave out specifics you are not sure you may disclose.</li>
+<li><strong>Do not claim FastAPI, a model registry, or any tool that was not used.</strong> Say what was used, then how you
+  would do it with the tool they ask about. Parts 3 to 5, the <code>deployment/</code> exercise and the sketch give you
+  that.</li>
+<li><strong>Use precise metric names.</strong> Precision and recall, not "accuracy", with the numbers that back them.</li>
+<li><strong>Be exact about your role.</strong> Decisions you owned count as much as code you wrote, if you can explain the
+  mechanism behind them.</li>
 <li><strong>One story per question.</strong> Ninety seconds, then stop and let them steer.</li>
 </ul>
-<h2 id="68-fill-in-sheet">6.8 Fill-in sheet</h2>
-<p>Answer these in a sentence each; they are the brackets above. If you send me the answers, I can turn them into
-finished ninety-second stories and add ALF-specific questions to the question bank.</p>
-<ol>
-<li>Your role on ALF, and the two or three things you built or designed yourself.</li>
-<li>The method that scores an anomaly (in one or two sentences) and the method that localises it.</li>
-<li>How the system runs: on a schedule, on a stream, or on request; how often; what starts a run.</li>
-<li>The technology stack you are free to name: language, libraries, services, orchestration, API framework.</li>
-<li>How a new model or calibration is tested and released, and how it can be rolled back.</li>
-<li>What is monitored after go-live, and one problem the monitoring caught.</li>
-<li>How sensor faults and network changes are told apart from real anomalies.</li>
-<li>What you can say about missed events (recall), and how the alarm threshold was chosen.</li>
-<li>The hardest production problem, its cause and the fix.</li>
-<li>One thing you would do differently now.</li>
-</ol>
+<h2 id="611-edit-checklist">6.11 Edit checklist</h2>
+<p>Every <strong>Y</strong> blank of this part in one list. A sentence each is enough. When they are filled, the drafts above
+become your stories.</p>
+<div class='tw'><table>
+<thead>
+<tr>
+<th>#</th>
+<th>What to settle</th>
+<th>Used in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Your role on ALF, and the two or three things you built, designed or decided yourself</td>
+<td>6.7 story 1; 6.8</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Whether you are an author of any of the published papers, and which</td>
+<td>6.1; 6.2</td>
+</tr>
+<tr>
+<td>3</td>
+<td>The technology stack you are free to name: languages, libraries, web framework, scheduler, storage</td>
+<td>6.5; 6.6; 6.8</td>
+</tr>
+<tr>
+<td>4</td>
+<td>How the system runs: which jobs, how often, what starts them</td>
+<td>6.6; 6.8</td>
+</tr>
+<tr>
+<td>5</td>
+<td>How a running leak is kept out of the daily baseline update</td>
+<td>6.4.2; story 8</td>
+</tr>
+<tr>
+<td>6</td>
+<td>The data checks at ingestion, and what happens to a failing sensor</td>
+<td>6.4.3</td>
+</tr>
+<tr>
+<td>7</td>
+<td>What is monitored after go-live, who is alerted, and one problem it caught</td>
+<td>6.4.4; story 2</td>
+</tr>
+<tr>
+<td>8</td>
+<td>An example of a network change or a sensor fault that first looked like a leak</td>
+<td>6.4.5; stories 3 and 9</td>
+</tr>
+<tr>
+<td>9</td>
+<td>What you can say about recall, and how the thresholds were chosen</td>
+<td>6.2; 6.4.6; story 4</td>
+</tr>
+<tr>
+<td>10</td>
+<td>How models and calibrations are stored and identified</td>
+<td>6.4.7</td>
+</tr>
+<tr>
+<td>11</td>
+<td>How a change is tested, approved, released and rolled back</td>
+<td>6.4.1; 6.4.8; story 8</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Roughly how long a localisation takes, and on what</td>
+<td>6.4.9</td>
+</tr>
+<tr>
+<td>13</td>
+<td>How the crew's result is recorded, and what is done with it</td>
+<td>6.4.10</td>
+</tr>
+<tr>
+<td>14</td>
+<td>What the government-cloud constraints meant in practice, as far as you may say</td>
+<td>6.4.11; story 5</td>
+</tr>
+<tr>
+<td>15</td>
+<td>The hardest production problem, its cause and the fix</td>
+<td>6.6; story 9</td>
+</tr>
+<tr>
+<td>16</td>
+<td>What onboarding a new zone takes</td>
+<td>story 10</td>
+</tr>
+<tr>
+<td>17</td>
+<td>One thing you would do differently now</td>
+<td>6.8</td>
+</tr>
+</tbody>
+</table></div>
+<p>If you send me your answers, or just strike out the drafts that are wrong, I can turn this part into finished
+stories in your own words.</p>
+<h2 id="612-sources-for-this-part">6.12 Sources for this part</h2>
+<ul>
+<li><code>[S1]</code> Bentley user story: <a href="https://www.bentley.com/en/user-stories/water-leak-detection-ai-hydraulic-modeling/">https://www.bentley.com/en/user-stories/water-leak-detection-ai-hydraulic-modeling/</a>
+  and the case-study PDF: <a href="https://www.bentley.com/wp-content/uploads/cs-pub-digital-anomaly-ltr-en-lr.pdf">https://www.bentley.com/wp-content/uploads/cs-pub-digital-anomaly-ltr-en-lr.pdf</a></li>
+<li><code>[S2]</code> <em>Engineering Proceedings</em> 69(1), 147: <a href="https://www.mdpi.com/2673-4591/69/1/147">https://www.mdpi.com/2673-4591/69/1/147</a></li>
+<li><code>[S3]</code> <em>Engineering Proceedings</em> 69(1), 6: <a href="https://www.mdpi.com/2673-4591/69/1/6">https://www.mdpi.com/2673-4591/69/1/6</a></li>
+<li><code>[S4]</code> ASCE, <em>Journal of Water Resources Planning and Management</em>: <a href="https://ascelibrary.org/doi/10.1061/JWRMD5.WRENG-6464">https://ascelibrary.org/doi/10.1061/JWRMD5.WRENG-6464</a></li>
+<li><code>[S5]</code> "Data-driven and model-based framework for smart water grid anomaly detection and localization":
+  <a href="https://www.researchgate.net/publication/357113171_Data-driven_and_model-based_framework_for_smart_water_grid_anomaly_detection_and_localization">https://www.researchgate.net/publication/357113171_Data-driven_and_model-based_framework_for_smart_water_grid_anomaly_detection_and_localization</a></li>
+<li><code>[S6]</code> EWRI Congress 2025 abstract:
+  <a href="https://alaska2025.eventscribe.net/fsPopup.asp?PresentationID=1583468&amp;mode=presInfo">https://alaska2025.eventscribe.net/fsPopup.asp?PresentationID=1583468&amp;mode=presInfo</a></li>
+</ul>
+<p>Read on 3 December 2026. <code>[S1]</code>, <code>[S2]</code> and <code>[S3]</code> were read in full; the others as abstracts.</p>
 <h1 id="part-7-review-sheets-for-the-last-evening">Part 7. Review sheets for the last evening</h1>
 <h2 id="mesh-data-ten-lines">Mesh data: ten lines</h2>
 <ol>
@@ -2776,7 +3641,11 @@ finished ninety-second stories and add ALF-specific questions to the question ba
 </tr>
 <tr>
 <td>ALF (published)</td>
-<td>6,000 km, more than 450 stations, daily recalibration, 40-week benchmark, 38 of 45 detections confirmed, one kilometre or less to search</td>
+<td>6,000 km, more than 450 stations, daily recalibration, 40-week benchmark, 38 of 45 detections confirmed (84 % precision), one kilometre or less to search</td>
+</tr>
+<tr>
+<td>ALF (published, papers)</td>
+<td>24-hour forecast (EKF-DBN); four flag rules (0.5 m offset, 70 % correlation, operational change, outlier); model error graded daily at 5 % and 10 %; localisation by interpolation, clustering and a genetic algorithm on parallel workers; one case found almost two weeks early, 220 m from the sensor</td>
 </tr>
 </tbody>
 </table></div>
