@@ -1,0 +1,2806 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta name="robots" content="noindex, nofollow"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Technical study guide: mesh data, ML, FastAPI, MLOps, deployment</title><style>
+:root { --bg:#ffffff; --fg:#1d2733; --muted:#5b6876; --line:#d9e0e7; --card:#f6f8fa; --accent:#1f6fd0;
+        --mark:#fff2b3; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg:#12171d; --fg:#e6ebf0; --muted:#9aa7b4; --line:#2b3540; --card:#1a2129; --accent:#6aa9f0;
+          --mark:#5a4a00; }
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 16px; }
+body { margin:0; background:var(--bg); color:var(--fg);
+       font:16px/1.62 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.layout { display: grid; grid-template-columns: 290px minmax(0, 1fr); max-width: 1280px; margin: 0 auto; }
+aside { position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto; padding: 18px 14px 40px 18px;
+        border-right: 1px solid var(--line); font-size: 0.9rem; }
+aside input { width: 100%; padding: 7px 9px; border: 1px solid var(--line); border-radius: 6px;
+              background: var(--card); color: var(--fg); font: inherit; margin-bottom: 10px; }
+aside a { display: block; color: var(--fg); text-decoration: none; padding: 2px 0; }
+aside a.h1 { font-weight: 650; margin-top: 10px; }
+aside a.h2 { color: var(--muted); padding-left: 12px; }
+aside a:hover { color: var(--accent); }
+main { padding: 26px 34px 90px; min-width: 0; overflow-wrap: break-word; }
+h1 { font-size: 1.65rem; margin: 46px 0 10px; padding-top: 18px; border-top: 2px solid var(--line); line-height: 1.25; }
+main > h1:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+h2 { font-size: 1.22rem; margin: 32px 0 8px; }
+h3 { font-size: 1.04rem; margin: 22px 0 6px; }
+p, li { max-width: 78ch; }
+a { color: var(--accent); }
+.tw { overflow-x: auto; margin: 10px 0; }
+table { border-collapse: collapse; font-size: 0.93rem; }
+th, td { border: 1px solid var(--line); padding: 5px 10px; text-align: left; vertical-align: top; }
+th { background: var(--card); }
+code { overflow-wrap: break-word; background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; font-size: 0.9em; }
+pre { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 11px 13px;
+      overflow-x: auto; font-size: 0.86rem; line-height: 1.5; }
+pre code { border: 0; padding: 0; background: none; font-size: inherit; }
+blockquote { margin: 10px 0; padding: 2px 14px; border-left: 3px solid var(--line); color: var(--muted); }
+mark { background: var(--mark); color: inherit; }
+.menu { display: none; }
+@media (max-width: 900px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .tw table { min-width: 620px; }
+  aside { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line); display: none; }
+  aside.open { display: block; }
+  .menu { display: block; margin: 12px 16px 0; padding: 7px 12px; border: 1px solid var(--line); border-radius: 6px;
+          background: var(--card); color: var(--fg); font: inherit; }
+  main { padding: 16px 16px 70px; }
+}
+@media print { aside, .menu { display: none; } .layout { display: block; } pre { white-space: pre-wrap; } }
+</style></head>
+<body><button class="menu" id="menu">Contents</button>
+<div class="layout"><aside><input id="filter" type="search" placeholder="Filter the contents…" aria-label="Filter the contents">
+<a class='h1' href='#technical-study-guide-mesh-data-machine-learning-fastapi-mlops-deploying-ml-models'>Technical study guide: mesh data, machine learning, FastAPI, MLOps, deploying ML models</a><a class='h1' href='#part-1-mesh-data'>Part 1. Mesh data</a><a class='h2' href='#11-what-a-mesh-is-made-of'>1.1 What a mesh is made of</a><a class='h2' href='#12-file-formats'>1.2 File formats</a><a class='h2' href='#13-identify-the-type-of-a-mesh-eight-questions'>1.3 Identify the type of a mesh: eight questions</a><a class='h2' href='#14-geometry-from-a-mesh'>1.4 Geometry from a mesh</a><a class='h2' href='#15-data-on-a-mesh-point-data-and-cell-data'>1.5 Data on a mesh: point data and cell data</a><a class='h2' href='#16-a-wing-on-a-mesh'>1.6 A wing on a mesh</a><a class='h2' href='#17-from-a-mesh-to-model-input'>1.7 From a mesh to model input</a><a class='h2' href='#18-size-and-speed'>1.8 Size and speed</a><a class='h2' href='#19-the-traps-in-one-list'>1.9 The traps, in one list</a><a class='h2' href='#say-it-in-one-minute-mesh-data'>Say it in one minute: mesh data</a><a class='h1' href='#part-2-machine-learning'>Part 2. Machine learning</a><a class='h2' href='#21-the-pipeline-and-the-reason-for-each-step'>2.1 The pipeline, and the reason for each step</a><a class='h2' href='#22-validation-how-to-split'>2.2 Validation: how to split</a><a class='h2' href='#23-model-families-what-each-is-when-to-use-it'>2.3 Model families: what each is, when to use it</a><a class='h2' href='#24-metrics'>2.4 Metrics</a><a class='h2' href='#25-features-for-physical-data'>2.5 Features for physical data</a><a class='h2' href='#26-uncertainty'>2.6 Uncertainty</a><a class='h2' href='#27-deep-learning-on-geometry-what-to-know-at-interview-depth'>2.7 Deep learning on geometry: what to know at interview depth</a><a class='h2' href='#28-when-a-model-is-good-in-the-test-and-bad-in-use'>2.8 When a model is good in the test and bad in use</a><a class='h2' href='#29-how-do-you-interpret-or-evaluate-the-modelling-result'>2.9 "How do you interpret or evaluate the modelling result?"</a><a class='h2' href='#say-it-in-one-minute-machine-learning'>Say it in one minute: machine learning</a><a class='h1' href='#part-3-fastapi'>Part 3. FastAPI</a><a class='h2' href='#31-the-mental-model'>3.1 The mental model</a><a class='h2' href='#32-the-smallest-useful-service'>3.2 The smallest useful service</a><a class='h2' href='#33-where-input-comes-from'>3.3 Where input comes from</a><a class='h2' href='#34-pydantic-describing-and-checking-data'>3.4 Pydantic: describing and checking data</a><a class='h2' href='#35-status-codes-and-errors'>3.5 Status codes and errors</a><a class='h2' href='#36-def-or-async-def'>3.6 def or async def</a><a class='h2' href='#37-lifespan-load-the-model-once'>3.7 Lifespan: load the model once</a><a class='h2' href='#38-dependencies'>3.8 Dependencies</a><a class='h2' href='#39-routers-and-versions'>3.9 Routers and versions</a><a class='h2' href='#310-middleware'>3.10 Middleware</a><a class='h2' href='#311-long-jobs-background-tasks-and-queues'>3.11 Long jobs: background tasks and queues</a><a class='h2' href='#312-files-in-and-out'>3.12 Files in and out</a><a class='h2' href='#313-testing'>3.13 Testing</a><a class='h2' href='#314-running-it-for-real'>3.14 Running it for real</a><a class='h2' href='#315-making-it-fast-enough'>3.15 Making it fast enough</a><a class='h2' href='#316-security-checklist'>3.16 Security checklist</a><a class='h2' href='#317-fastapi-and-flask-in-three-sentences'>3.17 FastAPI and Flask, in three sentences</a><a class='h2' href='#say-it-in-one-minute-fastapi'>Say it in one minute: FastAPI</a><a class='h1' href='#part-4-mlops'>Part 4. MLOps</a><a class='h2' href='#41-what-it-is-and-why-it-exists'>4.1 What it is and why it exists</a><a class='h2' href='#42-three-levels-of-maturity'>4.2 Three levels of maturity</a><a class='h2' href='#43-what-gets-versioned'>4.3 What gets versioned</a><a class='h2' href='#44-pipelines'>4.4 Pipelines</a><a class='h2' href='#45-testing-an-ml-system'>4.5 Testing an ML system</a><a class='h2' href='#46-monitoring'>4.6 Monitoring</a><a class='h2' href='#47-releasing-a-new-model-safely'>4.7 Releasing a new model safely</a><a class='h2' href='#48-reproducibility'>4.8 Reproducibility</a><a class='h2' href='#49-mlops-for-simulation-data-and-physics-models'>4.9 MLOps for simulation data and physics models</a><a class='h2' href='#say-it-in-one-minute-mlops'>Say it in one minute: MLOps</a><a class='h1' href='#part-5-deploying-ml-models'>Part 5. Deploying ML models</a><a class='h2' href='#51-five-ways-to-serve-a-model'>5.1 Five ways to serve a model</a><a class='h2' href='#52-from-notebook-to-service-step-by-step'>5.2 From notebook to service, step by step</a><a class='h2' href='#53-packaging-the-model'>5.3 Packaging the model</a><a class='h2' href='#54-containers-and-kubernetes-in-plain-words'>5.4 Containers and Kubernetes, in plain words</a><a class='h2' href='#55-scaling-and-performance'>5.5 Scaling and performance</a><a class='h2' href='#56-reliability'>5.6 Reliability</a><a class='h2' href='#57-rollout-and-rollback'>5.7 Rollout and rollback</a><a class='h2' href='#58-what-to-observe'>5.8 What to observe</a><a class='h2' href='#59-security-and-where-the-model-runs'>5.9 Security and where the model runs</a><a class='h2' href='#510-cost'>5.10 Cost</a><a class='h2' href='#511-a-worked-design-serve-a-wing-surrogate-that-takes-a-mesh'>5.11 A worked design: "serve a wing surrogate that takes a mesh"</a><a class='h2' href='#say-it-in-one-minute-deploying-ml-models'>Say it in one minute: deploying ML models</a><a class='h1' href='#part-6-linking-the-questions-to-your-own-work-alf-and-the-water-network-digital-twin'>Part 6. Linking the questions to your own work: ALF and the water-network digital twin</a><a class='h2' href='#61-why-this-part-matters'>6.1 Why this part matters</a><a class='h2' href='#62-the-public-facts-about-alf'>6.2 The public facts about ALF</a><a class='h2' href='#63-the-same-ideas-in-three-vocabularies'>6.3 The same ideas in three vocabularies</a><a class='h2' href='#64-five-stories-to-prepare'>6.4 Five stories to prepare</a><a class='h2' href='#65-follow-up-questions-to-expect-and-what-a-good-answer-contains'>6.5 Follow-up questions to expect, and what a good answer contains</a><a class='h2' href='#66-bridge-sentences-ready-to-use'>6.6 Bridge sentences, ready to use</a><a class='h2' href='#67-cautions'>6.7 Cautions</a><a class='h2' href='#68-fill-in-sheet'>6.8 Fill-in sheet</a><a class='h1' href='#part-7-review-sheets-for-the-last-evening'>Part 7. Review sheets for the last evening</a><a class='h2' href='#mesh-data-ten-lines'>Mesh data: ten lines</a><a class='h2' href='#machine-learning-ten-lines'>Machine learning: ten lines</a><a class='h2' href='#fastapi-ten-lines'>FastAPI: ten lines</a><a class='h2' href='#mlops-ten-lines'>MLOps: ten lines</a><a class='h2' href='#deploying-ml-models-ten-lines'>Deploying ML models: ten lines</a><a class='h2' href='#your-own-numbers-to-quote-without-looking'>Your own numbers, to quote without looking</a><a class='h2' href='#sentences-for-moments-when-you-are-stuck'>Sentences for moments when you are stuck</a><a class='h2' href='#before-the-session'>Before the session</a></aside>
+<main><h1 id="technical-study-guide-mesh-data-machine-learning-fastapi-mlops-deploying-ml-models">Technical study guide: mesh data, machine learning, FastAPI, MLOps, deploying ML models</h1>
+<p><em>Written on 3 December 2026 for the PhysicsX pair-programming session. Thomas named the question topics:
+"ML ops, FastAPI, mesh data, machine learning" and "FastAPI, MLOps type questions, deploying ML models". He also
+said there will be nothing on fluid dynamics. This guide is the long form of the two question banks: the banks
+give short answers to say; this guide explains each topic in enough detail that you can answer a follow-up.</em></p>
+<p><strong>How to use it.</strong> Read one part per sitting. Each part ends with "Say it in one minute": cover it, say your own
+version out loud, then compare. All code in this guide was run before it was written down, unless a block says
+"not run here". The FastAPI patterns are collected in one runnable file, <code>study_guide/examples/fastapi_patterns.py</code>.</p>
+<p><strong>The map.</strong></p>
+<div class='tw'><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Topic</th>
+<th>The five things to be able to explain</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Mesh data</td>
+<td>what a mesh is made of; how to identify one; areas, normals and integrals; point data and cell data; how a mesh becomes model input</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Machine learning</td>
+<td>how to split; which model when; which metric when; leakage; how to interpret and evaluate a result</td>
+</tr>
+<tr>
+<td>3</td>
+<td>FastAPI</td>
+<td>request → validation → function → response; Pydantic; <code>def</code> and <code>async def</code>; loading the model once; testing</td>
+</tr>
+<tr>
+<td>4</td>
+<td>MLOps</td>
+<td>code + data + model versions; pipelines and continuous training; tests for ML; monitoring and drift; the model registry</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Deploying ML models</td>
+<td>batch or online; from notebook to container; scaling; safe rollout and rollback; a full design for a mesh-in, prediction-out service</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Your own experience</td>
+<td>the Anomaly Leak Finder work at Bentley and PUB as the proof that you have done parts 4 and 5 for real</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Review sheets</td>
+<td>one page per topic for the last evening</td>
+</tr>
+</tbody>
+</table></div>
+<p>A note on honesty in the session: if a question goes beyond what you know, say what you do know, say where your
+knowledge stops, and reason from first principles out loud. The MLE guide lists judgement and communication next
+to technical breadth; a clear "I have not used that, but here is how I would approach it" scores on both.</p>
+<h1 id="part-1-mesh-data">Part 1. Mesh data</h1>
+<h2 id="11-what-a-mesh-is-made-of">1.1 What a mesh is made of</h2>
+<p>A mesh describes a shape with three kinds of arrays. Keep these three apart and most mesh questions become easy.</p>
+<div class='tw'><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>What it is</th>
+<th>Typical array</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Points</strong> (also: nodes, vertices)</td>
+<td>positions in space</td>
+<td><code>points</code>, shape (number of points, 3)</td>
+<td><code>[[0.0, 0.0, 0.0], [1.0, 0.0, 0.0], ...]</code></td>
+</tr>
+<tr>
+<td><strong>Cells</strong> (also: elements, faces)</td>
+<td>which points are joined to form each small piece</td>
+<td>lists of point numbers; for triangles an integer array of shape (number of cells, 3)</td>
+<td><code>[[0, 1, 2], [1, 3, 2], ...]</code></td>
+</tr>
+<tr>
+<td><strong>Data arrays</strong> (also: fields)</td>
+<td>values attached to the mesh: pressure, temperature, a normal vector</td>
+<td>one value (or vector) <strong>per point</strong> or <strong>per cell</strong></td>
+<td><code>Cp</code> with one number per cell</td>
+</tr>
+</tbody>
+</table></div>
+<p>The list of cells is called the <strong>connectivity</strong>: it says who is connected to whom. Two cells that list the same
+point number share that point, and that is how the mesh knows they are neighbours.</p>
+<p><strong>Surface mesh or volume mesh.</strong></p>
+<ul>
+<li>A <em>surface mesh</em> covers only the skin of an object with flat pieces: triangles and quadrilaterals. A wing
+  surface exported from a CFD tool is a surface mesh. It has an area, and if it is closed it encloses a volume.</li>
+<li>A <em>volume mesh</em> fills space with solid pieces: tetrahedra, hexahedra, wedges (prisms), pyramids. The air around
+  a wing in a CFD simulation is a volume mesh. The surface of the wing is then the set of cell faces that lie on
+  the wall.</li>
+</ul>
+<p><strong>Cell types and their VTK codes.</strong> VTK is the most common family of mesh formats in simulation, and its type
+codes appear in files and in libraries.</p>
+<div class='tw'><table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Name</th>
+<th>Points</th>
+<th>Kind</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>vertex</td>
+<td>1</td>
+<td>a single point</td>
+</tr>
+<tr>
+<td>3</td>
+<td>line</td>
+<td>2</td>
+<td>an edge</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>triangle</strong></td>
+<td>3</td>
+<td>surface</td>
+</tr>
+<tr>
+<td>7</td>
+<td>polygon</td>
+<td>any</td>
+<td>surface</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>quadrilateral</strong></td>
+<td>4</td>
+<td>surface</td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>tetrahedron</strong></td>
+<td>4</td>
+<td>volume</td>
+</tr>
+<tr>
+<td>12</td>
+<td><strong>hexahedron</strong></td>
+<td>8</td>
+<td>volume</td>
+</tr>
+<tr>
+<td>13</td>
+<td><strong>wedge</strong> (prism)</td>
+<td>6</td>
+<td>volume</td>
+</tr>
+<tr>
+<td>14</td>
+<td><strong>pyramid</strong></td>
+<td>5</td>
+<td>volume</td>
+</tr>
+<tr>
+<td>22, 24</td>
+<td>quadratic triangle, quadratic tetrahedron</td>
+<td>6, 10</td>
+<td>"second-order" elements with extra points on the edges</td>
+</tr>
+</tbody>
+</table></div>
+<p>A triangle and a tetrahedron both have few points, so do not judge by the number of points alone: a
+quadrilateral and a tetrahedron both have four. The <strong>type code</strong> decides.</p>
+<p><strong>Structured or unstructured.</strong></p>
+<ul>
+<li><em>Structured</em>: the points form a regular grid of rows and columns (and layers), like pixels. Neighbours are
+  known from the index: the neighbour of point (i, j) is (i+1, j). No connectivity list is needed, and fields can
+  be stored as arrays of shape (rows, columns).</li>
+<li><em>Unstructured</em>: any arrangement; neighbours are known only from the connectivity list. Most real geometry is
+  meshed this way.</li>
+<li><em>Mixed-element</em> or <em>hybrid</em>: an unstructured mesh with several cell types, for example thin wedges near a wall
+  and tetrahedra further away.</li>
+</ul>
+<p><strong>Shared points or "triangle soup".</strong> In most formats a point used by six triangles is stored once and
+referenced six times. In <strong>STL</strong> every triangle stores its own three corners, so that point is written six
+times and nothing says the triangles are neighbours. That is called a triangle soup. Merging identical corners
+recovers the connectivity (section 1.4).</p>
+<h2 id="12-file-formats">1.2 File formats</h2>
+<div class='tw'><table>
+<thead>
+<tr>
+<th>Format</th>
+<th>Extension</th>
+<th>Holds</th>
+<th>Text or binary</th>
+<th>How to read</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>STL</td>
+<td><code>.stl</code></td>
+<td>triangles only, as a soup; a normal per triangle; <strong>no data arrays, no units</strong></td>
+<td>both</td>
+<td>by hand (template notes), <code>trimesh</code>, <code>meshio</code>, <code>pyvista</code></td>
+</tr>
+<tr>
+<td>OBJ</td>
+<td><code>.obj</code></td>
+<td>points (<code>v</code> lines) and faces (<code>f</code> lines, numbering starts at 1); surface only</td>
+<td>text</td>
+<td>by hand, <code>trimesh</code></td>
+</tr>
+<tr>
+<td>PLY</td>
+<td><code>.ply</code></td>
+<td>points, faces, optional per-point properties</td>
+<td>both</td>
+<td><code>trimesh</code>, <code>pyvista</code></td>
+</tr>
+<tr>
+<td>VTK legacy</td>
+<td><code>.vtk</code></td>
+<td>any mesh with point data and cell data</td>
+<td>both</td>
+<td>by hand if ASCII (template notes), <code>pyvista</code>, <code>meshio</code></td>
+</tr>
+<tr>
+<td>VTK XML</td>
+<td><code>.vtu</code> (unstructured, any cells), <code>.vtp</code> (surface "PolyData"), <code>.vts</code>/<code>.vtr</code>/<code>.vti</code> (structured), <code>.vtm</code> (a collection)</td>
+<td>as above, the modern form; usually compressed binary inside XML</td>
+<td>binary in XML</td>
+<td><strong><code>pyvista</code> or <code>meshio</code></strong>; not by hand</td>
+</tr>
+<tr>
+<td>CGNS</td>
+<td><code>.cgns</code></td>
+<td>CFD meshes and solutions, structured or not, in zones</td>
+<td>binary (usually HDF5 inside)</td>
+<td><code>pyvista</code>, <code>meshio</code></td>
+</tr>
+<tr>
+<td>HDF5 / XDMF</td>
+<td><code>.h5</code>, <code>.xdmf</code></td>
+<td>arrays in a hierarchy; XDMF is a small XML file that says how to interpret them</td>
+<td>binary</td>
+<td><code>h5py</code>, <code>meshio</code></td>
+</tr>
+<tr>
+<td>Gmsh</td>
+<td><code>.msh</code></td>
+<td>meshes from the Gmsh mesher</td>
+<td>both</td>
+<td><code>meshio</code></td>
+</tr>
+<tr>
+<td>OpenFOAM case</td>
+<td>a folder (<code>constant/polyMesh/</code>)</td>
+<td>points, faces, owner and neighbour lists</td>
+<td>text or binary</td>
+<td><code>pyvista</code> (<code>pv.OpenFOAMReader</code>)</td>
+</tr>
+<tr>
+<td>Plain arrays</td>
+<td><code>.npy</code>, <code>.npz</code>, <code>.pt</code>, <code>.parquet</code></td>
+<td>whatever the author stored: positions, normals, areas, fields</td>
+<td>binary</td>
+<td><code>np.load</code>, <code>torch.load</code>, <code>pd.read_parquet</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Three facts worth saying out loud when you meet a file:</p>
+<ul>
+<li><strong>STL has no units and no fields.</strong> The same wing can be in metres in one file and millimetres in another;
+  only the bounding box tells you.</li>
+<li><strong>A <code>.vtp</code> file is always a surface; a <code>.vtu</code> or <code>.vtk</code> file can be either.</strong> For those, the cell types decide.</li>
+<li><strong>With arrays, ask what each row is.</strong> Points or cells? Is there an area per row? Without areas you cannot
+  integrate; without connectivity you have a point cloud, which is still enough for many models.</li>
+</ul>
+<p>With PyVista, one call reads almost everything, and the result tells you what it holds:</p>
+<pre><code class="language-python">import numpy as np
+import pyvista as pv
+
+mesh = pv.read(PATH)
+print(type(mesh).__name__, &quot;| points:&quot;, mesh.n_points, &quot;| cells:&quot;, mesh.n_cells)
+print(&quot;bounds (xmin, xmax, ymin, ymax, zmin, zmax):&quot;, np.round(mesh.bounds, 3))
+print(&quot;point data:&quot;, list(mesh.point_data.keys()), &quot;| cell data:&quot;, list(mesh.cell_data.keys()))
+</code></pre>
+<p><code>PolyData</code> means a surface (or lines and points). <code>UnstructuredGrid</code> means any mix of cells; then
+<code>np.unique(mesh.celltypes, return_counts=True)</code> gives the type codes.</p>
+<h2 id="13-identify-the-type-of-a-mesh-eight-questions">1.3 Identify the type of a mesh: eight questions</h2>
+<p>This is the step you said matters, and an earlier candidate reported "identify elements, find the bounding
+box" as the task. Answer these eight questions, out loud, for the first file you open.</p>
+<div class='tw'><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Question</th>
+<th>How to answer it</th>
+<th>What the answer changes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Surface or volume?</td>
+<td>cell type codes: 5, 7, 9 are surface; 10, 12, 13, 14 are volume</td>
+<td>a surface has area and normals; a volume has cell volumes and an outer boundary to extract</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Which element types, how many of each?</td>
+<td>count the codes</td>
+<td>the area or volume formula per type</td>
+</tr>
+<tr>
+<td>3</td>
+<td>How many points and cells?</td>
+<td>lengths of the arrays</td>
+<td>which data arrays are point data and which are cell data</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Shared points or a soup?</td>
+<td>compare the number of points with the number of cell corners</td>
+<td>whether neighbours are known</td>
+</tr>
+<tr>
+<td>5</td>
+<td>How big, which way round, which units?</td>
+<td>bounding box: <code>points.min(axis=0)</code>, <code>points.max(axis=0)</code></td>
+<td>units (a factor of 1,000 is millimetres), which axis is the span, half model or full</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Closed or open?</td>
+<td>count how many cells use each edge: two everywhere means closed</td>
+<td>whether volume and inside/outside make sense; an open edge is a hole or a symmetry cut</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Which way do the normals point?</td>
+<td>signed volume (closed surfaces), or compare with the direction away from the centre</td>
+<td>the sign of every force</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Which data, and where?</td>
+<td>names of the arrays, on points or on cells, any missing values</td>
+<td>what can be integrated and what must be converted</td>
+</tr>
+</tbody>
+</table></div>
+<p>A sentence that covers it: <em>"This is an unstructured surface mesh of triangles and quadrilaterals with shared
+points, in metres, a full wing with the span along y, closed, with outward normals, and one pressure value per
+cell."</em></p>
+<p><strong>Half models.</strong> Simulations of symmetric aircraft often contain only one half. Signs: every point has y ≥ 0
+(or ≤ 0); the span from the bounding box is half the value in the table; the surface is open, and the open edges
+lie in the plane y = 0. Double the span and the area before computing the aspect ratio.</p>
+<h2 id="14-geometry-from-a-mesh">1.4 Geometry from a mesh</h2>
+<p>All of these are short with NumPy once the triangles are an integer array <code>faces</code> of shape (n, 3). (PyVista:
+<code>surface = mesh.extract_surface().triangulate()</code> then <code>faces = surface.regular_faces</code> and
+<code>points = np.asarray(surface.points)</code>.)</p>
+<p><strong>Area vectors, areas, centres: no loop needed.</strong></p>
+<pre><code class="language-python"># Corner coordinates of every triangle: three arrays of shape (n, 3)
+p0 = points[faces[:, 0]]
+p1 = points[faces[:, 1]]
+p2 = points[faces[:, 2]]
+
+# Area vector = half the cross product of two edges: its direction is the normal, its length the area
+vectors = 0.5 * np.cross(p1 - p0, p2 - p0)
+areas = np.linalg.norm(vectors, axis=1)
+normals = vectors / areas[:, None]
+centres = (p0 + p1 + p2) / 3
+</code></pre>
+<p>For a quadrilateral with corners 0, 1, 2, 3 the area vector is half the cross product of the two diagonals,
+<code>0.5 * np.cross(p2 - p0, p3 - p1)</code>, which stays correct when the four corners are not quite in one plane.</p>
+<p><em>Why vectors and not just areas.</em> Pressure pushes along the normal, so a force needs "how big" and "facing which
+way" together. The area vector holds both.</p>
+<p><strong>The three checks that prove the arrays are right.</strong></p>
+<pre><code class="language-python"># 1. A closed surface: the area vectors add up to zero
+print(&quot;closure:&quot;, np.abs(vectors.sum(axis=0)).max())
+
+# 2. Signed volume (divergence theorem): positive when the normals point outwards
+volume = (centres * vectors).sum() / 3
+print(&quot;volume:&quot;, volume)
+
+# 3. The total area is plausible against a known size
+print(&quot;total area:&quot;, areas.sum())
+</code></pre>
+<p>If the volume is negative, every normal points inwards (the file lists the points of each cell in the opposite
+order): flip with <code>vectors = -vectors</code>. If only some cells are inverted, the closure will not be zero; a library
+can repair that (<code>surface.compute_normals(auto_orient_normals=True)</code> in PyVista, <code>mesh.fix_normals()</code> in trimesh).</p>
+<p><strong>Edges, closed or open, and the Euler check.</strong></p>
+<pre><code class="language-python"># Every triangle has three edges; sort each pair of point numbers so (a, b) and (b, a) are the same edge
+edges = np.vstack([faces[:, [0, 1]], faces[:, [1, 2]], faces[:, [2, 0]]])
+edges = np.sort(edges, axis=1)
+unique_edges, counts = np.unique(edges, axis=0, return_counts=True)
+
+print(&quot;edges used once (open border):&quot;, int((counts == 1).sum()))
+print(&quot;edges used twice:&quot;, int((counts == 2).sum()))
+print(&quot;points - edges + faces =&quot;, len(points) - len(unique_edges) + len(faces))
+</code></pre>
+<ul>
+<li>Every edge used by exactly <strong>two</strong> cells: the surface is closed (watertight).</li>
+<li>Edges used <strong>once</strong>: a boundary. A hole, an open wing root, or the cut of a half model.</li>
+<li>Edges used <strong>three or more</strong> times: surfaces that touch or overlap ("non-manifold"); volume is not well defined.</li>
+<li>For a closed surface without handles (a sphere, a wing), <strong>points − edges + faces = 2</strong>. This is the Euler
+  characteristic. On the pack's wing: 418 − 1,248 + 832 = 2.</li>
+</ul>
+<p><strong>Merging the corners of an STL.</strong></p>
+<pre><code class="language-python"># triangles: array of shape (n, 3, 3) from an STL reader. Merge corners that have the same coordinates
+corners = triangles.reshape(-1, 3)
+points, corner_point = np.unique(np.round(corners, 6), axis=0, return_inverse=True)
+faces = corner_point.reshape(-1, 3)
+</code></pre>
+<p>Rounding first makes coordinates that differ in the last digit merge. After this, <code>points</code> and <code>faces</code> are an
+ordinary mesh with shared points.</p>
+<p><strong>Bounding box, and what it is good for.</strong> <code>points.min(axis=0)</code> and <code>points.max(axis=0)</code>. It gives the size
+(units), the orientation (the longest side of a wing is the span), the position (centred or not, half model),
+and a cheap sanity check against any length in the table. A single stray point (a probe, a leftover) inflates
+it; compare with percentiles (<code>np.percentile(points, [1, 99], axis=0)</code>) if the box looks too big.</p>
+<h2 id="15-data-on-a-mesh-point-data-and-cell-data">1.5 Data on a mesh: point data and cell data</h2>
+<p>A field is stored either <strong>on points</strong> (one value per point) or <strong>on cells</strong> (one value per cell).</p>
+<div class='tw'><table>
+<thead>
+<tr>
+<th></th>
+<th>Point data</th>
+<th>Cell data</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Length of the array</td>
+<td>number of points</td>
+<td>number of cells</td>
+</tr>
+<tr>
+<td>Natural for</td>
+<td>finite-element solvers; smooth pictures (colours are blended across each cell)</td>
+<td>finite-volume CFD solvers (one value per cell is what they compute); integration</td>
+</tr>
+<tr>
+<td>In a legacy VTK file</td>
+<td><code>POINT_DATA n</code></td>
+<td><code>CELL_DATA n</code></td>
+</tr>
+<tr>
+<td>In PyVista</td>
+<td><code>mesh.point_data["name"]</code></td>
+<td><code>mesh.cell_data["name"]</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>How to tell.</strong> The length of the array against the number of points and the number of cells. Do this for every
+file: datasets mix both (the pack's W02 does, on purpose).</p>
+<p><strong>Converting.</strong></p>
+<pre><code class="language-python"># Point data to cell data: the value of a cell is the mean of the values at its corners
+cell_values = point_values[faces].mean(axis=1)
+
+# Cell data to point data: the value of a point is the area-weighted mean of the cells around it
+total = np.zeros(len(points))
+weight = np.zeros(len(points))
+for corner in range(3):
+    np.add.at(total, faces[:, corner], cell_values * areas)
+    np.add.at(weight, faces[:, corner], areas)
+point_values_again = total / weight
+</code></pre>
+<p>PyVista: <code>mesh.point_data_to_cell_data()</code> and <code>mesh.cell_data_to_point_data()</code>.</p>
+<p>Every conversion is an interpolation and smooths the field a little: a sharp peak between two points is
+flattened. In W02 the files that stored pressure on points gave a lift about 0.008 lower after conversion. Convert
+once, in one direction, and check an integral before and after.</p>
+<p><strong>Integrating a field.</strong> An integral over a surface is a sum over cells of <em>value × area</em>:</p>
+<ul>
+<li><strong>area-weighted mean</strong> of a field: <code>(values * areas).sum() / areas.sum()</code>. A plain <code>values.mean()</code> over-counts
+  regions where the mesh is fine, and meshes are fine exactly where the field changes fastest. On one of the
+  pack's wing cases the plain mean of Cp is −0.075 and the area-weighted mean is −0.163: more than a factor of two.</li>
+<li><strong>force from pressure</strong>: <code>-(pressure[:, None] * vectors).sum(axis=0)</code>. The minus sign is there because
+  pressure pushes against the outward normal.</li>
+</ul>
+<p><strong>Moving a field between two meshes</strong> (or onto sampled points). Use a k-d tree to find the nearest source
+locations, then take the nearest value or a distance-weighted mean of a few:</p>
+<pre><code class="language-python">from scipy.spatial import cKDTree
+
+# For each target location, the three nearest source locations and their distances
+tree = cKDTree(source_locations)
+distance, index = tree.query(target_locations, k=3)
+
+# Weights that fall with distance, normalised to add up to one
+weights = 1.0 / np.maximum(distance, 1e-12)
+weights = weights / weights.sum(axis=1, keepdims=True)
+target_values = (source_values[index] * weights).sum(axis=1)
+</code></pre>
+<h2 id="16-a-wing-on-a-mesh">1.6 A wing on a mesh</h2>
+<p>Thomas said the wing is "just what the data is", so this section is only what you need to read such data.</p>
+<div class='tw'><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+<th>From the mesh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Span</td>
+<td>wing tip to wing tip</td>
+<td>bounding-box extent along the span axis (double it for a half model)</td>
+</tr>
+<tr>
+<td>Chord</td>
+<td>leading edge to trailing edge at one span position</td>
+<td>largest minus smallest x of the points in a thin slice at that span position</td>
+</tr>
+<tr>
+<td>Planform area S</td>
+<td>the area of the wing seen from above</td>
+<td>half the sum of the absolute z-parts of the area vectors: <code>0.5 * np.abs(vectors[:, 2]).sum()</code> (upper and lower skin each cover it once)</td>
+</tr>
+<tr>
+<td>Aspect ratio</td>
+<td>span² / planform area; long thin wings have a high value</td>
+<td>from the two above</td>
+</tr>
+<tr>
+<td>Taper ratio</td>
+<td>tip chord / root chord</td>
+<td>from two slices</td>
+</tr>
+<tr>
+<td>Sweep</td>
+<td>how far the wing is angled backwards</td>
+<td>the slope of the leading edge against the span position</td>
+</tr>
+<tr>
+<td>Angle of attack α</td>
+<td>the angle between the wing and the oncoming air</td>
+<td>in the table of runs</td>
+</tr>
+<tr>
+<td>Cp</td>
+<td>pressure coefficient: (pressure − ambient pressure) / dynamic pressure. Zero is ambient, negative is suction, and it cannot exceed about 1 at low speed</td>
+<td>the field on the mesh</td>
+</tr>
+<tr>
+<td>CL, CD</td>
+<td>lift and drag coefficients: force / (dynamic pressure × S)</td>
+<td>in the table; CL can be recomputed from Cp</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Local coordinates.</strong> Raw x, y, z mean different things on different wings. Use the position relative to the
+wing: the <strong>chord fraction</strong> x/c (0 at the leading edge, 1 at the trailing edge) and the <strong>span fraction</strong> (0 at
+the centre line, 1 at the tip). The function <code>wing_coordinates</code> in the template notes computes both by slicing
+the span, so it also works on unstructured meshes. Upper or lower surface is the sign of the z-part of the
+outward normal.</p>
+<p><strong>Lift from the pressure field.</strong></p>
+<pre><code class="language-python"># Planform area and force coefficient vector
+planform = 0.5 * np.abs(vectors[:, 2]).sum()
+force = -(cp[:, None] * vectors).sum(axis=0) / planform
+
+# The mesh is fixed and the air arrives tilted by alpha: lift is the part perpendicular to the flow
+alpha = np.radians(ALPHA_DEG)
+cl = force[2] * np.cos(alpha) - force[0] * np.sin(alpha)
+</code></pre>
+<p>If the reported CL and this number agree, five things are confirmed at once: the reader, the areas, the
+orientation of the normals, the reference area and the axis convention. That one comparison is the most valuable
+data check on a wing dataset. Drag from pressure alone is less robust: it is a small difference of large forward
+and backward forces, and it leaves out friction.</p>
+<p><strong>Coordinate conventions to ask about.</strong> Which axis is the span and which is up. Whether the mesh is rotated
+with the angle of attack or the flow direction is tilted (the two give different force directions). Whether
+pressure is already a coefficient or in pascals.</p>
+<h2 id="17-from-a-mesh-to-model-input">1.7 From a mesh to model input</h2>
+<p>A model needs numbers in a fixed arrangement; a mesh has a different number of points each time, in no
+particular order. Five ways to bridge that, from simplest to most general:</p>
+<div class='tw'><table>
+<thead>
+<tr>
+<th>Representation</th>
+<th>What goes into the model</th>
+<th>Good for</th>
+<th>Limits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A few design parameters</strong></td>
+<td>aspect ratio, sweep, taper, thickness, ... from a table or measured from the mesh</td>
+<td>integrated quantities (CL, CD) with tens to hundreds of designs; any tabular model; easy to explain</td>
+<td>cannot describe shapes outside the parametrisation</td>
+</tr>
+<tr>
+<td><strong>Section slices</strong></td>
+<td>chord, thickness, camber at several span stations</td>
+<td>a richer shape description that is still a table</td>
+<td>needs the notion of a section</td>
+</tr>
+<tr>
+<td><strong>One row per point or cell</strong></td>
+<td>local features (x/c, span fraction, normal, upper or lower) plus the global conditions on every row</td>
+<td>predicting a field with a tabular model (W02; the ONERA baselines)</td>
+<td>each point is predicted on its own; no direct knowledge of neighbours</td>
+</tr>
+<tr>
+<td><strong>Sampled point cloud</strong></td>
+<td>a fixed number of points with normals, sampled by area</td>
+<td>any shape; point-based networks</td>
+<td>needs deep learning and more data</td>
+</tr>
+<tr>
+<td><strong>The mesh as a graph</strong></td>
+<td>points as nodes, mesh edges as edges</td>
+<td>fields on the mesh with neighbour information; graph networks</td>
+<td>training cost; long-range effects need many steps or a multi-scale design</td>
+</tr>
+<tr>
+<td><strong>Signed distance field on a grid</strong></td>
+<td>distance to the surface at every grid point</td>
+<td>convolutional networks</td>
+<td>resolution is lost; memory grows with the cube of the resolution</td>
+</tr>
+</tbody>
+</table></div>
+<p>Start with the simplest one the data can support. With a few dozen wings, that is the first or the third row.</p>
+<p><strong>Sampling points uniformly by area.</strong> Picking mesh points directly over-samples finely meshed regions.</p>
+<pre><code class="language-python"># Choose triangles with probability proportional to their area
+rng = np.random.default_rng(0)
+chosen = rng.choice(len(faces), size=2048, p=areas / areas.sum())
+
+# A uniform random position inside each chosen triangle (the square root makes it uniform)
+r1 = rng.random(2048)
+r2 = rng.random(2048)
+s = np.sqrt(r1)
+samples = (1 - s)[:, None] * p0[chosen] + (s * (1 - r2))[:, None] * p1[chosen] + (s * r2)[:, None] * p2[chosen]
+</code></pre>
+<p><strong>Normalising.</strong> Divide lengths by the chord or the span; use coefficients (Cp, CL) and not raw pressures or
+forces; give angles in one unit. Dimensionless inputs and outputs let a model trained on small wings say
+something about large ones.</p>
+<h2 id="18-size-and-speed">1.8 Size and speed</h2>
+<ul>
+<li><strong>Do the arithmetic.</strong> 100,000 points × 3 coordinates × 4 bytes (<code>float32</code>) = 1.2 MB per case. A thousand cases
+  fit in memory; thirty thousand cases with volume fields do not.</li>
+<li><strong>Vectorise.</strong> 400,000 triangles: the array formula for area vectors takes about a tenth of a second; a Python
+  loop over the cells takes several seconds. On real meshes, loops over cells are the first thing to remove.</li>
+<li><strong>Read once, cache.</strong> Parsing text is slow. Convert each case once to the arrays you need (<code>np.savez</code>, HDF5,
+  Parquet) and load those afterwards.</li>
+<li><strong>Keep one row per case in memory</strong>, not every mesh, when the model works on per-case features.</li>
+<li><strong>Subsample for exploration and for training.</strong> A random 10,000 points per case, drawn by area, is enough for
+  plots and for a first model. Draw a fresh sample each epoch when training a network.</li>
+<li><strong>Use <code>float32</code> for fields</strong> and keep only the arrays you need.</li>
+</ul>
+<h2 id="19-the-traps-in-one-list">1.9 The traps, in one list</h2>
+<ol>
+<li>Units: millimetres in some files.</li>
+<li>Half models: span and area doubled or not.</li>
+<li>Inward normals: every force changes sign.</li>
+<li>Point data treated as cell data: values attached to the wrong places, sometimes without an error.</li>
+<li>A plain mean over cells where an area-weighted mean was needed.</li>
+<li>Features that depend on the mesh resolution (cell counts, unweighted sums).</li>
+<li>Axis conventions: span along y or z; mesh rotated or flow tilted.</li>
+<li>Pressure in pascals where a coefficient was expected.</li>
+<li>Files without a table row, table rows without a file, non-converged cases.</li>
+<li>Splitting points or cells at random, so that the test set contains the wings it was trained on.</li>
+</ol>
+<h2 id="say-it-in-one-minute-mesh-data">Say it in one minute: mesh data</h2>
+<p><em>"A mesh is points, cells that reference those points, and data arrays on points or on cells. For any new file I
+first identify it: surface or volume from the cell types, how many of each element, shared points or a triangle
+soup, the bounding box for units and orientation, closed or open from how many cells use each edge, and where
+the data sit. From there I compute area vectors, check that they add up to zero and that the signed volume is
+positive, and integrate: an area-weighted mean, or a force as minus the sum of pressure times area vector. On a
+wing I compare the integrated lift with the reported one before I trust anything. For modelling I turn the mesh
+into either one row per case with geometric features or one row per point with local coordinates and normals,
+and I split by wing."</em></p>
+<h1 id="part-2-machine-learning">Part 2. Machine learning</h1>
+<h2 id="21-the-pipeline-and-the-reason-for-each-step">2.1 The pipeline, and the reason for each step</h2>
+<div class='tw'><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>What you do</th>
+<th>Why (the sentence to say)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Frame</td>
+<td>name the target, what one row is, how the model will be used, what "good" means</td>
+<td>the use decides the split and the metric</td>
+</tr>
+<tr>
+<td>Load</td>
+<td>read every source, check shapes and keys</td>
+<td>most bugs are in the joins</td>
+</tr>
+<tr>
+<td>First look</td>
+<td>types, ranges, missing values, duplicates</td>
+<td>to find what is broken before it reaches a model</td>
+</tr>
+<tr>
+<td>Clean</td>
+<td>fix or drop, and write down each decision</td>
+<td>every cleaning step is an assumption someone may ask about</td>
+</tr>
+<tr>
+<td>Explore</td>
+<td>plot the target against the main inputs</td>
+<td>the picture chooses the model family</td>
+</tr>
+<tr>
+<td>Split</td>
+<td>hold out what must be new at prediction time</td>
+<td>so the test imitates the real use</td>
+</tr>
+<tr>
+<td>Preprocess in a pipeline</td>
+<td>scaling, encoding, imputation fitted on training data only</td>
+<td>to keep information from leaking out of the test set</td>
+</tr>
+<tr>
+<td>Baseline</td>
+<td>the mean, or a one-line physical formula</td>
+<td>to know what "knowing nothing" scores</td>
+</tr>
+<tr>
+<td>Models</td>
+<td>one simple, one flexible</td>
+<td>to see whether the flexibility is needed</td>
+</tr>
+<tr>
+<td>Evaluate</td>
+<td>on the held-out set, with plots and by group</td>
+<td>an average hides where the model fails</td>
+</tr>
+<tr>
+<td>Interpret</td>
+<td>which inputs matter, in what direction</td>
+<td>to check the model against common sense</td>
+</tr>
+<tr>
+<td>Summarise</td>
+<td>data, model, limits, next step</td>
+<td>the customer needs a decision, not a notebook</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="22-validation-how-to-split">2.2 Validation: how to split</h2>
+<p>The split must copy the way the model will be used. Ask: <strong>what will be new when the model is used?</strong></p>
+<div class='tw'><table>
+<thead>
+<tr>
+<th>What is new at prediction time</th>
+<th>Split</th>
+<th>scikit-learn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a new row from the same population</td>
+<td>random</td>
+<td><code>train_test_split</code>, <code>KFold</code></td>
+</tr>
+<tr>
+<td>a new <strong>wing</strong> (design, machine, patient, site)</td>
+<td>by group: every row of a group on the same side</td>
+<td><code>GroupShuffleSplit</code>, <code>GroupKFold</code></td>
+</tr>
+<tr>
+<td>a later <strong>time</strong></td>
+<td>by time: train on the past, test on the future</td>
+<td>an ordered cut, <code>TimeSeriesSplit</code></td>
+</tr>
+<tr>
+<td>a new <strong>flow condition</strong> on a known shape</td>
+<td>by condition</td>
+<td>group split with the condition as the group</td>
+</tr>
+<tr>
+<td>designs <strong>outside</strong> the range seen so far</td>
+<td>an extra out-of-distribution test: hold out the extremes or a whole family</td>
+<td>a manual mask, or <code>LeaveOneGroupOut</code> over families</td>
+</tr>
+</tbody>
+</table></div>
+<p>PhysicsX's own terms for the first, second and last rows are "ID-design" (random), "OOD-design" (whole baseline
+shapes held out) and "OOD-sim" (another simulator). Using their words for your split shows you know the
+difference matters.</p>
+<p><strong>Three sets, three jobs.</strong> Training fits the model. Validation (or cross-validation folds inside the training
+set) chooses between models and settings. The test set is touched once, at the end. Every decision made on a set
+makes that set's score optimistic.</p>
+<p><strong>Cross-validation</strong> rotates the validation role through k folds: steadier than one split, and it gives a spread.
+With groups use <code>GroupKFold</code>; pass <code>groups=</code> to <code>cross_val_score</code>. Tuning and estimating on the same folds is
+slightly optimistic; nested cross-validation (an outer loop for the estimate, an inner loop for tuning) removes
+that, at k times the cost.</p>
+<p><strong>The effective sample size is the number of groups.</strong> 372 runs of 54 wings is a 54-design problem for anything
+about geometry. Say so; it explains why a simple model with a good feature often wins.</p>
+<p><strong>Leakage: the catalogue.</strong> Leakage is information reaching the model in training that it will not have, or
+should not have, at prediction time.</p>
+<div class='tw'><table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Example</th>
+<th>How to catch it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A feature made from the target</td>
+<td>the pressure part of drag as an input for total drag</td>
+<td>one feature with overwhelming importance; a score that is too good</td>
+</tr>
+<tr>
+<td>A feature known only afterwards</td>
+<td>a measured value recorded after the test</td>
+<td>ask of each column: "do I have this before the simulation runs?"</td>
+</tr>
+<tr>
+<td>Preprocessing fitted on all data</td>
+<td>scaling or PCA before the split</td>
+<td>keep every fitted step inside a <code>Pipeline</code></td>
+</tr>
+<tr>
+<td>Groups on both sides</td>
+<td>the same wing in training and test</td>
+<td>group split; compare with a random split to see the size of the illusion</td>
+</tr>
+<tr>
+<td>Duplicates</td>
+<td>the same run exported twice</td>
+<td><code>df.duplicated()</code> before splitting</td>
+</tr>
+<tr>
+<td>Time</td>
+<td>training on data from after the test period</td>
+<td>split by time</td>
+</tr>
+<tr>
+<td>Tuning on the test set</td>
+<td>choosing settings by the test score</td>
+<td>keep the test set for one final look</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="23-model-families-what-each-is-when-to-use-it">2.3 Model families: what each is, when to use it</h2>
+<div class='tw'><table>
+<thead>
+<tr>
+<th>Family</th>
+<th>How it works, in one sentence</th>
+<th>Use it when</th>
+<th>Watch out for</th>
+<th>Main settings</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Linear / ridge / lasso</td>
+<td>a weighted sum of the inputs; ridge shrinks the weights, lasso sets some to zero</td>
+<td>few data; the relationship is close to linear after a sensible transformation; you must extrapolate or explain</td>
+<td>needs good features; scale inputs when a penalty is used</td>
+<td>penalty strength</td>
+</tr>
+<tr>
+<td>k-nearest neighbours</td>
+<td>predict the average of the k most similar training rows</td>
+<td>a quick baseline; dense, low-dimensional data</td>
+<td>scaling decides what "similar" means; poor in many dimensions</td>
+<td>k, distance weighting</td>
+</tr>
+<tr>
+<td>Decision tree</td>
+<td>a sequence of yes/no questions on single features</td>
+<td>to read a few rules; as a baseline</td>
+<td>unstable; overfits when deep</td>
+<td>depth, minimum leaf size</td>
+</tr>
+<tr>
+<td>Random forest</td>
+<td>many deep trees on resampled data, averaged</td>
+<td>a robust first non-linear model with little tuning</td>
+<td>cannot extrapolate; large in memory</td>
+<td>number of trees, minimum leaf size</td>
+</tr>
+<tr>
+<td>Gradient boosting</td>
+<td>small trees added one after another, each correcting the errors so far</td>
+<td>usually the most accurate on tabular data</td>
+<td>needs early stopping; cannot extrapolate</td>
+<td>learning rate with number of trees, tree size</td>
+</tr>
+<tr>
+<td>Gaussian process</td>
+<td>a smooth function through the data with an uncertainty that grows away from it</td>
+<td>small data (tens to a few thousand rows); you need uncertainty</td>
+<td>cost grows with the cube of the number of rows; kernel choice</td>
+<td>kernel, noise level</td>
+</tr>
+<tr>
+<td>Neural network (MLP)</td>
+<td>layers of weighted sums with non-linearities</td>
+<td>large data; outputs with many components</td>
+<td>needs scaling, tuning, more data</td>
+<td>learning rate, width and depth, weight decay</td>
+</tr>
+<tr>
+<td>PCA + regressor (POD)</td>
+<td>compress each field to a few coefficients, predict those, rebuild the field</td>
+<td>fields on the <strong>same</strong> mesh or grid in every case</td>
+<td>sharp moving features need many modes</td>
+<td>number of components</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Three facts that come up as follow-ups.</strong></p>
+<ul>
+<li><em>Trees cannot extrapolate.</em> A tree predicts the average target of the training rows in a leaf, so its output
+  never leaves the range it has seen. Beyond the training range the prediction is flat, with no warning.</li>
+<li><em>Bias and variance.</em> A model that is too simple misses the pattern (bias: high error on training and test). A
+  model that is too flexible follows the noise (variance: low training error, much higher test error). More
+  data, regularisation or averaging reduce variance; better features or a more flexible model reduce bias.</li>
+<li><em>Boosting against random forest.</em> A forest averages independent deep trees, which reduces variance. Boosting
+  adds shallow trees in sequence, which reduces bias step by step and needs a stopping rule.</li>
+</ul>
+<h2 id="24-metrics">2.4 Metrics</h2>
+<div class='tw'><table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>What it tells</th>
+<th>Use it when</th>
+<th>Weakness</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MAE</td>
+<td>the typical error, in the units of the target</td>
+<td>the default for explaining</td>
+<td>says nothing about rare large errors</td>
+</tr>
+<tr>
+<td>RMSE</td>
+<td>like MAE but large errors count more</td>
+<td>large misses are costly</td>
+<td>dominated by a few bad cases</td>
+</tr>
+<tr>
+<td>R²</td>
+<td>the share of variance explained; 0 is "as good as the mean"</td>
+<td>comparing with the baseline</td>
+<td>misleading when the target range is narrow or the split is easy</td>
+</tr>
+<tr>
+<td>Relative error / MAPE</td>
+<td>error as a share of the true value</td>
+<td>the target spans decades</td>
+<td>breaks down near zero</td>
+</tr>
+<tr>
+<td><strong>Relative L2 of a field</strong></td>
+<td>size of the error field divided by the size of the true field, per case</td>
+<td>comparing cases with strong and weak fields</td>
+<td>one number per case; look at the worst case as well</td>
+</tr>
+<tr>
+<td><strong>Spearman rank correlation</strong></td>
+<td>whether the model orders designs correctly</td>
+<td>choosing the best designs</td>
+<td>ignores the size of the errors</td>
+</tr>
+<tr>
+<td>Top-k hit rate</td>
+<td>how many of the true best k are among the predicted best k</td>
+<td>shortlisting designs for simulation</td>
+<td>depends on k</td>
+</tr>
+<tr>
+<td>Coverage of an interval</td>
+<td>how often the true value falls inside the stated interval</td>
+<td>checking an uncertainty estimate</td>
+<td>says nothing about how wide the intervals are</td>
+</tr>
+</tbody>
+</table></div>
+<p>For classification: accuracy misleads when one class is rare; use precision, recall and F1, the confusion matrix,
+and average precision for rare classes; choose the threshold from the cost of each kind of error.</p>
+<p><strong>Report at the level the customer cares about.</strong> For a field model that means three levels (W02): per cell, per
+case, and the <strong>integrated force</strong> from the predicted field. A field can look right and still integrate to a
+wrong force, because errors that share a direction do not cancel. PhysicsX reports the same finding for drag.</p>
+<h2 id="25-features-for-physical-data">2.5 Features for physical data</h2>
+<ul>
+<li><strong>Dimensionless groups.</strong> Aspect ratio, Reynolds number, chord fraction, coefficients. They mean the same thing
+  on every design, which is what lets a model transfer between designs and scales.</li>
+<li><strong>A physics-shaped feature.</strong> One feature built from a simple theory can replace a lot of model capacity. In
+  W01 a linear model with one such feature reached an error of 0.006 where boosting on the raw inputs reached
+  0.015.</li>
+<li><strong>Predict the correction.</strong> Let a formula give a first estimate and train the model on the ratio or the
+  difference between truth and formula. The model then has an easier job and fails more gently outside the data.</li>
+<li><strong>Transform the target.</strong> A logarithm for targets that span decades; a coefficient in place of a raw force.</li>
+<li><strong>Never use what you would not have.</strong> Anything computed from the simulation result is not an input for
+  predicting that result.</li>
+</ul>
+<h2 id="26-uncertainty">2.6 Uncertainty</h2>
+<div class='tw'><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Idea</th>
+<th>Cost</th>
+<th>Good for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Residual spread</td>
+<td>the spread of held-out errors, one number for all cases</td>
+<td>none</td>
+<td>a first statement: "typically within ±x"</td>
+</tr>
+<tr>
+<td>Quantile regression</td>
+<td>train models for the 5 % and 95 % quantiles</td>
+<td>two more models</td>
+<td>intervals that vary with the input</td>
+</tr>
+<tr>
+<td>Ensemble</td>
+<td>several models on resampled data; their disagreement is the uncertainty</td>
+<td>several trainings</td>
+<td>any model family</td>
+</tr>
+<tr>
+<td>Monte Carlo dropout</td>
+<td>keep dropout switched on at prediction time and predict many times</td>
+<td>several predictions</td>
+<td>neural networks; PhysicsX mentions it for its car models</td>
+</tr>
+<tr>
+<td>Gaussian process</td>
+<td>uncertainty comes with the model and grows away from the data</td>
+<td>fine for small data</td>
+<td>small datasets, choosing the next simulation</td>
+</tr>
+<tr>
+<td>Conformal prediction</td>
+<td>turn held-out errors into intervals with a coverage guarantee</td>
+<td>a held-out calibration set</td>
+<td>any model, when test data resemble calibration data</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Always check calibration</strong>: a 90 % interval should contain the truth about 90 % of the time on held-out data.
+Uncalibrated uncertainties are rescaled after training (PhysicsX describes doing this).</p>
+<p><em>Why uncertainty matters for a surrogate.</em> The model is used to decide which designs to simulate or build. A
+prediction far from the training data should say so. And uncertainty tells you where the next simulation is
+worth the most (active learning).</p>
+<h2 id="27-deep-learning-on-geometry-what-to-know-at-interview-depth">2.7 Deep learning on geometry: what to know at interview depth</h2>
+<p>You will not train one of these in an hour, but the questions are likely, because this is PhysicsX's core.</p>
+<p><strong>The problem.</strong> A mesh has a different number of points each time, in no fixed order, with neighbours defined
+by connectivity. A plain network needs a fixed-length input; a convolutional network needs a regular grid. A
+suitable model must accept any number of points and give the same answer if the points are listed in another
+order (permutation invariance; for one output per point, permutation equivariance).</p>
+<div class='tw'><table>
+<thead>
+<tr>
+<th>Family</th>
+<th>Core idea</th>
+<th>Strength</th>
+<th>Limit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>PointNet</strong></td>
+<td>the same small network on every point, then a maximum over all points gives one global vector</td>
+<td>simple; any number of points</td>
+<td>sees single points and a global summary, nothing in between (PointNet++ adds local neighbourhoods)</td>
+</tr>
+<tr>
+<td><strong>Graph networks</strong> (MeshGraphNets)</td>
+<td>points are nodes, mesh edges are edges; in each message-passing step a node updates itself from its neighbours</td>
+<td>uses the mesh as it is; local physics</td>
+<td>information travels one edge per step, so far-apart regions need many steps or a coarser level</td>
+</tr>
+<tr>
+<td><strong>Transformers on points</strong> (Transolver, point-cloud transformers, AB-UPT)</td>
+<td>attention lets every point use information from all others; to keep the cost down, points are grouped into a limited number of tokens or a subset of anchor points</td>
+<td>long-range effects in one step; scale to large meshes</td>
+<td>memory and data hungry</td>
+</tr>
+<tr>
+<td><strong>Neural operators</strong> (DeepONet, Fourier neural operator)</td>
+<td>learn a mapping between functions, so the result can be evaluated at any location</td>
+<td>independent of one particular discretisation</td>
+<td>the Fourier variant needs a regular grid, or a mapping to one</td>
+</tr>
+<tr>
+<td><strong>Neural fields</strong> (implicit networks)</td>
+<td>a network that takes a position and returns the field value there, conditioned on the shape and the flow</td>
+<td>evaluate anywhere; compact</td>
+<td>needs a shape encoding</td>
+</tr>
+<tr>
+<td><strong>Convolution on voxels or signed distance fields</strong></td>
+<td>put the shape on a regular 3D grid</td>
+<td>reuses image methods</td>
+<td>resolution and memory</td>
+</tr>
+</tbody>
+</table></div>
+<p>Names you may hear, from current benchmark papers: DoMINO (convolution-based), X-MeshGraphNet (graph-based),
+Transolver, GeoTransolver, GAOT and AB-UPT (transformer-based). PhysicsX's post on car aerodynamics describes a
+Transolver-based model of about 28 million parameters and says a point-cloud transformer did similarly.</p>
+<p><strong>What is the same as in a small tabular project.</strong></p>
+<ul>
+<li><strong>Inputs per point</strong>: position (made dimensionless), normal vector, and the flow conditions copied to every
+  point. Exactly the columns of W02.</li>
+<li><strong>Split by design</strong>; report in-distribution and out-of-distribution results separately.</li>
+<li><strong>Loss</strong>: mean squared error on standardised fields, weighted by cell area so that finely meshed regions do
+  not dominate; sometimes an extra term on the integrated force.</li>
+<li><strong>Batching meshes of different sizes</strong>: join the graphs of a batch into one large graph with no edges between
+  cases and keep a vector saying which case each node belongs to; or sample a fixed number of points per case; or
+  pad and mask.</li>
+<li><strong>Symmetries</strong>: positions should enter as relative positions (translation does not matter); mirroring across
+  the aircraft's symmetry plane is a valid augmentation; rotation is not free, because the oncoming flow defines
+  a direction.</li>
+<li><strong>Evaluation</strong>: relative L2 per case, the integrated coefficients, the worst cases, error maps.</li>
+</ul>
+<p><strong>Physics-informed networks, in two sentences.</strong> A physics-informed neural network (PINN) is trained by
+penalising the residual of the governing equations, with little or no data; it solves one case and is hard to
+train for turbulent flow. A data-driven surrogate learns from many simulations and predicts new cases in
+milliseconds; physics still enters through dimensionless features, a physics baseline, or conservation checks.</p>
+<p><strong>A graph network or a table of points?</strong> With a few dozen designs, hand-made local features and boosting (W02)
+are the sensible choice. With thousands of varied shapes, where no hand-made coordinate like "chord fraction"
+exists, learned representations win. Say which regime the data are in.</p>
+<h2 id="28-when-a-model-is-good-in-the-test-and-bad-in-use">2.8 When a model is good in the test and bad in use</h2>
+<p>A checklist to say out loud, in this order:</p>
+<ol>
+<li><strong>Was the test honest?</strong> Random rows where groups should have been held out is the most common cause.</li>
+<li><strong>Is the new case inside the training range?</strong> Check each input against its training range, and combinations
+   (a nearest-neighbour distance to the training set).</li>
+<li><strong>Is the input pipeline the same?</strong> Units, axis conventions, feature code: training and serving must share it.</li>
+<li><strong>Has the data changed?</strong> A new mesher, a new solver setting, a new family of shapes.</li>
+<li><strong>Where is the error?</strong> By group, by region of the input space, by region of the mesh. A pattern points to
+   the cause.</li>
+<li><strong>Then act</strong>: add data where the model is weak, add a physics feature, restrict the stated validity range,
+   or attach an uncertainty and a warning.</li>
+</ol>
+<h2 id="29-how-do-you-interpret-or-evaluate-the-modelling-result">2.9 "How do you interpret or evaluate the modelling result?"</h2>
+<p>This question is the one a candidate recorded from the pair-programming session. A complete answer has six parts:</p>
+<ol>
+<li><strong>Against a baseline.</strong> "The error is 0.043 where predicting the mean gives 0.34."</li>
+<li><strong>On data the model has not seen, split the way it will be used.</strong> "On nine wings that were held out
+   entirely."</li>
+<li><strong>In units the customer understands, at the level they care about.</strong> "Per cell, per case, and as lift."</li>
+<li><strong>Where it fails.</strong> "The error is four to six times larger in the first 5 % of the chord and grows with the
+   angle of attack."</li>
+<li><strong>Whether it makes physical sense.</strong> "The most important inputs are the side of the wing, the angle and the
+   position along the chord; the predicted lift rises steadily with the angle."</li>
+<li><strong>What it is good for, and what next.</strong> "Good for seeing where the load sits; not for the peak value. More
+   wings would help most, because 27 shapes in training is few."</li>
+</ol>
+<h2 id="say-it-in-one-minute-machine-learning">Say it in one minute: machine learning</h2>
+<p><em>"I start from how the model will be used, because that fixes the split and the metric: if it must work on a new
+wing, whole wings are held out. I always have a baseline, then a simple model and a flexible one; on small
+engineering datasets a good physical feature usually matters more than the model family. I keep every fitted
+preprocessing step inside a pipeline to avoid leakage, and I check for the other kinds: features made from the
+target, duplicates, groups on both sides. I report the error against the baseline, by group, and at the level
+the customer cares about, and I say where the model is weak and how far outside the data it can be trusted."</em></p>
+<h1 id="part-3-fastapi">Part 3. FastAPI</h1>
+<p>Every pattern in this part is in <code>study_guide/examples/fastapi_patterns.py</code>, which runs and checks itself
+(<code>python fastapi_patterns.py</code>). The working service for the wing model is in <code>deployment/</code>.</p>
+<h2 id="31-the-mental-model">3.1 The mental model</h2>
+<pre><code>client (browser, script, another service)
+        │  HTTP request:  POST /v1/predict   + JSON body, headers
+        ▼
+server program (Uvicorn)  — speaks HTTP, hands each request to the app
+        ▼
+FastAPI app
+   1. finds the function registered for this method and path      (&quot;path operation&quot;)
+   2. reads and VALIDATES the inputs against the type hints        (Pydantic)   → 422 if wrong
+   3. resolves dependencies (API key check, the loaded model)      (Depends)    → 401 if refused
+   4. calls your function
+   5. converts the return value to JSON, filtered by response_model
+        ▼
+HTTP response:  status code + JSON body
+</code></pre>
+<p>FastAPI is built on two libraries: <strong>Starlette</strong> (the web part: routing, requests, responses, the test client)
+and <strong>Pydantic</strong> (the data part: validation and conversion). Its central idea is that ordinary <strong>type hints</strong>
+do three jobs at once: validate what comes in, serialise what goes out, and generate the documentation.</p>
+<p>Vocabulary: <em>ASGI</em> is the standard interface between a Python web server and an asynchronous Python app.
+<em>Uvicorn</em> is an ASGI server. A <em>path operation</em> is one method on one path, for example <code>POST /predict</code>.
+An <em>endpoint</em> is the same thing in everyday language.</p>
+<h2 id="32-the-smallest-useful-service">3.2 The smallest useful service</h2>
+<pre><code class="language-python">from contextlib import asynccontextmanager
+
+import joblib
+from fastapi import FastAPI
+from pydantic import BaseModel, Field
+
+state = {}
+
+@asynccontextmanager
+async def lifespan(app):
+    # Before the first request: load the model ONCE
+    state[&quot;model&quot;] = joblib.load(&quot;model.joblib&quot;)
+    yield
+    # After the last request: clean up
+    state.clear()
+
+app = FastAPI(title=&quot;Wing lift service&quot;, version=&quot;1.0.0&quot;, lifespan=lifespan)
+
+class WingInput(BaseModel):
+    alpha_deg: float = Field(..., ge=-10, le=25, description=&quot;Angle of attack in degrees&quot;)
+    span_m: float = Field(..., gt=0)
+    area_m2: float = Field(..., gt=0)
+
+class Prediction(BaseModel):
+    cl: float
+    model_version: str
+
+@app.get(&quot;/health&quot;)
+def health():
+    return {&quot;status&quot;: &quot;ok&quot;, &quot;model_loaded&quot;: &quot;model&quot; in state}
+
+@app.post(&quot;/predict&quot;, response_model=Prediction)
+def predict(wing: WingInput):
+    features = [[wing.alpha_deg, wing.span_m, wing.area_m2]]
+    cl = float(state[&quot;model&quot;].predict(features)[0])
+    return {&quot;cl&quot;: cl, &quot;model_version&quot;: &quot;1.0.0&quot;}
+</code></pre>
+<p><strong>Running it.</strong></p>
+<div class='tw'><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fastapi dev main.py</code></td>
+<td>development: reloads when the code changes</td>
+</tr>
+<tr>
+<td><code>fastapi run main.py</code></td>
+<td>production mode</td>
+</tr>
+<tr>
+<td><code>uvicorn main:app --reload</code> / <code>uvicorn main:app --host 0.0.0.0 --port 8000</code></td>
+<td>the same two, calling the server directly</td>
+</tr>
+</tbody>
+</table></div>
+<p>The <code>fastapi</code> command comes with <code>pip install "fastapi[standard]"</code>; underneath it starts Uvicorn. Then:</p>
+<ul>
+<li><code>http://127.0.0.1:8000/docs</code> is an interactive page generated from the code, where each endpoint can be tried;</li>
+<li><code>/redoc</code> is the same documentation in another layout;</li>
+<li><code>/openapi.json</code> is the machine-readable description (the <strong>OpenAPI</strong> schema) from which client code can be
+  generated. The documentation cannot drift from the code, because it is produced from the code.</li>
+</ul>
+<h2 id="33-where-input-comes-from">3.3 Where input comes from</h2>
+<div class='tw'><table>
+<thead>
+<tr>
+<th>Source</th>
+<th>In the URL or request</th>
+<th>In the function signature</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Path parameter</td>
+<td><code>/jobs/abc123</code></td>
+<td><code>def job_status(job_id: str)</code> with <code>@app.get("/jobs/{job_id}")</code></td>
+</tr>
+<tr>
+<td>Query parameter</td>
+<td><code>/wings?limit=10</code></td>
+<td><code>def list_wings(limit: int = 10)</code></td>
+</tr>
+<tr>
+<td>JSON body</td>
+<td><code>{"alpha_deg": 4, ...}</code></td>
+<td><code>def predict(wing: WingInput)</code> (a Pydantic model)</td>
+</tr>
+<tr>
+<td>Header</td>
+<td><code>X-API-Key: ...</code></td>
+<td><code>x_api_key: Annotated[Optional[str], Header()] = None</code></td>
+</tr>
+<tr>
+<td>Form field</td>
+<td>part of a multipart form</td>
+<td><code>alpha_deg: Annotated[float, Form()]</code></td>
+</tr>
+<tr>
+<td>Uploaded file</td>
+<td>part of a multipart form</td>
+<td><code>mesh: Annotated[UploadFile, File()]</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>The rule FastAPI applies: a parameter that appears in the path is a path parameter; a simple type (<code>int</code>, <code>str</code>,
+<code>float</code>) that does not is a query parameter; a Pydantic model is the JSON body. <code>Annotated[type, Marker()]</code> is
+the current way to say "this one is a header / form field / file / dependency".</p>
+<p>A request cannot carry a JSON body <strong>and</strong> an uploaded file at once: files travel as a multipart form, so the
+other inputs of that endpoint are form fields (as in <code>/predict-from-mesh</code>). Forms and files need the
+<code>python-multipart</code> package.</p>
+<h2 id="34-pydantic-describing-and-checking-data">3.4 Pydantic: describing and checking data</h2>
+<pre><code class="language-python">from typing import Literal
+from pydantic import BaseModel, Field, field_validator, model_validator
+
+class WingInput(BaseModel):
+    alpha_deg: float = Field(..., ge=-10, le=25, description=&quot;angle of attack&quot;)
+    span_m: float = Field(..., gt=0)
+    area_m2: float = Field(..., gt=0)
+    airfoil: Literal[&quot;NACA0012&quot;, &quot;NACA2412&quot;] = &quot;NACA0012&quot;
+
+    @field_validator(&quot;span_m&quot;)
+    @classmethod
+    def span_not_absurd(cls, value):
+        # A rule on one field
+        if value &gt; 100:
+            raise ValueError(&quot;span above 100 m: check the units&quot;)
+        return value
+
+    @model_validator(mode=&quot;after&quot;)
+    def aspect_ratio_plausible(self):
+        # A rule that needs several fields together
+        aspect_ratio = self.span_m ** 2 / self.area_m2
+        if aspect_ratio &gt; 40:
+            raise ValueError(&quot;aspect ratio above 40: span and area do not fit together&quot;)
+        return self
+</code></pre>
+<ul>
+<li><code>Field(...)</code> means required; <code>gt</code>, <code>ge</code>, <code>lt</code>, <code>le</code> are limits; <code>description</code> appears in <code>/docs</code>.</li>
+<li><code>Literal[...]</code> restricts a value to a list of choices.</li>
+<li><code>field_validator</code> checks one field; <code>model_validator</code> checks combinations.</li>
+<li><code>wing.model_dump()</code> gives a plain dictionary; <code>WingInput.model_validate(data)</code> builds and checks one from a
+  dictionary.</li>
+<li>A request that breaks any rule is answered with <strong>422</strong> and a message naming the field, before your function
+  runs. The model code only ever sees valid data.</li>
+<li><code>response_model=Prediction</code> does the same on the way out: it guarantees the shape of the answer, <strong>drops any
+  extra keys</strong> your function returned, and documents the response.</li>
+</ul>
+<p><strong>Two levels of checking for an ML service.</strong> <em>Invalid</em> input cannot be answered: a negative span, a missing
+field. Reject it (422). <em>Out-of-range</em> input is legal but lies outside the training data: an angle of 20° when
+training stopped at 10°. Answer it, but flag it (<code>in_training_range: false</code> and a warning with the valid range),
+because an extrapolated prediction must not look like a normal one. The ranges come from metadata saved at
+training time.</p>
+<h2 id="35-status-codes-and-errors">3.5 Status codes and errors</h2>
+<div class='tw'><table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Meaning</th>
+<th>Typical case in a model service</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td>OK</td>
+<td>a prediction</td>
+</tr>
+<tr>
+<td>201</td>
+<td>created</td>
+<td>a resource was stored</td>
+</tr>
+<tr>
+<td>202</td>
+<td>accepted</td>
+<td>a long job was queued; the result comes later</td>
+</tr>
+<tr>
+<td>400</td>
+<td>bad request</td>
+<td>well-formed, but cannot be processed: the uploaded file is not a mesh</td>
+</tr>
+<tr>
+<td>401 / 403</td>
+<td>not authenticated / not allowed</td>
+<td>missing or wrong API key / no permission for this model</td>
+</tr>
+<tr>
+<td>404</td>
+<td>not found</td>
+<td>unknown job ID or model version</td>
+</tr>
+<tr>
+<td>413</td>
+<td>payload too large</td>
+<td>a mesh above the size limit</td>
+</tr>
+<tr>
+<td>422</td>
+<td>validation failed</td>
+<td>a field of the wrong type or outside its limits (FastAPI does this for you)</td>
+</tr>
+<tr>
+<td>429</td>
+<td>too many requests</td>
+<td>rate limit</td>
+</tr>
+<tr>
+<td>500</td>
+<td>server error</td>
+<td>an unexpected exception: should be rare, and logged</td>
+</tr>
+<tr>
+<td>503</td>
+<td>service unavailable</td>
+<td>not ready, for example the model is still loading</td>
+</tr>
+</tbody>
+</table></div>
+<p>Raise them with <code>raise HTTPException(status_code=404, detail="unknown job")</code>. For your own exception types,
+register one handler so every endpoint answers in the same shape:</p>
+<pre><code class="language-python">class MeshError(Exception):
+    pass
+
+@app.exception_handler(MeshError)
+async def mesh_error_handler(request: Request, error: MeshError):
+    return JSONResponse(status_code=400, content={&quot;detail&quot;: f&quot;could not read the mesh: {error}&quot;})
+</code></pre>
+<p>The 4xx codes mean "the caller should change the request"; the 5xx codes mean "the service has a problem".
+Getting that distinction right matters for whoever monitors the service: 5xx is what alerts are set on.</p>
+<h2 id="36-def-or-async-def">3.6 <code>def</code> or <code>async def</code></h2>
+<p>The rule from the FastAPI documentation:</p>
+<ul>
+<li>the function calls a library with <code>await</code> → <strong><code>async def</code></strong>;</li>
+<li>the function calls something that blocks and has no <code>await</code> form (most database drivers, file reading, a
+  scikit-learn <code>predict</code>) → <strong>plain <code>def</code></strong>;</li>
+<li>unsure → <strong>plain <code>def</code></strong>.</li>
+</ul>
+<p>What happens underneath: an <code>async def</code> endpoint runs on the <strong>event loop</strong>, a single thread that switches
+between requests whenever one of them waits at an <code>await</code>. A plain <code>def</code> endpoint is run in a <strong>thread pool</strong>
+(about 40 threads by default) and awaited from the loop, so it does not block the loop.</p>
+<p>The mistake to avoid: a blocking call inside <code>async def</code>. Nothing in an <code>async def</code> function gives control back
+to the loop except an <code>await</code>, so a two-second model call there freezes <strong>every</strong> other request for two seconds.</p>
+<p>For machine learning specifically:</p>
+<ul>
+<li>Model inference is <strong>CPU-bound</strong>: the time goes into computing, not waiting. <code>async</code> does not speed it up.</li>
+<li>Put inference in a plain <code>def</code> endpoint. It then runs in the thread pool and the server stays responsive.</li>
+<li>Threads do not give real parallelism for pure-Python work (the interpreter lock), though NumPy and most ML
+  libraries release the lock inside their heavy routines. For real parallelism use several <strong>processes</strong>:
+  workers or replicas (section 3.14).</li>
+<li>For long jobs do not hold the request open at all: queue the job and return 202 (section 3.11).</li>
+</ul>
+<h2 id="37-lifespan-load-the-model-once">3.7 Lifespan: load the model once</h2>
+<p>The <code>lifespan</code> function (section 3.2) runs its first half before the app accepts requests and its second half at
+shutdown. It is the place for anything expensive and shared: the model, a database connection pool.</p>
+<ul>
+<li>Loading inside the request function would add the load time to every prediction.</li>
+<li>The older <code>@app.on_event("startup")</code> and <code>"shutdown"</code> decorators are deprecated in favour of <code>lifespan</code>.</li>
+<li><strong>Each worker process loads its own copy.</strong> Processes do not share memory. The FastAPI documentation gives the
+  arithmetic: a 1 GB model with four workers needs 4 GB.</li>
+<li>The app does not receive requests until the start-up half has finished, which is what a readiness check
+  relies on (section 5.4).</li>
+</ul>
+<h2 id="38-dependencies">3.8 Dependencies</h2>
+<p>A parameter declared with <code>Depends(some_function)</code> is filled in by FastAPI on every request by calling that
+function. Use it for whatever several endpoints share.</p>
+<pre><code class="language-python">from typing import Annotated
+from fastapi import Depends, Header, HTTPException, status
+
+def get_model():
+    # Provide the model that was loaded at start-up
+    return state[&quot;model&quot;]
+
+def require_api_key(x_api_key: Annotated[str | None, Header()] = None):
+    # Refuse the request unless the right key is in the X-API-Key header
+    if x_api_key != os.environ.get(&quot;API_KEY&quot;):
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail=&quot;missing or wrong API key&quot;)
+
+@app.post(&quot;/predict&quot;, response_model=Prediction, dependencies=[Depends(require_api_key)])
+def predict(wing: WingInput, model: Annotated[FakeModel, Depends(get_model)]):
+    cl = model.predict([wing.model_dump()])[0]
+    return {&quot;cl&quot;: cl, &quot;model_version&quot;: model.version}
+</code></pre>
+<p>Why it is worth the extra line:</p>
+<ul>
+<li>endpoints stay short and say what they need;</li>
+<li>a dependency can itself have dependencies (a user lookup that needs a database session);</li>
+<li>a dependency written with <code>yield</code> can clean up after the request (close the session);</li>
+<li><strong>in tests, a dependency can be replaced</strong>: <code>app.dependency_overrides[get_model] = lambda: StubModel()</code> swaps
+  the real model for a small fake one, so API tests run fast and do not depend on a trained artefact.</li>
+</ul>
+<h2 id="39-routers-and-versions">3.9 Routers and versions</h2>
+<pre><code class="language-python">from fastapi import APIRouter
+
+v1 = APIRouter(prefix=&quot;/v1&quot;, tags=[&quot;v1&quot;], dependencies=[Depends(require_api_key)])
+
+@v1.post(&quot;/predict&quot;, response_model=Prediction)
+def predict(wing: WingInput):
+    ...
+
+app.include_router(v1)
+</code></pre>
+<p>An <code>APIRouter</code> groups endpoints: one file per topic in a larger project, a shared prefix, shared dependencies.
+The prefix is also how the <strong>API version</strong> is expressed: <code>/v1/predict</code>. When the contract changes (a field is
+renamed or removed), add <code>/v2</code> and keep <code>/v1</code> alive until clients have moved.</p>
+<p>Keep two versions apart: the <strong>API version</strong> changes when the contract changes; the <strong>model version</strong> changes
+with every retraining while the contract stays the same. Return the model version in every response.</p>
+<h2 id="310-middleware">3.10 Middleware</h2>
+<p>Middleware is code that wraps every request: it runs before the endpoint and again after it.</p>
+<pre><code class="language-python">import time, uuid
+from fastapi import Request
+
+@app.middleware(&quot;http&quot;)
+async def add_timing(request: Request, call_next):
+    started = time.perf_counter()
+    response = await call_next(request)
+    response.headers[&quot;X-Process-Time-ms&quot;] = f&quot;{(time.perf_counter() - started) * 1000:.1f}&quot;
+    response.headers[&quot;X-Request-ID&quot;] = request.headers.get(&quot;X-Request-ID&quot;, str(uuid.uuid4()))
+    return response
+</code></pre>
+<p>Typical uses: timing, a request ID that appears in every log line of that request, CORS headers
+(<code>CORSMiddleware</code>, needed when a web page on another address calls the API), compression.</p>
+<h2 id="311-long-jobs-background-tasks-and-queues">3.11 Long jobs: background tasks and queues</h2>
+<p>A request should return within seconds. A prediction on a large mesh, or a batch of thousands of designs, can
+take longer. The pattern:</p>
+<pre><code class="language-python">from fastapi import BackgroundTasks, status
+
+@app.post(&quot;/jobs&quot;, status_code=status.HTTP_202_ACCEPTED)
+def submit_job(wing: WingInput, background: BackgroundTasks):
+    job_id = str(uuid.uuid4())
+    jobs[job_id] = {&quot;status&quot;: &quot;running&quot;}
+    background.add_task(run_job, job_id, wing.model_dump())
+    return {&quot;job_id&quot;: job_id, &quot;status_url&quot;: f&quot;/jobs/{job_id}&quot;}
+
+@app.get(&quot;/jobs/{job_id}&quot;)
+def job_status(job_id: str):
+    if job_id not in jobs:
+        raise HTTPException(status_code=404, detail=&quot;unknown job&quot;)
+    return jobs[job_id]
+</code></pre>
+<ol>
+<li><code>POST /jobs</code> stores the input, starts the work and answers <strong>202 Accepted</strong> with a job ID at once.</li>
+<li>The client asks <code>GET /jobs/{id}</code> until the status is <code>done</code>, then reads the result.</li>
+</ol>
+<p><code>BackgroundTasks</code> runs the work in the same process after the response is sent. That is fine for small follow-up
+work (writing a log, sending a notification). It is <strong>not</strong> a job system: the work is lost if the process
+restarts, it competes with requests for the same CPU, and the <code>jobs</code> dictionary above exists in one process only.
+For real workloads put a <strong>queue</strong> between the API and separate <strong>worker</strong> processes (Celery, RQ or Arq with
+Redis; a cloud queue), and keep job state in a database or Redis. Workers then scale on their own, can sit on
+GPU machines, and a crashed job can be retried.</p>
+<h2 id="312-files-in-and-out">3.12 Files in and out</h2>
+<p><strong>In.</strong> <code>UploadFile</code> gives a file-like object (<code>mesh.file.read()</code>), the file name and the content type.</p>
+<ul>
+<li>Enforce a <strong>size limit</strong> and answer 413 above it.</li>
+<li>Parse inside <code>try/except</code> and turn a parse failure into 400 with a readable message, not a 500.</li>
+<li>Do not trust the file name or extension; look at the content.</li>
+<li>For meshes of hundreds of megabytes, do not send them through the API: let the client upload to object storage
+  (a pre-signed URL) and send a reference; process as a job.</li>
+</ul>
+<p><strong>Out.</strong> A predicted field on 100,000 points is a poor fit for a JSON list. Options: return a file
+(<code>FileResponse</code> for a file on disk, <code>Response(content=..., media_type=...)</code> for bytes in memory,
+<code>StreamingResponse</code> for something produced piece by piece); or write the result to storage and return a link;
+or return a compact binary format. Return the small things (integrated coefficients, warnings, model version) as
+JSON either way.</p>
+<h2 id="313-testing">3.13 Testing</h2>
+<pre><code class="language-python">from fastapi.testclient import TestClient
+from wing_service.main import app
+
+def test_negative_span_is_rejected():
+    with TestClient(app) as client:
+        response = client.post(&quot;/predict&quot;, json={&quot;alpha_deg&quot;: 4, &quot;span_m&quot;: -1, &quot;area_m2&quot;: 12})
+        assert response.status_code == 422
+</code></pre>
+<ul>
+<li><code>TestClient</code> calls the app in-process; no server is started. It needs the <code>httpx</code> package.</li>
+<li><strong>Using it in a <code>with</code> block runs the lifespan</strong>, so the model is loaded. Without <code>with</code>, start-up code does
+  not run.</li>
+<li>In pytest, create the client once in a fixture and share it between tests.</li>
+<li>What to test in a model service:</li>
+<li>the happy path returns 200 and a plausible value;</li>
+<li>each kind of rejection (422 for bad fields, 400 for a bad file, 401 without a key);</li>
+<li>the out-of-range warning appears when it should;</li>
+<li>a <strong>behaviour</strong>: more angle of attack gives more lift; a batch gives the same answers as single calls;</li>
+<li>the feature functions on their own, on hand-made inputs with known answers (a flat rectangle whose area you
+    can compute in your head), without HTTP.</li>
+<li>Use <code>app.dependency_overrides</code> to replace the model or the authentication in tests.</li>
+</ul>
+<h2 id="314-running-it-for-real">3.14 Running it for real</h2>
+<p><strong>Workers.</strong> One Uvicorn process uses one CPU core for Python code. To use more cores, or to survive the crash
+of one process, run several: <code>fastapi run --workers 4 main.py</code> (or <code>uvicorn main:app --workers 4</code>).</p>
+<p><strong>In a container</strong>, following the pattern of the current FastAPI documentation (an official Python base image,
+dependencies before code, <code>fastapi run</code> in exec form):</p>
+<pre><code class="language-dockerfile">FROM python:3.12-slim
+WORKDIR /code
+
+# Dependencies first: this layer is rebuilt only when requirements.txt changes
+COPY ./requirements.txt /code/requirements.txt
+RUN pip install --no-cache-dir --upgrade -r /code/requirements.txt
+
+# The code last, because it changes most often
+COPY ./app /code/app
+
+# Exec form (a JSON list), so the process receives the stop signal and shuts down cleanly
+CMD [&quot;fastapi&quot;, &quot;run&quot;, &quot;app/main.py&quot;, &quot;--port&quot;, &quot;80&quot;]
+</code></pre>
+<p>(This Dockerfile and the one in <code>deployment/</code> were not built here, because Docker is not available in my
+workspace; build yours once before the session.)</p>
+<p>Points the documentation makes, each of which is a possible question:</p>
+<ul>
+<li>Use the <strong>exec form</strong> of <code>CMD</code> (the list). With the shell form the app does not shut down gracefully and the
+  shutdown half of <code>lifespan</code> may not run.</li>
+<li><strong>On Kubernetes or a similar cluster: one process per container</strong>, no <code>--workers</code>. The cluster does the
+  replication by running more containers, and memory per container stays predictable.</li>
+<li><strong>On a single server or with Docker Compose</strong>: several workers inside one container is reasonable.</li>
+<li>Behind a proxy that handles HTTPS, add <code>--proxy-headers</code> so the app trusts the proxy's information about the
+  original request.</li>
+<li>The old official image (<code>tiangolo/uvicorn-gunicorn-fastapi</code>) is deprecated: build from the official Python
+  image as above.</li>
+<li>Work that must happen once before start (a database migration) runs in a separate step, for example a
+  Kubernetes init container, not in every replica.</li>
+<li><strong>HTTPS</strong> is normally handled by a component in front of the app (a "TLS termination proxy": Traefik, Nginx,
+  a cloud load balancer), not by the app.</li>
+</ul>
+<p>(<code>CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "80"]</code> is the equivalent without the <code>fastapi</code>
+command, and is what the pack's <code>deployment/Dockerfile</code> uses.)</p>
+<h2 id="315-making-it-fast-enough">3.15 Making it fast enough</h2>
+<ul>
+<li>Load the model once (lifespan). Check this first when a service is slow.</li>
+<li>Offer a <strong>batch endpoint</strong>: one <code>predict</code> call for a thousand rows is far cheaper than a thousand requests.</li>
+<li>Measure where the time goes: parsing the input, computing features, inference, serialising the output. For a
+  mesh request the model is often the smallest part.</li>
+<li>Cache what repeats: the features of a geometry that is scored at many flow conditions, keyed by a hash of the
+  mesh.</li>
+<li>Keep heavy work off the event loop (plain <code>def</code>, or a queue).</li>
+<li>Then scale out: more replicas behind a load balancer.</li>
+</ul>
+<h2 id="316-security-checklist">3.16 Security checklist</h2>
+<p>HTTPS in front of the service. Authentication on every endpoint that is not a health check (an API key or an
+OAuth2 token, checked in a dependency). Limits on body size, upload size and request rate. Validation of every
+input. <strong>Never load a pickle or joblib file that came from a user</strong>: loading one can execute code. Secrets from
+the environment or a secret store, never in the code or the image. No customer geometry in logs. Generic error
+messages to the client, details in the server log.</p>
+<h2 id="317-fastapi-and-flask-in-three-sentences">3.17 FastAPI and Flask, in three sentences</h2>
+<p>Flask is a minimal framework on the older synchronous interface (WSGI); validation, serialisation and
+documentation are added by hand or with extensions. FastAPI uses the asynchronous interface (ASGI) and derives
+all three from type hints. For a new model service FastAPI means less code and fewer input-handling bugs; Flask
+remains a sound choice where it is already the standard.</p>
+<h2 id="say-it-in-one-minute-fastapi">Say it in one minute: FastAPI</h2>
+<p><em>"FastAPI turns type hints into validation, serialisation and documentation. I describe the request and the
+response as Pydantic models with limits, so bad input is rejected with a 422 before the model runs, and I flag
+inputs that are valid but outside the training range. The model is loaded once in the lifespan function. The
+prediction endpoint is a plain <code>def</code>, because inference is CPU-bound and plain functions run in a thread pool
+and do not block the event loop. Shared concerns such as the API key and access to the model are dependencies,
+which I can override in tests. I test with <code>TestClient</code> inside a <code>with</code> block so the lifespan runs: the happy
+path, each rejection, and a behaviour such as 'more angle gives more lift'. For long jobs I return 202 with a
+job ID and let workers behind a queue do the work. In a container I use the exec form of <code>CMD</code>, one process per
+container on Kubernetes, and a health endpoint that reports whether the model is loaded."</em></p>
+<h1 id="part-4-mlops">Part 4. MLOps</h1>
+<h2 id="41-what-it-is-and-why-it-exists">4.1 What it is and why it exists</h2>
+<p>MLOps is the set of practices that take a model from a notebook to something that runs reliably for other
+people, and keep it working. It exists because an ML system differs from ordinary software in ways that break
+ordinary habits:</p>
+<div class='tw'><table>
+<thead>
+<tr>
+<th>Ordinary software</th>
+<th>An ML system</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>behaviour is defined by <strong>code</strong></td>
+<td>behaviour is defined by <strong>code + data + a trained model</strong></td>
+</tr>
+<tr>
+<td>a test passes or fails</td>
+<td>quality is a number on a dataset, and it is never 100 %</td>
+</tr>
+<tr>
+<td>a release changes behaviour</td>
+<td>behaviour also changes when <strong>the world changes</strong> and nothing was released</td>
+</tr>
+<tr>
+<td>one artefact to version</td>
+<td>three things to version, plus the environment</td>
+</tr>
+<tr>
+<td>deploy a program</td>
+<td>deploy a model <strong>and</strong> the pipeline that can rebuild it</td>
+</tr>
+</tbody>
+</table></div>
+<p>The aim, in one sentence: <strong>any prediction can be traced to a model version, any model version to the exact
+data and code that produced it, and a new version can be released or rolled back without drama.</strong></p>
+<p>Only a small part of a real ML system is the model code. Around it sit data collection, data checks, feature
+code, configuration, the serving infrastructure, monitoring, and process management. Interview questions on
+MLOps are questions about that surrounding part.</p>
+<h2 id="42-three-levels-of-maturity">4.2 Three levels of maturity</h2>
+<p>Google's widely cited guide describes three levels. Naming them shows you can place a team, including your own
+past projects, on a scale.</p>
+<div class='tw'><table>
+<thead>
+<tr>
+<th>Level</th>
+<th>What it looks like</th>
+<th>What is missing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>0. Manual</strong></td>
+<td>every step is run by hand, often in notebooks; a data scientist hands a model file to an engineer; releases are rare; no CI/CD; little monitoring</td>
+<td>the model degrades unnoticed; training and serving code can drift apart</td>
+</tr>
+<tr>
+<td><strong>1. Automated training pipeline</strong></td>
+<td>the steps from data to a validated model run as one orchestrated pipeline, the same in development and production; the model is <strong>retrained automatically</strong> when triggered; data validation and model validation are steps of the pipeline</td>
+<td>changing the pipeline itself is still manual and untested</td>
+</tr>
+<tr>
+<td><strong>2. Automated CI/CD of the pipeline</strong></td>
+<td>pipeline code is built, tested and deployed automatically, so new ideas reach production quickly; a model registry, a metadata store and an orchestrator tie it together</td>
+<td>(the target state)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Three abbreviations go with this:</p>
+<ul>
+<li><strong>CI, continuous integration</strong>: every change is built and tested automatically. In ML that covers code <em>and</em>
+  checks on data, data schemas and models.</li>
+<li><strong>CD, continuous delivery</strong>: a tested change can be released automatically. In ML the thing delivered is often
+  a training pipeline, which in turn delivers a prediction service.</li>
+<li><strong>CT, continuous training</strong>: unique to ML. The system retrains and re-serves models automatically.</li>
+</ul>
+<p><strong>What triggers retraining:</strong> on demand; on a schedule (daily, weekly); when new training data arrive; when the
+measured performance drops; when the distribution of the inputs shifts.</p>
+<p><strong>Two kinds of data problem, two different reactions.</strong> A <em>schema</em> problem (a missing column, a wrong type, an
+unexpected category) means something is broken: stop the pipeline and investigate. A <em>value</em> shift (the
+statistics of a feature have moved) means the world has changed: that is a reason to retrain.</p>
+<h2 id="43-what-gets-versioned">4.3 What gets versioned</h2>
+<div class='tw'><table>
+<thead>
+<tr>
+<th>Thing</th>
+<th>How</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Code</td>
+<td>git; reviewed changes</td>
+<td>to know what ran</td>
+</tr>
+<tr>
+<td>Data</td>
+<td>an immutable snapshot with an identifier or hash; tools such as DVC or lakeFS; or dated, write-once folders in object storage</td>
+<td>"the same code on different data" is a different model</td>
+</tr>
+<tr>
+<td>Environment</td>
+<td>pinned dependency versions (a lock file), a container image</td>
+<td>a pickled scikit-learn model may not load, or may behave differently, under another library version</td>
+</tr>
+<tr>
+<td>Configuration</td>
+<td>settings in files under git, not edited by hand in notebooks</td>
+<td>to rerun exactly</td>
+</tr>
+<tr>
+<td>Model</td>
+<td>one artefact holding preprocessing <strong>and</strong> model, with a version</td>
+<td>so serving cannot preprocess differently from training</td>
+</tr>
+<tr>
+<td>Model metadata</td>
+<td>training date, data version, code version (git commit), metrics, valid input ranges, library versions</td>
+<td>to trace, compare and decide</td>
+</tr>
+</tbody>
+</table></div>
+<p>For simulation data add: <strong>the solver, its version, the mesh settings and the turbulence model</strong>. They are part
+of how the data were made, and a model trained on one set-up does not automatically transfer to another
+(PhysicsX's own tests across simulators show a large drop).</p>
+<p><strong>Experiment tracking.</strong> Each training run records its parameters, metrics, artefacts and code version in one
+place, so runs can be compared and reproduced. MLflow, named in PhysicsX's job description, is the common
+open-source tool (Weights &amp; Biases is a hosted alternative). Run with MLflow 3.18 (in MLflow 2 the argument
+<code>name</code> is called <code>artifact_path</code>):</p>
+<pre><code class="language-python">import mlflow
+
+with mlflow.start_run():
+    mlflow.log_param(&quot;model&quot;, &quot;hist_gradient_boosting&quot;)
+    mlflow.log_metric(&quot;cv_mae&quot;, 0.041)
+    mlflow.sklearn.log_model(final_model, name=&quot;model&quot;, registered_model_name=&quot;wing-pressure&quot;)
+</code></pre>
+<p><strong>The model registry.</strong> A store of model versions with their metadata. Serving asks the registry for "the
+production version of model X", so promoting or rolling back a model is a change in the registry, not a rebuild.</p>
+<ul>
+<li>In MLflow a registered model has numbered <strong>versions</strong>.</li>
+<li>A version can carry <strong>aliases</strong>, such as <code>champion</code> for the one serving production traffic and <code>challenger</code>
+  for a candidate. Serving loads <code>models:/wing-pressure@champion</code>; moving the alias to another version changes
+  what is served.</li>
+<li>The older fixed <strong>stages</strong> (Staging, Production, Archived) have been deprecated since MLflow 2.9 in favour of
+  aliases and tags. If an interviewer mentions stages, it is the same idea in its earlier form.</li>
+</ul>
+<pre><code class="language-python">from mlflow import MlflowClient
+
+client = MlflowClient()
+client.set_registered_model_alias(&quot;wing-pressure&quot;, &quot;champion&quot;, 3)      # version 3 now serves production
+model = mlflow.pyfunc.load_model(&quot;models:/wing-pressure@champion&quot;)
+</code></pre>
+<p><strong>Feature store.</strong> A system that computes features once and serves the same values to training and to
+prediction. Worth it with many models, shared features and features that change over time. For a few models
+whose features come from the request itself (geometry from an uploaded mesh), a <strong>shared feature module</strong>
+imported by both training and serving does the same job with far less machinery. That is the design in
+<code>deployment/</code>.</p>
+<h2 id="44-pipelines">4.4 Pipelines</h2>
+<p>A training pipeline is a chain of steps with defined inputs and outputs:</p>
+<pre><code>ingest → validate data → build features → train → evaluate → validate model → register → (deploy)
+</code></pre>
+<p>Properties to name:</p>
+<ul>
+<li><strong>Each step is a function or a container with explicit inputs and outputs</strong>, so it can be tested alone and
+  rerun.</li>
+<li><strong>Idempotent</strong>: running a step twice with the same inputs gives the same result and does no harm.</li>
+<li><strong>Cached</strong>: a step whose inputs have not changed is skipped.</li>
+<li><strong>Orchestrated</strong>: a tool runs the steps in order, retries failures, records what ran. Airflow, Prefect, Dagster,
+  Kubeflow Pipelines and Argo Workflows are the usual names; cloud ML platforms have their own.</li>
+<li><strong>The same pipeline in development and production</strong>, with different configuration.</li>
+<li><strong>Gates</strong>: the pipeline stops if the data check fails, and does not register a model that is worse than the
+  one in production.</li>
+</ul>
+<h2 id="45-testing-an-ml-system">4.5 Testing an ML system</h2>
+<div class='tw'><table>
+<thead>
+<tr>
+<th>Level</th>
+<th>What it checks</th>
+<th>Example from the pack</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unit tests</td>
+<td>feature and mesh functions on small hand-made inputs with known answers</td>
+<td>a flat rectangle has planform area 4; a half model gives the same wing</td>
+</tr>
+<tr>
+<td>Data tests</td>
+<td>schema, types, ranges, missing values, duplicates, keys that join</td>
+<td>every case has a file; Cp ≤ 1; the integrated lift reproduces the reported lift</td>
+</tr>
+<tr>
+<td>Model tests</td>
+<td>minimum quality on a fixed evaluation set; <strong>behaviour</strong></td>
+<td>more angle of attack gives more lift; a mirrored wing gives the mirrored answer</td>
+</tr>
+<tr>
+<td>Integration tests</td>
+<td>the whole path through the API</td>
+<td><code>TestClient</code>: good request, bad request, file upload</td>
+</tr>
+<tr>
+<td>Regression tests</td>
+<td>a new model against the current one on a "golden" set, overall and by segment</td>
+<td>the new model must not be worse on any wing family</td>
+</tr>
+<tr>
+<td>Load tests</td>
+<td>latency and throughput under realistic traffic</td>
+<td>95th-percentile latency at the expected request rate</td>
+</tr>
+</tbody>
+</table></div>
+<p>Three kinds of behaviour test are worth naming:</p>
+<ul>
+<li><strong>Invariance</strong>: a change that should not matter does not change the output (the order of the points; the unit
+  system after conversion).</li>
+<li><strong>Directional</strong>: a change that should matter moves the output the right way (more angle, more lift).</li>
+<li><strong>Minimum functionality</strong>: simple cases with known answers (a symmetric section at zero angle gives zero lift).</li>
+</ul>
+<p>All of these run in CI on every change. A failing data test or a quality gate blocks the release in the same
+way a failing unit test does.</p>
+<h2 id="46-monitoring">4.6 Monitoring</h2>
+<p>A deployed model can be technically healthy and wrong. Monitor four layers.</p>
+<div class='tw'><table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>What to watch</th>
+<th>Alert when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Service</strong></td>
+<td>request rate, error rate, latency (median and 95th percentile), CPU and memory, restarts</td>
+<td>5xx errors rise; latency exceeds the target; a container keeps restarting</td>
+</tr>
+<tr>
+<td><strong>Inputs</strong></td>
+<td>the distribution of each feature against training; the share of out-of-range and invalid requests; missing values</td>
+<td>a feature has shifted; many requests fall outside the training range</td>
+</tr>
+<tr>
+<td><strong>Outputs</strong></td>
+<td>the distribution of predictions; the share of low-confidence answers</td>
+<td>predictions drift without a change in inputs, or pile up at an extreme</td>
+</tr>
+<tr>
+<td><strong>Quality</strong></td>
+<td>error against the true value, once it is known</td>
+<td>the error exceeds the level measured at release</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The true value often arrives late or never.</strong> For a surrogate, "truth" appears when someone runs the real
+simulation for a design the model scored. Log predictions with an identifier so that they can be joined to the
+truth later, and route a sample of requests to the solver on purpose, to keep measuring.</p>
+<p><strong>Vocabulary.</strong></p>
+<ul>
+<li><em>Data drift</em> (covariate shift): the inputs change; the relationship between input and output does not.
+  Example: customers start sending wings with higher sweep than anything in training.</li>
+<li><em>Concept drift</em>: the relationship itself changes. Example: the solver or its turbulence model is replaced, so
+  the same wing now has a different "true" answer.</li>
+<li><em>Training/serving skew</em>: the same input is processed differently in training and in serving, because two
+  pieces of code were supposed to do the same thing. Prevented by sharing the code.</li>
+</ul>
+<p><strong>Measuring drift of one feature.</strong> Two standard measures, both tested:</p>
+<pre><code class="language-python">import numpy as np
+from scipy.stats import ks_2samp
+
+def psi(reference, current, bins=10):
+    # Population stability index: compare the share of values in each bin (bins from the reference quantiles)
+    edges = np.quantile(reference, np.linspace(0, 1, bins + 1))
+    edges[0], edges[-1] = -np.inf, np.inf
+    reference_share = np.histogram(reference, edges)[0] / len(reference)
+    current_share = np.histogram(current, edges)[0] / len(current)
+    reference_share = np.clip(reference_share, 1e-6, None)
+    current_share = np.clip(current_share, 1e-6, None)
+    return float(((current_share - reference_share) * np.log(current_share / reference_share)).sum())
+
+print(psi(training_values, live_values))                 # about 0.00 for the same distribution, 0.97 after a shift
+print(ks_2samp(training_values, live_values).pvalue)     # Kolmogorov-Smirnov test: small p-value = different
+</code></pre>
+<p>A common reading of the population stability index: below 0.1 no meaningful change, 0.1 to 0.25 some change,
+above 0.25 a large change. These thresholds are a convention, not a law. With many rows a statistical test
+flags tiny, harmless differences, so look at the size of the shift as well as the p-value. For geometry, a
+distance to the nearest training shape plays the same role (PhysicsX uses a Chamfer distance between shapes).
+Tools such as Evidently package these checks into reports.</p>
+<p><strong>What to log for every prediction:</strong> a request ID, a timestamp, the model version, the validated inputs or a
+summary and a hash of them (a mesh is too large to log), the prediction, the out-of-range flags, the latency of
+each stage, the status code. Structured (JSON) logs, without confidential geometry.</p>
+<h2 id="47-releasing-a-new-model-safely">4.7 Releasing a new model safely</h2>
+<div class='tw'><table>
+<thead>
+<tr>
+<th>Strategy</th>
+<th>How it works</th>
+<th>Use it when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Shadow</strong></td>
+<td>the new model receives a copy of the traffic; its answers are logged, not returned</td>
+<td>you want to compare on real inputs with no risk</td>
+</tr>
+<tr>
+<td><strong>Canary</strong></td>
+<td>a small share of traffic (say 5 %) goes to the new model; the share grows if the metrics hold</td>
+<td>the default for a service</td>
+</tr>
+<tr>
+<td><strong>A/B test</strong></td>
+<td>two versions serve different users for a set time; an outcome metric is compared</td>
+<td>the question is about user or business effect</td>
+</tr>
+<tr>
+<td><strong>Blue-green</strong></td>
+<td>two complete environments; traffic switches from one to the other at once</td>
+<td>you need an instant switch and an instant way back</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Rollback</strong> must be quick and boring: every image and every model version is immutable and kept in a registry,
+so going back means pointing at the previous version. Decide beforehand which signal triggers it (error rate,
+latency, a quality metric), and automate it where possible.</p>
+<p>Before any of this, the candidate has to pass offline gates: better than, or at least as good as, the current
+model on the fixed evaluation set, overall and on each important segment.</p>
+<h2 id="48-reproducibility">4.8 Reproducibility</h2>
+<p>To rebuild a model months later you need the same <strong>code</strong> (a git commit), the same <strong>data</strong> (a snapshot
+identifier), the same <strong>environment</strong> (a lock file or an image), the same <strong>configuration</strong> (a file under
+version control) and the same <strong>randomness</strong> (fixed seeds). Record all five with the model.</p>
+<p>Remaining sources of difference, worth one sentence: GPU arithmetic and parallel code are not always bit-for-bit
+repeatable, so "reproducible" in practice means "the same within a tolerance", and a test checks that.</p>
+<h2 id="49-mlops-for-simulation-data-and-physics-models">4.9 MLOps for simulation data and physics models</h2>
+<p>The general ideas above take a particular form when the data are simulations and the inputs are geometry.</p>
+<ul>
+<li><strong>Data are expensive and versioned by how they were made.</strong> A simulation can cost hours of computing. The
+  lineage of a training set includes the solver, its version, the mesh settings and the convergence criteria.</li>
+<li><strong>Quality control of the data is physical.</strong> Convergence flags, mass and energy balances, integrated forces
+  that reproduce reported values, limits such as Cp ≤ 1. These are the data tests.</li>
+<li><strong>Drift means new kinds of design.</strong> Monitoring compares incoming geometry with the training set and flags
+  designs outside it. Error grows with distance from the training data.</li>
+<li><strong>Retraining is tied to data generation.</strong> Uncertainty or an out-of-distribution score picks the designs worth
+  simulating next (active learning); the new simulations extend the training set; the pipeline retrains.</li>
+<li><strong>Artefacts are large.</strong> Meshes and fields live in object storage; the model service receives references,
+  not gigabytes.</li>
+<li><strong>Inference may need a GPU</strong>, and requests may take long enough to need a queue.</li>
+<li><strong>Customers may be on-premises or cut off from the internet</strong> (defence, aerospace). Then images and models
+  are delivered as files, there is no outbound telemetry, and monitoring has to run inside the customer's
+  network.</li>
+<li><strong>A prediction comes with a statement of trust</strong>: an uncertainty, an in-range flag, the model version.</li>
+</ul>
+<h2 id="say-it-in-one-minute-mlops">Say it in one minute: MLOps</h2>
+<p><em>"An ML system is code plus data plus a trained model, and it can go wrong without any release, because the
+world changes. So I version all three and the environment, and I record with every model which data and code
+produced it. Training is a pipeline of testable steps, with a data check before training and a quality gate
+before registration; a registry holds the versions and says which one is in production. Tests cover the feature
+code, the data, the model's behaviour and the API. In production I monitor the service, the inputs, the outputs
+and, when the truth becomes available, the error; a shift in the inputs or a drop in quality triggers
+retraining. New models go out gradually, as a shadow or a canary, and rolling back is pointing at the previous
+version."</em></p>
+<h1 id="part-5-deploying-ml-models">Part 5. Deploying ML models</h1>
+<h2 id="51-five-ways-to-serve-a-model">5.1 Five ways to serve a model</h2>
+<div class='tw'><table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>How it works</th>
+<th>Choose it when</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Batch</strong></td>
+<td>a scheduled job scores many inputs and writes the results to a table or files</td>
+<td>answers are needed hourly, nightly or on demand, not instantly; inputs arrive in bulk</td>
+<td>score ten thousand candidate designs overnight</td>
+</tr>
+<tr>
+<td><strong>Online (request–response)</strong></td>
+<td>a service answers each request within a fraction of a second to a few seconds</td>
+<td>a person or a program is waiting</td>
+<td>an engineer changes a wing in a design tool and wants the lift now</td>
+</tr>
+<tr>
+<td><strong>Asynchronous job</strong></td>
+<td>the request is queued, a worker processes it, the client collects the result</td>
+<td>each answer takes seconds to minutes; inputs are large</td>
+<td>a pressure field on a mesh of a million cells</td>
+</tr>
+<tr>
+<td><strong>Streaming</strong></td>
+<td>the model consumes a stream of events and emits results continuously</td>
+<td>data arrive continuously and the answer must follow</td>
+<td>sensor readings checked for anomalies around the clock</td>
+</tr>
+<tr>
+<td><strong>Embedded / edge</strong></td>
+<td>the model runs inside a device or a desktop program</td>
+<td>no network, strict latency, or data that may not leave the site</td>
+<td>a model shipped inside an engineering tool</td>
+</tr>
+</tbody>
+</table></div>
+<p>Batch is the simplest and cheapest to run and to debug: prefer it when nobody is waiting. The first question in
+any deployment discussion is therefore: <strong>who or what consumes the prediction, how fast, how often?</strong></p>
+<h2 id="52-from-notebook-to-service-step-by-step">5.2 From notebook to service, step by step</h2>
+<ol>
+<li><strong>Move reusable code out of the notebook</strong> into a module: loading, cleaning, <strong>feature functions</strong>, training.</li>
+<li><strong>A training script</strong> that produces one <strong>artefact</strong> (preprocessing and model together) and a <strong>metadata</strong>
+   file: version, data version, code version, metrics, valid input ranges, library versions.</li>
+<li><strong>A service</strong> that loads the artefact at start-up and exposes <code>/predict</code> and a health check. It imports the
+   <strong>same feature functions</strong> as training.</li>
+<li><strong>Tests</strong>: unit tests for features, API tests, a behaviour test, a minimum-quality gate.</li>
+<li><strong>A container image</strong> with pinned dependencies.</li>
+<li><strong>CI</strong>: on every change, run the tests and build the image.</li>
+<li><strong>Deploy</strong> to a staging environment, then to production, gradually (shadow or canary).</li>
+<li><strong>Monitor</strong> service, inputs, outputs and quality. Define what triggers retraining and rollback.</li>
+<li><strong>Document</strong> what the model is for, on which data it was trained, how good it is, and where it must not be
+   used (a "model card").</li>
+</ol>
+<p>The <code>deployment/</code> folder of the pack is steps 1 to 5 in miniature. Being able to walk through it file by file
+is the best answer to "have you deployed a model?" after your own project.</p>
+<h2 id="53-packaging-the-model">5.3 Packaging the model</h2>
+<div class='tw'><table>
+<thead>
+<tr>
+<th>Format</th>
+<th>What it is</th>
+<th>Strength</th>
+<th>Risk or limit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>pickle / joblib</td>
+<td>Python's object serialisation</td>
+<td>one line; keeps a whole scikit-learn pipeline</td>
+<td><strong>loading can execute code</strong>, so only load files you produced; tied to the library versions used for saving</td>
+</tr>
+<tr>
+<td>ONNX</td>
+<td>a framework-independent description of the computation, run by ONNX Runtime</td>
+<td>fast; no Python training libraries needed at serving; works from other languages</td>
+<td>not every operation converts; conversion must be tested</td>
+</tr>
+<tr>
+<td>TorchScript / exported PyTorch program</td>
+<td>a serialised PyTorch model</td>
+<td>runs without the training code</td>
+<td>PyTorch only</td>
+</tr>
+<tr>
+<td>safetensors</td>
+<td>a format for weights only</td>
+<td>safe to load (no code), fast</td>
+<td>you still need the code that defines the model</td>
+</tr>
+<tr>
+<td>Native formats of boosting libraries</td>
+<td>XGBoost or LightGBM model files</td>
+<td>stable across versions</td>
+<td>one library each</td>
+</tr>
+</tbody>
+</table></div>
+<p>Whatever the format: the artefact must include, or travel with, <strong>the preprocessing</strong>. A model that expects
+scaled inputs is useless without the scaler. Save the pipeline as one object, pin the library versions, and
+record them in the metadata.</p>
+<h2 id="54-containers-and-kubernetes-in-plain-words">5.4 Containers and Kubernetes, in plain words</h2>
+<p><strong>A container image</strong> is a frozen file system with the program and everything it needs: the Python version, the
+libraries, the code, optionally the model. A <strong>container</strong> is a running copy of an image. The benefit is that
+what ran in the test is what runs in production.</p>
+<p>A Dockerfile for a model service has six ideas (the pack's <code>deployment/Dockerfile</code> shows all of them):</p>
+<ol>
+<li>a small official base image with a fixed Python version;</li>
+<li><strong>dependencies installed before the code is copied</strong>, so that layer is reused between builds;</li>
+<li>the code, and the model (copied in, or fetched from a registry at start-up);</li>
+<li>a non-root user;</li>
+<li>the port and a health check;</li>
+<li>the start command in exec form.</li>
+</ol>
+<p>Never bake secrets or data into an image.</p>
+<p><strong>Kubernetes</strong> runs containers on a group of machines and keeps them running. The words you need:</p>
+<div class='tw'><table>
+<thead>
+<tr>
+<th>Word</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pod</td>
+<td>one running instance of your container (strictly: one or a few containers that belong together)</td>
+</tr>
+<tr>
+<td>Deployment</td>
+<td>"keep N copies of this pod running, and replace them one by one when I give you a new image"</td>
+</tr>
+<tr>
+<td>Service</td>
+<td>one stable address in front of the copies, spreading requests over them</td>
+</tr>
+<tr>
+<td>Ingress</td>
+<td>the entrance from outside the cluster; usually where HTTPS ends</td>
+</tr>
+<tr>
+<td>ConfigMap / Secret</td>
+<td>configuration and secrets, handed to the pod as environment variables or files</td>
+</tr>
+<tr>
+<td>Requests and limits</td>
+<td>how much CPU and memory a pod is guaranteed and may use at most</td>
+</tr>
+<tr>
+<td>Horizontal Pod Autoscaler</td>
+<td>adds or removes copies according to load</td>
+</tr>
+<tr>
+<td>Init container</td>
+<td>a container that runs once before the main one starts (a migration, a model download)</td>
+</tr>
+<tr>
+<td>Helm chart</td>
+<td>a package of all these descriptions with adjustable values, for installing the whole application</td>
+</tr>
+<tr>
+<td>Node selector / taint and toleration</td>
+<td>how a pod is steered to particular machines, for example those with a GPU</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Health checks (probes).</strong> The cluster asks each container three different questions:</p>
+<ul>
+<li><strong>Liveness</strong>: is the process still working? If not, restart it.</li>
+<li><strong>Readiness</strong>: can it take requests <em>now</em>? If not, send it no traffic.</li>
+<li><strong>Startup</strong>: has it finished starting? Until then, the other two checks wait. Useful when loading a model takes
+  a minute.</li>
+</ul>
+<p>A model service is alive the moment it starts but ready only once the model is in memory. An endpoint that
+reports whether the model is loaded is the readiness check; without it, the first requests after every
+deployment fail. (The example file has <code>/health/live</code> and <code>/health/ready</code>, the latter answering 503 until the
+model is loaded.)</p>
+<h2 id="55-scaling-and-performance">5.5 Scaling and performance</h2>
+<ul>
+<li><strong>Keep the service stateless.</strong> Nothing important lives in the memory of one process between requests (no job
+  dictionary, no uploaded files on local disk). Then any copy can answer any request, and scaling is "run more
+  copies".</li>
+<li><strong>Scale out, then up.</strong> More replicas behind a load balancer; an autoscaler follows the load. Larger machines
+  only when one request needs them.</li>
+<li><strong>Batch.</strong> One model call for many inputs is far cheaper than many calls. Offer a batch endpoint; on a GPU,
+  collect requests for a few milliseconds and run them together.</li>
+<li><strong>Cache.</strong> The same geometry is often scored at many conditions: compute its features once, keyed by a hash of
+  the mesh.</li>
+<li><strong>Queue long work.</strong> Workers pull jobs; the number of workers follows the length of the queue.</li>
+<li><strong>Measure before optimising.</strong> Log the time of each stage: receiving the input, parsing, features, inference,
+  writing the answer. For mesh inputs the model is often the smallest part.</li>
+<li><strong>Latency is a distribution.</strong> Quote the median and the 95th or 99th percentile, not the mean; the slow
+  requests are the ones users notice.</li>
+<li><strong>Memory per replica</strong> is at least one copy of the model. With several worker processes in one container,
+  multiply.</li>
+</ul>
+<p><strong>GPUs.</strong> Split the cheap part from the expensive part: a light API service validates and queues; GPU workers
+run inference, batch requests to fill the GPU, and keep the model loaded between requests. GPUs are costly when
+idle, so scale workers down when the queue is empty and accept a start-up delay, or keep a minimum running if
+the latency target demands it.</p>
+<h2 id="56-reliability">5.6 Reliability</h2>
+<ul>
+<li><strong>Timeouts</strong> on every call to another service, so one slow dependency cannot hang everything.</li>
+<li><strong>Retries</strong> only for operations that are safe to repeat, with a pause that grows between attempts. Give each
+  job an identifier so a repeated submission is recognised and not run twice (idempotency).</li>
+<li><strong>Graceful shutdown</strong>: on a stop signal, finish the requests in flight, then exit. This is why the container
+  start command must be in exec form.</li>
+<li><strong>Limits</strong>: request size, upload size, request rate per client.</li>
+<li><strong>Degrade, do not crash</strong>: if the model cannot answer (input out of range, a dependency down), return a clear
+  error or a flagged answer, not a 500.</li>
+<li><strong>No single copy</strong>: at least two replicas, on different machines.</li>
+</ul>
+<h2 id="57-rollout-and-rollback">5.7 Rollout and rollback</h2>
+<p>New versions go out gradually (section 4.7): shadow first if possible, then a canary with a growing share of
+traffic, watching error rate, latency and a quality signal. Rolling back is redeploying the previous immutable
+image or pointing the registry alias at the previous model version. Agree the trigger beforehand.</p>
+<p>Two versions change independently: the <strong>service image</strong> (code) and the <strong>model</strong>. Keep them separately
+versioned so that a model can be replaced without a code release and the reverse, and return the model version
+in every response.</p>
+<h2 id="58-what-to-observe">5.8 What to observe</h2>
+<p>The three kinds of signal: <strong>logs</strong> (what happened, one structured line per event, with the request ID),
+<strong>metrics</strong> (numbers over time: request rate, error rate, latency percentiles, queue length, memory, plus the
+ML ones: share of out-of-range inputs, distribution of predictions), and <strong>traces</strong> (the path of one request
+through several services). Prometheus with Grafana is the common open-source pair for metrics; cloud platforms
+have equivalents. An alert should say what to do, and should fire on symptoms users feel (errors, latency,
+quality), not on every blip.</p>
+<h2 id="59-security-and-where-the-model-runs">5.9 Security and where the model runs</h2>
+<ul>
+<li><strong>Managed model endpoints</strong> of a cloud ML platform: autoscaling, versions and traffic splitting with little
+  work; less control; a price.</li>
+<li><strong>Containers on your own Kubernetes</strong>: full control; suits teams that already run a cluster.</li>
+<li><strong>Serverless functions</strong>: cheap for rare, small requests; cold starts and limits on size and duration that
+  large models and meshes exceed.</li>
+<li><strong>On the customer's premises or in a restricted cloud</strong>: required when data may not leave (government,
+  defence, critical infrastructure). Everything is delivered as versioned files (images, charts, model
+  artefacts); there may be no internet access at all ("air-gapped"), so no pulling of images and no outbound
+  telemetry; updates follow the customer's change process; monitoring runs inside their network.</li>
+</ul>
+<p>Choose from the request pattern, the model size, the latency target, the rules on where data may live, and what
+the team already operates. Security basics are the same everywhere: encrypted transport, authentication and
+authorisation, secrets in a secret store, least privilege, an audit trail of who called which model version
+with what.</p>
+<h2 id="510-cost">5.10 Cost</h2>
+<p>Compute dominates: instances that are idle, GPUs that are idle, over-sized machines. Levers: batch when nobody
+is waiting; scale to zero or to a minimum outside working hours; right-size from measured memory and CPU; a
+smaller or converted model (ONNX, quantisation) when inference is the limit; cache repeated work. Storage
+matters for simulation data: keep raw fields in cheap object storage and only the derived tables close to the
+model.</p>
+<h2 id="511-a-worked-design-serve-a-wing-surrogate-that-takes-a-mesh">5.11 A worked design: "serve a wing surrogate that takes a mesh"</h2>
+<p>A likely discussion question, and a structure for answering any system-design question: <strong>clarify, interface,
+flow, data, failure, operation.</strong></p>
+<p><strong>1. Clarify (ask before drawing).</strong> Who calls it: a person in a design tool, or an optimiser sending thousands
+of designs? How large are the meshes? What must come back: coefficients, or the whole field? How fast? Where
+does it run: our cloud or the customer's site? What decisions depend on it?</p>
+<p><strong>2. Interface.</strong></p>
+<pre><code>POST /v1/predict                JSON: design parameters + conditions          → 200  coefficients, flags, version
+POST /v1/predict-from-mesh      small mesh file + conditions (multipart)      → 200  coefficients, flags, version
+POST /v1/jobs                   reference to a mesh in storage + conditions   → 202  job id
+GET  /v1/jobs/{id}                                                            → status; then links to results
+GET  /v1/model-info                                                           → version, training data, valid ranges
+GET  /health/live, /health/ready
+</code></pre>
+<p>Every answer carries: the prediction, an <strong>uncertainty or an in-range flag</strong>, warnings in plain language, and
+the <strong>model version</strong>.</p>
+<p><strong>3. Flow.</strong></p>
+<pre><code>client ──► API service (FastAPI, stateless, several replicas)
+             │  validate (Pydantic), authenticate, size limits
+             │  small request: features ► model ► answer
+             │  large request: store reference, put job on the queue ► 202
+             ▼
+           queue ──► workers (CPU or GPU, scaled on queue length)
+                        read mesh from object storage
+                        check it: closed? units plausible? inside the training range?
+                        features with the SAME module as training
+                        model (loaded once per worker)
+                        write field to object storage, summary to the job store
+             ▲
+client ◄── GET /jobs/{id}: status, coefficients, link to the field file
+</code></pre>
+<p><strong>4. Data and versions.</strong> One feature module shared by training and serving. The model comes from a registry by
+version or alias. Each result records the model version, the feature-code version and a hash of the input mesh,
+so it can be reproduced. Meshes and fields live in object storage, not in the API.</p>
+<p><strong>5. Failure.</strong> A file that is not a mesh → 400 with a clear message. A mesh that is open, in the wrong units
+or far from the training shapes → answered with a warning, or refused, by an agreed rule. A worker that dies →
+the job returns to the queue and is retried once. The model service down → the API still answers health checks
+and returns 503 for predictions.</p>
+<p><strong>6. Operation.</strong> Tests in CI: features, API, behaviour, a quality gate. Canary release of new models. Monitoring
+of latency per stage, error rates, queue length, the share of out-of-range inputs and the distribution of
+predictions. A sample of predictions is checked against the real solver, which gives the quality signal and new
+training data. Retraining when that error grows or when enough new simulations have arrived.</p>
+<p>Close with the trade-off you chose and why: <em>"I split small and large requests because holding a connection open
+for a minute is fragile; the price is a second code path and a job store."</em></p>
+<h2 id="say-it-in-one-minute-deploying-ml-models">Say it in one minute: deploying ML models</h2>
+<p><em>"First I ask who consumes the prediction and how fast, because that decides between a batch job, an online
+service and a queued job. To get from a notebook to a service I move the feature code into a module shared by
+training and serving, save preprocessing and model as one versioned artefact with its metadata, wrap it in a
+FastAPI service with validation and a health check, test it, and build a container with pinned dependencies. In
+production the service is stateless, so scaling means more replicas; long or large requests go through a queue
+to workers. A readiness check keeps traffic away until the model is loaded. New versions go out as a canary and
+rolling back means pointing at the previous version. I monitor latency and errors, the inputs against the
+training range, the predictions, and the true error when it becomes available, and that is what triggers
+retraining."</em></p>
+<h1 id="part-6-linking-the-questions-to-your-own-work-alf-and-the-water-network-digital-twin">Part 6. Linking the questions to your own work: ALF and the water-network digital twin</h1>
+<h2 id="61-why-this-part-matters">6.1 Why this part matters</h2>
+<p>"FastAPI, MLOps, deploying ML models" can be answered from a textbook or from experience. You have the
+experience: an AI system for a national water network that runs around the clock. Interviewers believe a
+concrete story far more readily than a list of best practices, and a pair-programming session leaves room for
+"tell us about a time you…" between the coding steps.</p>
+<p>The aim of this part is to let you answer a general question in three moves:</p>
+<ol>
+<li><strong>the principle</strong>, in one sentence (parts 3 to 5);</li>
+<li><strong>what you did on ALF</strong>, with one number;</li>
+<li><strong>the bridge</strong>: what the same idea looks like for a wing surrogate at PhysicsX.</li>
+</ol>
+<p>Everything in section 6.2 comes from Bentley's own published user story. Everything in square brackets
+<code>[like this]</code> is something only you know: fill it in before the session. I have not guessed at your personal
+contribution, the technology stack or anything not in the public article.</p>
+<h2 id="62-the-public-facts-about-alf">6.2 The public facts about ALF</h2>
+<p>From Bentley's user story on PUB, Singapore's national water agency
+(<a href="https://www.bentley.com/en/user-stories/water-leak-detection-ai-hydraulic-modeling/">link</a>):</p>
+<div class='tw'><table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>Published fact</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Problem</td>
+<td>hidden leaks in an underground network; costly manual surveys of the network twice a year; data from many sources that did not fit together</td>
+</tr>
+<tr>
+<td>Network</td>
+<td>about 6,000 km of underground pipes</td>
+</tr>
+<tr>
+<td>Monitoring</td>
+<td>more than 450 sensor stations, monitored 24/7</td>
+</tr>
+<tr>
+<td>Solution</td>
+<td>the Anomaly Leak Finder (ALF): hydraulic models <strong>recalibrated daily</strong> with monitoring data, combined with adaptive AI and machine learning, forming a digital twin that detects and localises leaks and anomalies in near real time</td>
+</tr>
+<tr>
+<td>Software</td>
+<td>Bentley iTwin and OpenFlows</td>
+</tr>
+<tr>
+<td>Where it runs</td>
+<td>Singapore's Government Commercial Cloud, with a cloud-based interface and user management; used by PUB's engineers and operators</td>
+</tr>
+<tr>
+<td>Validation</td>
+<td>benchmarked on 40 weeks of historical monitoring data: 95 pressure stations and eight flow meters across three supply zones with more than 1,000 km of pipe</td>
+</tr>
+<tr>
+<td>Result of the benchmark</td>
+<td>45 events detected, 38 of them confirmed as true (the article summarises this as over 80 % accuracy)</td>
+</tr>
+<tr>
+<td>Result in the field</td>
+<td>crews search <strong>one kilometre or less</strong> of pipe per detected event; two operational leaks were detected and then verified by field crews</td>
+</tr>
+<tr>
+<td>Project</td>
+<td>an SGD 2.3 million anomaly detection and localisation project within PUB's Smart Water Grid programme</td>
+</tr>
+</tbody>
+</table></div>
+<p>Two things to have straight before anyone asks:</p>
+<ul>
+<li>38 confirmed out of 45 detected is <strong>84 % precision</strong> (how many alarms were real). It says nothing about
+  <strong>recall</strong> (how many real leaks were found). Know what you can say about missed events: <code>[recall or miss rate,
+  and how it was estimated]</code>.</li>
+<li>"Accuracy" is the article's word. In the session use the precise terms, and say why precision matters here:
+  every false alarm sends a crew into the field.</li>
+</ul>
+<h2 id="63-the-same-ideas-in-three-vocabularies">6.3 The same ideas in three vocabularies</h2>
+<div class='tw'><table>
+<thead>
+<tr>
+<th>What ALF does (from the published article unless marked)</th>
+<th>The MLOps or deployment concept</th>
+<th>The same thing for a wing surrogate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hydraulic models are recalibrated daily with monitoring data</td>
+<td><strong>continuous training</strong> on a schedule, triggered by new data; a pipeline, not a hand-run notebook</td>
+<td>the surrogate is retrained or fine-tuned when new simulations arrive</td>
+</tr>
+<tr>
+<td>More than 450 stations feed the system 24/7</td>
+<td><strong>online / streaming inference</strong>; input validation at the boundary; the service must tolerate missing and faulty inputs</td>
+<td>requests with geometry arrive from engineers' tools; each is checked before the model sees it</td>
+</tr>
+<tr>
+<td>A physics model (hydraulics) combined with machine learning</td>
+<td>a <strong>grey-box</strong> model: physics gives the baseline, the learned part explains the remainder; anomalies are departures from what physics expects</td>
+<td>physics-shaped features, a theory baseline plus a learned correction, conservation checks</td>
+</tr>
+<tr>
+<td>Benchmarked on 40 weeks of historical data before going live</td>
+<td><strong>offline validation by backtesting</strong>, on data the system had not been tuned on; a quality gate before release</td>
+<td>evaluation on held-out designs before a model is released; in-distribution and out-of-distribution tests</td>
+</tr>
+<tr>
+<td>38 of 45 detected events confirmed</td>
+<td>choosing the <strong>metric that matches the cost</strong>: precision when a false alarm is expensive</td>
+<td>rank correlation when the model is used to pick the best designs; error of the integrated force when forces matter</td>
+</tr>
+<tr>
+<td>Crews search one kilometre or less per event</td>
+<td>a <strong>decision-level metric</strong>: what the user gains, not what the model scores</td>
+<td>"how many candidate designs can be discarded without simulation"</td>
+</tr>
+<tr>
+<td>Field crews verify detected leaks</td>
+<td><strong>human in the loop</strong> and <strong>delayed ground truth</strong>: the true label arrives days later, from an expensive source</td>
+<td>the true answer arrives when the real simulation or a test is run; log predictions so they can be joined to it</td>
+</tr>
+<tr>
+<td>It runs on the Government Commercial Cloud with user management</td>
+<td>deployment under <strong>constraints on where data may live</strong>; authentication, authorisation, audit</td>
+<td>on-premises or isolated deployments for aerospace and defence customers</td>
+</tr>
+<tr>
+<td><em>(true of any water network; not from the article)</em> The network itself changes: valves are operated, pipes replaced, sensors drift</td>
+<td><strong>data drift and concept drift</strong>; monitoring of inputs; versioning of the physical model along with the ML model</td>
+<td>new families of shapes, a new mesher, a new solver setting</td>
+</tr>
+<tr>
+<td>Many data sources had to be made compatible</td>
+<td><strong>data validation and integration</strong> as the first stage of the pipeline: schemas, units, timestamps</td>
+<td>meshes in different formats and units; results on points or on cells</td>
+</tr>
+<tr>
+<td>Operators use it for network-health analytics around the clock</td>
+<td><strong>observability and on-call</strong>: someone must know when it is wrong</td>
+<td>dashboards for latency, out-of-range inputs, prediction drift</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="64-five-stories-to-prepare">6.4 Five stories to prepare</h2>
+<p>Each is a frame: Situation, Task, Action, Result, then the bridge. Keep each to about ninety seconds. Write your
+own words into the brackets, then say it aloud twice.</p>
+<h3 id="story-1-tell-us-about-an-ml-system-you-put-into-production">Story 1. "Tell us about an ML system you put into production."</h3>
+<ul>
+<li><strong>Situation.</strong> PUB monitors about 6,000 km of pipes with more than 450 stations. Hidden leaks were found by
+  manual surveys twice a year.</li>
+<li><strong>Task.</strong> <code>[Your role and what you were responsible for: the part you designed, built or led.]</code></li>
+<li><strong>Action.</strong> A digital twin that combines a hydraulic model, recalibrated daily with the monitoring data, with
+  machine learning that flags departures from expected behaviour and localises them.
+  <code>[Two or three concrete technical things you did yourself: for example the anomaly-scoring method, the
+  recalibration pipeline, the data-quality checks, the service that delivers alerts.]</code>
+  <code>[How it is deployed: services, schedule, how a new model version is released.]</code></li>
+<li><strong>Result.</strong> In a 40-week benchmark on historical data, 45 events detected and 38 confirmed. In operation,
+  crews search a kilometre or less per event, and two operational leaks were found and verified.</li>
+<li><strong>Bridge.</strong> <em>"The pattern is the one PhysicsX uses: a physics model and a learned model together, validated
+  against ground truth that is expensive to obtain, and delivered into the daily workflow of engineers."</em></li>
+</ul>
+<h3 id="story-2-how-did-you-know-it-kept-working-after-go-live">Story 2. "How did you know it kept working after go-live?"</h3>
+<ul>
+<li><strong>Principle.</strong> Monitor the service, the inputs, the outputs and, when the truth arrives, the quality.</li>
+<li><strong>Action on ALF.</strong> <code>[What you monitored: sensor availability and data gaps, the distribution of residuals
+  between model and measurement, the number of alarms per week, the outcome of field verification.]</code>
+  <code>[What raised an alert, and who received it.]</code>
+  <code>[How field-crew findings came back into the system and what was done with them.]</code></li>
+<li><strong>Result.</strong> <code>[One example of a problem the monitoring caught: a drifting sensor, a network change, a jump in
+  alarms.]</code></li>
+<li><strong>Bridge.</strong> <em>"For a surrogate the equivalent of the field crew is the real simulation: I would log every
+  prediction with the model version and send a sample to the solver, so that quality is measured continuously
+  and the new results extend the training set."</em></li>
+</ul>
+<h3 id="story-3-tell-us-about-drift-or-a-time-the-data-changed-under-you">Story 3. "Tell us about drift, or a time the data changed under you."</h3>
+<ul>
+<li><strong>Situation.</strong> A water network is not static: valves are operated, pipes are replaced, demand follows weather
+  and holidays, sensors drift or fail.</li>
+<li><strong>Action.</strong> Daily recalibration keeps the physical model aligned with the network as it is today.
+  <code>[How you told a real anomaly from a change in normal behaviour.]</code>
+  <code>[How a faulty sensor was detected and kept from producing false alarms.]</code>
+  <code>[What triggered retraining of the ML part, and how a retrained model was checked before it replaced the old one.]</code></li>
+<li><strong>Bridge.</strong> <em>"In physics AI drift means new kinds of geometry or a changed simulation set-up. The same
+  discipline applies: detect that the input is unlike the training data, say so in the answer, and retrain on
+  data that cover it."</em></li>
+</ul>
+<h3 id="story-4-how-did-you-validate-it-before-anyone-relied-on-it">Story 4. "How did you validate it before anyone relied on it?"</h3>
+<ul>
+<li><strong>Action.</strong> A backtest on 40 weeks of historical monitoring data from three supply zones, 95 pressure
+  stations and eight flow meters, compared against the record of real events.
+  <code>[How the historical events were established as ground truth, and how you avoided tuning on the same period
+  you reported.]</code>
+  <code>[Why precision was the metric you emphasised, and what you can say about missed events.]</code>
+  <code>[How the detection threshold was chosen: the cost of a false alarm against the cost of a missed leak.]</code></li>
+<li><strong>Result.</strong> 38 of 45 detections confirmed; localisation to within about a kilometre.</li>
+<li><strong>Bridge.</strong> <em>"That is the same care as splitting by design for a surrogate: the test has to imitate the real
+  use, and the metric has to match the decision."</em></li>
+</ul>
+<h3 id="story-5-tell-us-about-working-with-a-customer-under-constraints">Story 5. "Tell us about working with a customer under constraints."</h3>
+<ul>
+<li><strong>Situation.</strong> A national utility, critical infrastructure, data that must stay in a government cloud.</li>
+<li><strong>Action.</strong> <code>[What the constraints meant in practice: where the system could run, how updates were approved
+  and released, access control, what could and could not be logged.]</code>
+  <code>[How you built trust with operators: explanations of each alert, a trial period, a way to give feedback.]</code></li>
+<li><strong>Result.</strong> <code>[Adoption: who uses it, how often, what changed in their routine.]</code></li>
+<li><strong>Bridge.</strong> <em>"PhysicsX's customers in aerospace and defence have the same kind of constraint. I am used to
+  delivering into an environment I do not control, with a change process and an audit trail."</em></li>
+</ul>
+<h2 id="65-follow-up-questions-to-expect-and-what-a-good-answer-contains">6.5 Follow-up questions to expect, and what a good answer contains</h2>
+<div class='tw'><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>A good answer contains</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"What exactly did <em>you</em> build?"</td>
+<td>a clear line between your own work and the team's; one piece you can explain at code level <code>[which one]</code></td>
+</tr>
+<tr>
+<td>"Why combine a hydraulic model with ML and not use ML alone?"</td>
+<td>physics gives an expectation where data are sparse and makes an anomaly a departure from it; it extrapolates to conditions never seen; ML covers what the model cannot represent. The limits: the model must be kept calibrated</td>
+</tr>
+<tr>
+<td>"How was the model served?"</td>
+<td><code>[batch runs on a schedule, a streaming job, an API; what triggers a run; where results go]</code> and why that pattern fits a system nobody queries by hand</td>
+</tr>
+<tr>
+<td>"What happens when a sensor fails?"</td>
+<td>detection of the fault (flat line, out of range, disagreement with neighbours), exclusion or imputation, a visible flag to operators, no silent alarm</td>
+</tr>
+<tr>
+<td>"How do you release a new version?"</td>
+<td><code>[testing on replayed historical data, a parallel run next to the current version, the approval step, rollback]</code></td>
+</tr>
+<tr>
+<td>"What was the hardest failure?"</td>
+<td>one real incident, its cause, the fix, and the check that now prevents it <code>[fill in]</code></td>
+</tr>
+<tr>
+<td>"What would you do differently?"</td>
+<td>one honest improvement, ideally in testing, monitoring or automation</td>
+</tr>
+<tr>
+<td>"How does this relate to our work?"</td>
+<td>the mapping in section 6.3, in two sentences</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="66-bridge-sentences-ready-to-use">6.6 Bridge sentences, ready to use</h2>
+<ul>
+<li><em>"A pipe network and a wing surrogate look different, but both are a physics model plus a learned model, and
+  both live or die by validation against expensive ground truth."</em></li>
+<li><em>"On ALF the retraining trigger was the calendar and the incoming data; for a surrogate I would add a trigger
+  on how far new designs are from the training set."</em></li>
+<li><em>"A false alarm cost us a crew's morning. Here a wrong ranking costs a wasted simulation or a missed design.
+  In both cases the threshold and the metric come from that cost."</em></li>
+<li><em>"Our users were operators, not data scientists, so every alert had to explain itself. An engineer using a
+  surrogate needs the same: a prediction, how far to trust it, and why."</em></li>
+<li><em>"I have deployed into an environment with strict rules on where data may live, so an isolated customer site
+  is familiar ground."</em></li>
+<li><em>"What is new for me is geometry as the input. I have prepared for that specifically: reading and checking
+  meshes, turning them into model input, and splitting by design."</em></li>
+</ul>
+<p>The last sentence is worth saying. Naming the gap yourself, with what you have done about it, reads as
+judgement.</p>
+<h2 id="67-cautions">6.7 Cautions</h2>
+<ul>
+<li><strong>Stay within what is public or what you are free to share.</strong> The facts in section 6.2 are published by
+  Bentley. For anything else about a government customer, describe the approach and leave out specifics you are
+  not sure you may disclose. Saying "I can't go into that detail for a public-sector customer, but the approach
+  was…" is a good answer in its own right.</li>
+<li><strong>Use precise metric names.</strong> Say precision and recall, not "accuracy", and have the numbers that back them.</li>
+<li><strong>Do not stretch the analogy.</strong> If asked about something ALF did not have (GPU serving, a model registry, a
+  FastAPI service), say so, then describe how you would do it: parts 3 to 5 and the <code>deployment/</code> exercise give
+  you that.</li>
+<li><strong>One story per question.</strong> Ninety seconds, then stop and let them steer.</li>
+</ul>
+<h2 id="68-fill-in-sheet">6.8 Fill-in sheet</h2>
+<p>Answer these in a sentence each; they are the brackets above. If you send me the answers, I can turn them into
+finished ninety-second stories and add ALF-specific questions to the question bank.</p>
+<ol>
+<li>Your role on ALF, and the two or three things you built or designed yourself.</li>
+<li>The method that scores an anomaly (in one or two sentences) and the method that localises it.</li>
+<li>How the system runs: on a schedule, on a stream, or on request; how often; what starts a run.</li>
+<li>The technology stack you are free to name: language, libraries, services, orchestration, API framework.</li>
+<li>How a new model or calibration is tested and released, and how it can be rolled back.</li>
+<li>What is monitored after go-live, and one problem the monitoring caught.</li>
+<li>How sensor faults and network changes are told apart from real anomalies.</li>
+<li>What you can say about missed events (recall), and how the alarm threshold was chosen.</li>
+<li>The hardest production problem, its cause and the fix.</li>
+<li>One thing you would do differently now.</li>
+</ol>
+<h1 id="part-7-review-sheets-for-the-last-evening">Part 7. Review sheets for the last evening</h1>
+<h2 id="mesh-data-ten-lines">Mesh data: ten lines</h2>
+<ol>
+<li>A mesh is <strong>points</strong>, <strong>cells</strong> that reference points, and <strong>data</strong> on points or on cells.</li>
+<li>Cell type codes: 5 triangle, 9 quadrilateral (surface); 10 tetrahedron, 12 hexahedron, 13 wedge, 14 pyramid (volume).</li>
+<li>STL: triangles only, corners repeated, no data, no units. VTK: any cells, shared points, data arrays.</li>
+<li>Identify: surface or volume, element counts, points and cells, shared or soup, bounding box, closed or open, normals, where the data sit.</li>
+<li>Area vector of a triangle: <code>0.5 * np.cross(p1 - p0, p2 - p0)</code>. Of a quadrilateral: half the cross product of the diagonals.</li>
+<li>Closed surface: area vectors add up to zero; every edge used by two cells; points − edges + faces = 2.</li>
+<li>Signed volume <code>(centres * vectors).sum() / 3</code>: negative means inward normals, so flip.</li>
+<li>Array length = points → point data; = cells → cell data. Cell value from point data: mean of the corners.</li>
+<li>Integrals are sums of value × area. Force from pressure: <code>-(cp[:, None] * vectors).sum(axis=0)</code>.</li>
+<li>Wing: planform area <code>0.5 * np.abs(vectors[:, 2]).sum()</code>; lift <code>Cz·cos α − Cx·sin α</code>; compare with the reported CL before modelling.</li>
+</ol>
+<h2 id="machine-learning-ten-lines">Machine learning: ten lines</h2>
+<ol>
+<li>The use decides the split: a new wing → split by wing; a new condition → by condition; a later time → by time.</li>
+<li>Training fits, validation chooses, the test set is looked at once.</li>
+<li>Baseline first. Then one simple and one flexible model.</li>
+<li>Leakage: features from the target, preprocessing before the split, groups on both sides, duplicates.</li>
+<li>Everything fitted goes inside a <code>Pipeline</code>.</li>
+<li>Trees cannot extrapolate; linear models can, along the trend they were given.</li>
+<li>Bias: too simple. Variance: too flexible. The gap between training and validation error tells which.</li>
+<li>MAE to explain, RMSE when large misses hurt, R² against the mean, Spearman for ranking, relative L2 for fields.</li>
+<li>Report by group and at the level the customer cares about; show where the model is weak.</li>
+<li>Uncertainty: residual spread, quantiles, ensembles, Gaussian process, conformal; check the coverage.</li>
+</ol>
+<h2 id="fastapi-ten-lines">FastAPI: ten lines</h2>
+<ol>
+<li>Type hints give validation, serialisation and documentation (<code>/docs</code>, <code>/openapi.json</code>).</li>
+<li>Pydantic model for the body; <code>Field(gt=0)</code> for limits; <code>Literal</code> for choices; bad input → 422 automatically.</li>
+<li><code>response_model</code> fixes and documents the output and drops extra fields.</li>
+<li>Load the model once in <code>lifespan</code>; <code>on_event</code> is deprecated; each worker holds its own copy.</li>
+<li>Inference in a plain <code>def</code> endpoint (thread pool); <code>async def</code> only around <code>await</code>; never block inside <code>async def</code>.</li>
+<li><code>Depends</code> for the API key and the model; <code>app.dependency_overrides</code> in tests.</li>
+<li><code>TestClient</code> inside <code>with</code> so the lifespan runs; test the happy path, each rejection, one behaviour.</li>
+<li>Invalid input → reject (422/400). Out-of-range input → answer with a warning.</li>
+<li>Long jobs: <code>POST</code> returns 202 and a job ID; workers behind a queue; <code>GET</code> for status.</li>
+<li>Container: dependencies before code, exec-form <code>CMD</code>, one process per container on Kubernetes, readiness check.</li>
+</ol>
+<h2 id="mlops-ten-lines">MLOps: ten lines</h2>
+<ol>
+<li>An ML system is code + data + model; it can fail with no release, because the data change.</li>
+<li>Version code (git), data (snapshot ID), environment (lock file, image), model (registry) and record them together.</li>
+<li>Levels: manual → automated training pipeline (continuous training) → automated CI/CD of the pipeline.</li>
+<li>Pipeline: ingest → validate data → features → train → evaluate → validate model → register → deploy.</li>
+<li>Schema problem → stop. Value shift → retrain.</li>
+<li>Tests: unit (features), data, model behaviour (invariance, direction), API, regression against the current model.</li>
+<li>Registry: versions with metadata; an alias such as <code>champion</code> marks what serves production.</li>
+<li>Monitor service, inputs, outputs, quality. Truth arrives late: log predictions so they can be joined to it.</li>
+<li>Data drift: inputs change. Concept drift: the relationship changes. Skew: training and serving process differently.</li>
+<li>Release as shadow or canary; rollback is pointing at the previous version.</li>
+</ol>
+<h2 id="deploying-ml-models-ten-lines">Deploying ML models: ten lines</h2>
+<ol>
+<li>First question: who consumes the prediction, how fast, how often? Batch, online, queued job, streaming, embedded.</li>
+<li>Notebook → module with shared feature code → artefact + metadata → service → tests → image → CI → staged rollout → monitoring.</li>
+<li>Save preprocessing and model as one artefact; pin library versions.</li>
+<li>Pickle and joblib files execute code on loading: only load your own. ONNX for a framework-independent runtime.</li>
+<li>Stateless service, several replicas, load balancer, autoscaling.</li>
+<li>Liveness: restart if dead. Readiness: no traffic until the model is loaded.</li>
+<li>Batch requests; cache features per geometry; queue long work; measure each stage.</li>
+<li>Latency as median and 95th percentile.</li>
+<li>Two versions: the API contract (<code>/v1</code>) and the model (returned in every response).</li>
+<li>Restricted or isolated sites: everything delivered as versioned files, no outbound traffic, monitoring inside.</li>
+</ol>
+<h2 id="your-own-numbers-to-quote-without-looking">Your own numbers, to quote without looking</h2>
+<div class='tw'><table>
+<thead>
+<tr>
+<th>From</th>
+<th>Number</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>W01</td>
+<td>linear model with one physics feature: MAE 0.006 in CL; boosting on raw inputs 0.015; 54 wings, 12 of them half models</td>
+</tr>
+<tr>
+<td>W02</td>
+<td>integrated pressure reproduces the reported lift to 0.003; Cp error 0.043 on unseen wings against 0.34 for the baseline; a random split of cells claims 0.029; lift from the predicted field within 0.03</td>
+</tr>
+<tr>
+<td><code>deployment/</code></td>
+<td>18 tests; cross-validated MAE 0.006; a 20° request is answered with an out-of-range warning</td>
+</tr>
+<tr>
+<td>ALF (published)</td>
+<td>6,000 km, more than 450 stations, daily recalibration, 40-week benchmark, 38 of 45 detections confirmed, one kilometre or less to search</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="sentences-for-moments-when-you-are-stuck">Sentences for moments when you are stuck</h2>
+<ul>
+<li>"Let me say what I am checking and why, then I will write it."</li>
+<li>"Before I model anything, I want one check that ties the mesh to the table."</li>
+<li>"I am not sure of the exact argument name; I will look at the documentation." (Looking things up is allowed.)</li>
+<li>"Normally I would do X; for time I will do Y and note the difference."</li>
+<li>"I have not used that tool. The idea behind it, as I understand it, is … and I would approach it by …"</li>
+<li>"Can I check my understanding of the question: you want …?"</li>
+</ul>
+<h2 id="before-the-session">Before the session</h2>
+<p>VS Code with the Python and Jupyter extensions, AI features switched off (<code>chat.disableAIFeatures</code>). Your own
+notes open in a plain editor: the template notes with the mesh toolkit. Water. PhysicsX asks candidates not to
+use AI during the interview process; everything in this guide is for preparation only.</p></main></div><script>
+const links = Array.from(document.querySelectorAll('aside a'));
+const box = document.getElementById('filter');
+box.addEventListener('input', () => {
+  const t = box.value.trim().toLowerCase();
+  links.forEach(a => { a.style.display = (!t || a.textContent.toLowerCase().includes(t)) ? '' : 'none'; });
+});
+document.getElementById('menu').addEventListener('click', () => {
+  document.querySelector('aside').classList.toggle('open');
+});
+links.forEach(a => a.addEventListener('click', () => document.querySelector('aside').classList.remove('open')));
+</script><a href="/" style="position:fixed;right:12px;bottom:12px;z-index:9;padding:6px 12px;border-radius:999px;background:#1f6fd0;color:#fff;font:14px system-ui,sans-serif;text-decoration:none;box-shadow:0 1px 4px rgba(0,0,0,.3)">Home</a></body></html>
