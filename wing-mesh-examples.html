@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta name="robots" content="noindex, nofollow"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Public examples that look like the interview problem</title><style>
+:root { --bg:#ffffff; --fg:#1d2733; --muted:#5b6876; --line:#d9e0e7; --card:#f6f8fa; --accent:#1f6fd0;
+        --mark:#fff2b3; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg:#12171d; --fg:#e6ebf0; --muted:#9aa7b4; --line:#2b3540; --card:#1a2129; --accent:#6aa9f0;
+          --mark:#5a4a00; }
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 16px; }
+body { margin:0; background:var(--bg); color:var(--fg);
+       font:16px/1.62 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.layout { display: grid; grid-template-columns: 290px minmax(0, 1fr); max-width: 1280px; margin: 0 auto; }
+aside { position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto; padding: 18px 14px 40px 18px;
+        border-right: 1px solid var(--line); font-size: 0.9rem; }
+aside input { width: 100%; padding: 7px 9px; border: 1px solid var(--line); border-radius: 6px;
+              background: var(--card); color: var(--fg); font: inherit; margin-bottom: 10px; }
+aside a { display: block; color: var(--fg); text-decoration: none; padding: 2px 0; }
+aside a.h1 { font-weight: 650; margin-top: 10px; }
+aside a.h2 { color: var(--muted); padding-left: 12px; }
+aside a:hover { color: var(--accent); }
+main { padding: 26px 34px 90px; min-width: 0; overflow-wrap: break-word; }
+h1 { font-size: 1.65rem; margin: 46px 0 10px; padding-top: 18px; border-top: 2px solid var(--line); line-height: 1.25; }
+main > h1:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+h2 { font-size: 1.22rem; margin: 32px 0 8px; }
+h3 { font-size: 1.04rem; margin: 22px 0 6px; }
+p, li { max-width: 78ch; }
+a { color: var(--accent); }
+.tw { overflow-x: auto; margin: 10px 0; }
+table { border-collapse: collapse; font-size: 0.93rem; }
+th, td { border: 1px solid var(--line); padding: 5px 10px; text-align: left; vertical-align: top; }
+th { background: var(--card); }
+code { overflow-wrap: break-word; background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; font-size: 0.9em; }
+pre { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 11px 13px;
+      overflow-x: auto; font-size: 0.86rem; line-height: 1.5; }
+pre code { border: 0; padding: 0; background: none; font-size: inherit; }
+blockquote { margin: 10px 0; padding: 2px 14px; border-left: 3px solid var(--line); color: var(--muted); }
+mark { background: var(--mark); color: inherit; }
+.menu { display: none; }
+@media (max-width: 900px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .tw table { min-width: 620px; }
+  aside { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line); display: none; }
+  aside.open { display: block; }
+  .menu { display: block; margin: 12px 16px 0; padding: 7px 12px; border: 1px solid var(--line); border-radius: 6px;
+          background: var(--card); color: var(--fg); font: inherit; }
+  main { padding: 16px 16px 70px; }
+}
+@media print { aside, .menu { display: none; } .layout { display: block; } pre { white-space: pre-wrap; } }
+</style></head>
+<body><button class="menu" id="menu">Contents</button>
+<div class="layout"><aside><input id="filter" type="search" placeholder="Filter the contents…" aria-label="Filter the contents">
+<a class='h1' href='#public-examples-that-look-like-the-interview-problem'>Public examples that look like the interview problem</a><a class='h2' href='#1-what-is-known-about-the-session-and-the-role'>1. What is known about the session and the role</a><a class='h2' href='#2-how-physicsx-itself-reports-model-quality'>2. How PhysicsX itself reports model quality</a><a class='h2' href='#3-public-datasets-of-wings-and-aircraft-with-meshes'>3. Public datasets of wings and aircraft with meshes</a><a class='h2' href='#4-what-these-have-in-common-what-to-expect-in-the-folder'>4. What these have in common: what to expect in the folder</a><a class='h2' href='#5-six-plausible-versions-of-the-task'>5. Six plausible versions of the task</a><a class='h2' href='#6-practising-on-a-real-public-sample-optional'>6. Practising on a real public sample (optional)</a><a class='h2' href='#sources'>Sources</a></aside>
+<main><h1 id="public-examples-that-look-like-the-interview-problem">Public examples that look like the interview problem</h1>
+<p><em>Researched on 3 December 2026. Every statement about a dataset, a company or an interview report comes from the
+source linked next to it or listed at the end. Where a source is anonymous or a reconstruction, that is said.</em></p>
+<p>Thomas's description of the pair-programming session: <strong>an aircraft wing with mesh data; build a full ML
+pipeline (loading, processing, EDA, predictive pipeline, result plots)</strong>. The exact dataset is not public. This
+page collects what is public and close to it, so that nothing in the folder you are given comes as a surprise:</p>
+<ol>
+<li>what candidates and PhysicsX itself have published about the session and the work;</li>
+<li>how PhysicsX reports the quality of its own aerodynamic models;</li>
+<li>eleven public datasets of wings and aircraft with meshes, with their file layouts;</li>
+<li>the patterns they share, turned into "what to expect";</li>
+<li>six plausible versions of the task, each with a plan;</li>
+<li>how to practise on a real public sample.</li>
+</ol>
+<hr />
+<h2 id="1-what-is-known-about-the-session-and-the-role">1. What is known about the session and the role</h2>
+<div class='tw'><table>
+<thead>
+<tr>
+<th>Source</th>
+<th>What it says</th>
+<th>How much weight to give it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Thomas, talent partner (your call, 2 Dec)</td>
+<td>A wing, with mesh data. A full ML pipeline. Questions on MLOps, FastAPI, mesh data, machine learning and deploying ML models; nothing on fluid dynamics. A VS Code link with the dataset.</td>
+<td>Highest: first-hand and specific to you.</td>
+</tr>
+<tr>
+<td>PhysicsX candidate pack and MLE guide (in this project)</td>
+<td>About 60 minutes with two ML engineers, in a shared notebook; judged on problem solving, communication, technical breadth, judgement, adaptability; no AI tools during the process.</td>
+<td>High: official.</td>
+</tr>
+<tr>
+<td><a href="https://www.glassdoor.com/Interview/PhysicsX-Interview-Questions-E9306867.htm">Glassdoor, PhysicsX interviews</a></td>
+<td>An MLE candidate (interviewed June 2026) lists: HR screen, an online assessment with three easy array questions, a skill-fit talk about the résumé, then pair programming on looking at the data, modelling and inference. The one question recorded is how you interpret or evaluate the modelling result. Another MLE candidate (January 2026) lists five rounds, with a 1 to 1.5 hour pair-programming session. A research-scientist report mentions basic pandas questions (loading a CSV, filtering rows).</td>
+<td>Medium: anonymous and short, but consistent with Thomas.</td>
+</tr>
+<tr>
+<td><a href="https://jobs.generalcatalyst.com/companies/physicsx/jobs/76040532-machine-learning-engineer">PhysicsX job description, Machine Learning Engineer</a></td>
+<td>Responsibilities include building and testing ML data pipelines that are reliable, scalable and easy to deploy, and exploring and manipulating 3D point-cloud and mesh data. Skills listed include Python, MLflow, Spark or Dask, a cloud platform, Docker and Kubernetes, and "versioning, testing, CI/CD, API design and MLOps".</td>
+<td>High for what the role needs; it explains why Thomas named those question topics.</td>
+</tr>
+<tr>
+<td><a href="https://www.interviewquery.com/interview-guides/physicsx-ml-engineer">interviewquery guide</a> and <a href="https://www.techinterview.org/post/3233477551/physicsx-interview-guide/">techinterview.org guide</a></td>
+<td>Generic sample questions. The second one says openly that its stages are reconstructed from job postings and similar companies, not from candidates.</td>
+<td>Low. Useful only as a list of plausible topics (below).</td>
+</tr>
+</tbody>
+</table></div>
+<p>Topics from the low-weight guides that are still worth one prepared sentence each, because they match the role:</p>
+<ul>
+<li>why a graph network can beat flattening a geometry into one long vector, and how to handle inputs of
+  different sizes when two parts do not share a mesh;</li>
+<li>what to do when a model is accurate on its training distribution and fails outside it (distribution shift,
+  thin coverage of the design space, a train/test split that was too easy);</li>
+<li>a serving path an engineer calls from a design tool: geometry in, prediction <strong>plus uncertainty</strong> out, and
+  asynchronous handling for long jobs;</li>
+<li>containers on Kubernetes, installations without internet access at a customer site, GPU scheduling;</li>
+<li>reproducing a result months later by pinning the weights, the preprocessing and the solver assumptions.</li>
+</ul>
+<p>All of these are covered in <code>PX_Technical_Study_Guide</code> (parts 2, 3 and 5).</p>
+<hr />
+<h2 id="2-how-physicsx-itself-reports-model-quality">2. How PhysicsX itself reports model quality</h2>
+<p>PhysicsX published a technical post on its car-aerodynamics models,
+<a href="https://www.physicsx.ai/resources/scaling-physics-ai-for-automotive-aerodynamics">Scaling Physics AI for Automotive Aerodynamics</a>.
+It is about cars, not wings, but it shows the vocabulary and the habits of the people who will sit opposite you.</p>
+<div class='tw'><table>
+<thead>
+<tr>
+<th>Their practice</th>
+<th>What it means</th>
+<th>Where you practised it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Three kinds of test.</strong> "ID-design": a random split, where morphed variants of one baseline shape can be on both sides. "OOD-design": whole baseline shapes held out. "OOD-sim": a model trained on one dataset, tested on another.</td>
+<td>A random split is the easy test. Holding out whole designs is the honest one.</td>
+<td>W01 and W02 (split by wing); the random-split demonstration in W02.</td>
+</tr>
+<tr>
+<td><strong>Metrics.</strong> Fields: relative L2 error and MAE. Scalars such as drag: MAE, R² and <strong>Spearman rank correlation</strong>.</td>
+<td>For a design tool, ranking designs correctly can matter more than the absolute value.</td>
+<td>W02 (relative L2 per case), F03 (Spearman, top-k).</td>
+</tr>
+<tr>
+<td><strong>The gap is large.</strong> On their own dataset the surface-pressure relative L2 error goes from about 15 % on the random split to about 39 % on held-out baselines.</td>
+<td>Always say which kind of split a number comes from.</td>
+<td>W02: 0.029 claimed by a random cell split against 0.041 by wing.</td>
+</tr>
+<tr>
+<td><strong>Error grows with distance from the training data</strong> (they measure shape distance with a Chamfer distance).</td>
+<td>An out-of-range check belongs next to every prediction.</td>
+<td>The out-of-range warning in <code>deployment/</code>.</td>
+</tr>
+<tr>
+<td><strong>Drag integrated from the predicted pressure and shear is worse than drag from a separate output head.</strong> They call it an open research topic.</td>
+<td>Small errors that share a direction add up when summed over a surface.</td>
+<td>W02: lift from the predicted field is within 0.03, a direct model reached 0.006.</td>
+</tr>
+<tr>
+<td><strong>Uncertainty</strong>: Monte Carlo dropout, rescaled after training so the intervals are calibrated.</td>
+<td>Have one sentence ready on how you would attach an uncertainty to a prediction.</td>
+<td>Study guide, section 2.6.</td>
+</tr>
+<tr>
+<td><strong>Models</strong>: a Transolver-based transformer of about 28 million parameters, with cell areas used in the formulation; a point-cloud transformer did similarly.</td>
+<td>You are not expected to build this in an hour. Know what it is.</td>
+<td>Study guide, section 2.7.</td>
+</tr>
+</tbody>
+</table></div>
+<p>On deployment, PhysicsX's own material describes one platform to build, train, manage and deploy models
+(<a href="https://www.physicsx.ai/platform">platform page</a>,
+<a href="https://www.physicsx.ai/resources/engineering-in-the-age-of-physics-ai-the-platform-driving-the-shift">platform article</a>),
+with built-in uncertainty quantification and third-party architectures such as NVIDIA PhysicsNeMo; an
+<a href="https://research.contrary.com/company/physicsx">independent company profile</a> adds that engineers reach the
+models through interfaces, APIs or the Model Context Protocol. That is the context for the FastAPI and
+deployment questions: a trained surrogate has to be callable from an engineer's workflow.</p>
+<hr />
+<h2 id="3-public-datasets-of-wings-and-aircraft-with-meshes">3. Public datasets of wings and aircraft with meshes</h2>
+<p>None of these is confirmed as the interview dataset. They are the closest public relatives, and they show
+which file layouts and conventions are normal in this field.</p>
+<h3 id="31-the-closest-in-shape-to-a-wing-with-mesh-data">3.1 The closest in shape to "a wing with mesh data"</h3>
+<div class='tw'><table>
+<thead>
+<tr>
+<th>Dataset</th>
+<th>What it contains</th>
+<th>Mesh and files</th>
+<th>Split used by the authors</th>
+<th>Reported baselines</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><a href="https://arxiv.org/abs/2509.07209">BlendedNet</a></strong> (2025)</td>
+<td>999 blended-wing-body shapes from nine planform parameters; 8,830 converged RANS cases, about nine flight conditions per shape (Mach 0.05 to 0.5, angle of attack −10° to 20°)</td>
+<td>One <strong>VTK surface file per case</strong> (5 to 7 MB; 35 to 85 thousand surface points) with Cp and the skin-friction components; <code>.dat</code> tables with the flight conditions and CL, CD, CMy; a file of geometry parameters. About 50 GB, on Harvard Dataverse</td>
+<td><strong>By geometry</strong>: unseen shapes in the test set</td>
+<td>PointNet to recover shape parameters, then a conditioned network for the field: Cp relative L2 about 3 %; R² 0.996 for CL and 0.987 for CD</td>
+</tr>
+<tr>
+<td><strong><a href="https://arxiv.org/abs/2512.14397">SuperWing</a></strong> (2025)</td>
+<td>4,239 transonic swept wings (section shape, sweep, aspect ratio, taper, kink, dihedral, twist) and 28,856 RANS solutions; Mach 0.75 to 0.90, angle of attack 2° to 12°</td>
+<td>Arrays: <code>.npy</code> files (some compressed) and Parquet metadata. 44,096 surface points per case, also given on a regular 257 × 129 grid. Cp, skin friction, CL, CD, CM. On Hugging Face</td>
+<td><strong>By wing shape</strong>, 90 % / 10 %</td>
+<td>U-Net, ViT, Transolver. Best Cp error about 0.3 %; CL error about 0.003; CD about 2.5 drag counts</td>
+</tr>
+<tr>
+<td><strong><a href="https://arxiv.org/abs/2511.21474">Emmi-Wing</a></strong> (2025)</td>
+<td>About 30,000 cases, each a different wing (span, taper, sweep, root chord on a NACA 0012 section) and inflow (speed, angle of attack)</td>
+<td>Per case: PyTorch <code>.pt</code> tensors (surface positions, surface pressure, wall shear stress, volume fields), NumPy <code>.npy</code> files (<strong>cell areas, cell centres, cell normals</strong>), and <code>wing.stl</code>. A CSV of design parameters. A list of cases with numerical artefacts. <a href="https://huggingface.co/datasets/EmmiAI/Emmi-Wing">Hugging Face page</a></td>
+<td>Random in-distribution test, an interpolation test, and an <strong>out-of-distribution test taken from the outer edge of the parameter space</strong></td>
+<td>PointNet, Transolver, a transformer, AB-UPT. Relative L2 for fields; R² for CL and CD</td>
+</tr>
+<tr>
+<td><strong>XRF1 wing</strong> (used in <a href="https://arxiv.org/abs/2407.19916">Aero-Nef</a>, 2024)</td>
+<td>8,640 surface-pressure simulations over 120 wing shapes (span, thickness, sweep/dihedral) at several Mach numbers, angles of attack and aileron deflections; a lower-fidelity solver</td>
+<td>A <strong>triangular surface mesh of 6,600 nodes</strong>, pressure on it</td>
+<td>Generalisation to unseen shapes</td>
+<td>Neural field MSE 0.008 against 0.035 for a MeshGraphNet</td>
+</tr>
+<tr>
+<td><strong><a href="https://arxiv.org/abs/2505.06265">ONERA CRM WBPN</a></strong> (2025)</td>
+<td><strong>One</strong> aircraft (NASA Common Research Model, wing-body-pylon-nacelle), 468 RANS cases: 13 Mach numbers (0.30 to 0.96), 12 angles of attack each, three stagnation pressures</td>
+<td>260,774 wall points per case. Task: predict Cp and three friction components at every wall point. Inputs per point: x, y, z, three normal components, Mach, angle of attack, stagnation pressure</td>
+<td><strong>By flow condition</strong>: 312 for training, 156 for testing</td>
+<td>Per-point MLP R² 0.935; <strong>decision tree 0.938</strong>; nearest neighbours 0.932; POD + RBF 0.890; a global MLP 0.956</td>
+</tr>
+<tr>
+<td><strong><a href="https://huggingface.co/datasets/luminary-shift/Wing-sample">SHIFT-Wing</a></strong> (2025)</td>
+<td>Parametric variants of the NASA CRM wing and fuselage</td>
+<td>Per sample folder: <code>merged_surfaces.stl</code>, <strong><code>merged_surfaces.vtp</code></strong> (pressure and wall shear stress), <code>forces.json</code>, <code>params.json</code>. The sample set is about 100 cases, 46.5 GB</td>
+<td>not stated on the page</td>
+<td>not stated on the page</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="32-other-public-relatives">3.2 Other public relatives</h3>
+<div class='tw'><table>
+<thead>
+<tr>
+<th>Dataset</th>
+<th>Why it is relevant</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><a href="https://arxiv.org/abs/2605.19565">HiLiftAeroML</a></strong> (2026)</td>
+<td>A full high-lift aircraft (NASA CRM-HL): 180 geometry variants × 10 angles of attack = 1,800 high-fidelity simulations. STL geometry, <code>.vtu</code> surface and volume fields, CSV force and moment coefficients. The authors define named splits (by geometry, by angle of attack, by flap deflection, stall). Far too large to use (about 63 TB), but its layout is the house style of a family of datasets.</td>
+</tr>
+<tr>
+<td><strong><a href="https://arxiv.org/abs/2408.11969">DrivAerML</a>, <a href="https://arxiv.org/abs/2407.20801">AhmedML</a>, <a href="https://arxiv.org/abs/2407.19320">WindsorML</a></strong></td>
+<td>Cars, same family. The folder layout is worth knowing by heart: <code>run_i/boundary_i.vtp</code> (surface fields), <code>volume_i.vtu</code>, <code>&lt;name&gt;_i.stl</code>, <code>force_mom_i.csv</code>, <code>geo_parameters_i.csv</code>.</td>
+</tr>
+<tr>
+<td><strong><a href="https://arxiv.org/abs/2611.04571">Ground-Wing</a></strong> (November 2026)</td>
+<td>770 RANS cases of a wing close to the ground (motorsport), 194 configurations. Targets: surface Cp and wall shear stress, with lift and drag recovered from them. Six neural models compared: DoMINO, X-MeshGraphNet, AB-UPT, GeoTransolver, GAOT, AeroJEPA. A current list of model names you may hear.</td>
+</tr>
+<tr>
+<td><strong><a href="https://zenodo.org/records/15560818">NASA CRM graph dataset</a></strong> (2025, restricted access)</td>
+<td>121 flow cases on one aircraft, stored as graphs: node features x, y, z and Cp on a triangular surface mesh; Mach and angle of attack as global features. Split 90 / 18 / 13.</td>
+</tr>
+<tr>
+<td><strong><a href="https://arxiv.org/abs/2212.07564">AirfRANS</a></strong> (2022)</td>
+<td>The standard 2D benchmark: 1,000 RANS simulations of aerofoils, each a point cloud of mesh nodes with five inputs (inlet velocity, distance to the aerofoil, normals) and four targets. Four named tasks (<code>full</code>, <code>scarce</code>, <code>reynolds</code>, <code>aoa</code>) that define different train/test splits. Loadable from <a href="https://pytorch-geometric.readthedocs.io/en/latest/generated/torch_geometric.datasets.AirfRANS.html">PyTorch Geometric</a>.</td>
+</tr>
+<tr>
+<td><strong><a href="https://arxiv.org/abs/2508.11827">Large Wing Model</a></strong> (2025)</td>
+<td>Pressure distributions on rectangular wings from digitised wind-tunnel measurements, modelled with Gaussian processes (deep kernel learning). Relevant to the Gaussian-process question that candidates have reported.</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="4-what-these-have-in-common-what-to-expect-in-the-folder">4. What these have in common: what to expect in the folder</h2>
+<p><strong>Two file layouts.</strong></p>
+<ul>
+<li><em>Layout A, mesh files.</em> One folder or file per case: a surface file with the fields (<code>.vtp</code>, <code>.vtk</code> or <code>.vtu</code>),
+  often an <code>.stl</code> of the geometry, and a small table (<code>.csv</code>, <code>.json</code>, <code>.dat</code>) with the geometry parameters,
+  the flow conditions and the force coefficients. BlendedNet, SHIFT-Wing and the DrivAerML family look like this.</li>
+<li><em>Layout B, arrays.</em> Positions, normals, cell areas and pressure as NumPy or PyTorch arrays, plus a CSV of
+  parameters. Emmi-Wing and SuperWing look like this. No mesh library is needed, and connectivity may be absent:
+  the data are a <strong>point cloud with areas and normals</strong>.</li>
+</ul>
+<p><strong>Sizes.</strong> Real cases have tens of thousands to hundreds of thousands of surface points. An interview dataset is
+probably cut down, but write code that would survive the real size: array operations, not Python loops over
+cells (section 1.8 of the study guide has the vectorised forms; 400,000 triangles take a tenth of a second
+vectorised and several seconds in a loop).</p>
+<p><strong>Conventions that repeat.</strong></p>
+<ul>
+<li>Per-point or per-cell inputs are the position, the <strong>normal vector</strong>, and the flow conditions copied to every
+  point. That is exactly the feature table of W02.</li>
+<li>Targets are the pressure coefficient (sometimes skin friction), and integrated coefficients CL, CD, CM.</li>
+<li>The test set holds out <strong>whole geometries</strong>, or whole flow conditions when there is only one geometry. Never
+  random points.</li>
+<li>Field quality is a relative L2 error or MAE; coefficient quality is R², MAE, or drag counts; some add an
+  explicit out-of-distribution test.</li>
+<li>Simple baselines appear in the papers and are respected: nearest neighbours, a decision tree, a per-point MLP,
+  POD (PCA) with a regressor. A sensible baseline is not a weakness in an interview; skipping it is.</li>
+<li>Bad cases are flagged, not removed: non-converged runs, numerical artefacts. Look for such a flag or file.</li>
+</ul>
+<p><strong>The first two minutes, whatever the layout.</strong></p>
+<pre><code class="language-python">from pathlib import Path
+
+# What is in the folder: count the files of each type, and look at a few names
+folder = Path(&quot;data&quot;)
+counts = {}
+for path in folder.rglob(&quot;*&quot;):
+    if path.is_file():
+        counts[path.suffix] = counts.get(path.suffix, 0) + 1
+print(counts)
+print(sorted(str(path) for path in folder.rglob(&quot;*&quot;))[:15])
+</code></pre>
+<p>Then: read the README if there is one; open the table first (it is small and tells you what a case is); open
+<strong>one</strong> mesh or array file and identify it completely before writing any loop over all files.</p>
+<p><strong>If the data are arrays with areas and normals (layout B), forces take four lines.</strong> Tested on the pack's
+wing data saved in that form:</p>
+<pre><code class="language-python">import numpy as np
+
+# One value per surface cell: centre (n, 3), unit normal (n, 3), area (n,), pressure coefficient (n,)
+cell_centers = np.load(&quot;cell_centers.npy&quot;)
+cell_normals = np.load(&quot;cell_normals.npy&quot;)
+cell_areas = np.load(&quot;cell_areas.npy&quot;)
+pressure = np.load(&quot;surface_pressure.npy&quot;)
+
+# Checks: unit normals, a closed surface (area vectors add up to zero), normals pointing outwards
+print(&quot;unit normals:&quot;, np.allclose(np.linalg.norm(cell_normals, axis=1), 1.0, atol=1e-3))
+print(&quot;closure:&quot;, np.abs((cell_normals * cell_areas[:, None]).sum(axis=0)).max())
+outward = ((cell_centers - cell_centers.mean(axis=0)) * cell_normals).sum(axis=1)
+print(&quot;share of normals pointing away from the centre:&quot;, (outward &gt; 0).mean())
+
+# Force coefficient vector, planform area, lift coefficient at angle of attack ALPHA_DEG
+force = -(pressure[:, None] * cell_normals * cell_areas[:, None]).sum(axis=0)
+planform = 0.5 * (np.abs(cell_normals[:, 2]) * cell_areas).sum()
+alpha = np.radians(ALPHA_DEG)
+cl = (force[2] * np.cos(alpha) - force[0] * np.sin(alpha)) / planform
+</code></pre>
+<p>The "pointing away from the centre" check is a quick test that is right for most cells of a convex-ish body,
+not an exact one; the signed-volume test needs connectivity. If the pressure is given in pascals and not as a
+coefficient, divide by the dynamic pressure ½ρV² first (the table will have the speed and density, or Mach
+number and reference pressure).</p>
+<hr />
+<h2 id="5-six-plausible-versions-of-the-task">5. Six plausible versions of the task</h2>
+<p>For each: what the data would look like, the plan, and where the same steps are in your pack.</p>
+<h3 id="version-1-scalars-from-geometry-predict-the-lift-or-drag-of-a-new-wing">Version 1. Scalars from geometry: "predict the lift (or drag) of a new wing"</h3>
+<ul>
+<li><strong>Data:</strong> one mesh per wing, a table of runs with angle of attack and coefficients.</li>
+<li><strong>Plan:</strong> read one mesh and identify it → loop over meshes for geometric features (span, area, aspect ratio,
+  sweep, taper; half-model check) → join to the runs → plot the coefficient against angle of attack per wing →
+  split <strong>by wing</strong> → baseline → linear model with a physics-shaped feature, then boosting → error per wing →
+  prediction for the new wing.</li>
+<li><strong>Pitfalls:</strong> units, half models, duplicated runs, splitting rows instead of wings.</li>
+<li><strong>Practice:</strong> W01 (and H01 for drag with OBJ meshes).</li>
+</ul>
+<h3 id="version-2-a-field-on-the-surface-predict-the-pressure-on-a-new-wing">Version 2. A field on the surface: "predict the pressure on a new wing"</h3>
+<ul>
+<li><strong>Data:</strong> per case, a surface mesh with Cp on points or cells; a table with angle of attack and CL.</li>
+<li><strong>Plan:</strong> identify the mesh → area vectors and normals, orientation check → <strong>integrate the pressure and
+  compare with the reported lift</strong> (the data check that proves the reading is right) → one row per cell with
+  local coordinates, normals and conditions → split by wing → boosting on cells → error per cell, per case, and
+  of the integrated lift → picture of true against predicted along the chord.</li>
+<li><strong>Pitfalls:</strong> point data against cell data, inward normals, angle-of-attack rotation, a random split of cells.</li>
+<li><strong>Practice:</strong> W02. The ONERA CRM benchmark is this task on a full aircraft, and its baselines include a
+  decision tree on per-point inputs.</li>
+</ul>
+<h3 id="version-3-one-wing-many-flow-conditions-predict-the-field-at-a-new-mach-number-and-angle">Version 3. One wing, many flow conditions: "predict the field at a new Mach number and angle"</h3>
+<ul>
+<li><strong>Data:</strong> the <strong>same mesh</strong> in every case (like ONERA CRM); the conditions vary.</li>
+<li><strong>Plan:</strong> because the points are the same in every case, stack the fields into a matrix (cases × points) →
+  PCA of the fields (called POD in this field) → regress the few PCA coefficients on Mach and angle (Gaussian
+  process, RBF, boosting) → rebuild the field. Compare with a per-point model. Split <strong>by condition</strong>, and keep
+  the extreme conditions for a separate extrapolation test.</li>
+<li><strong>Pitfalls:</strong> PCA fitted on all cases before splitting (leakage); shocks that move with Mach number are
+  described badly by a few linear modes, so look at the worst case, not only the mean.</li>
+<li><strong>Practice:</strong> H02 (fields with PCA), notebook 06 (Cp fields with POD), H05 (Gaussian process).</li>
+</ul>
+<h3 id="version-4-many-wings-on-a-common-grid">Version 4. Many wings on a common grid</h3>
+<ul>
+<li><strong>Data:</strong> arrays of shape (cases, points) on a structured surface grid that is the same for all wings (like
+  the regular-grid version of SuperWing), with a table of shape parameters.</li>
+<li><strong>Plan:</strong> as version 3 with the shape parameters as extra inputs; or treat the grid as an image. Split by wing.</li>
+<li><strong>Pitfalls:</strong> the same index is "the same place on the wing" only because the grid is structured; check it by
+  plotting two wings.</li>
+<li><strong>Practice:</strong> H02, W02.</li>
+</ul>
+<h3 id="version-5-arrays-with-areas-and-normals-compute-the-coefficients-then-model-them">Version 5. Arrays with areas and normals: "compute the coefficients, then model them"</h3>
+<ul>
+<li><strong>Data:</strong> layout B. Positions, normals, areas, pressure per case; a CSV of design parameters.</li>
+<li><strong>Plan:</strong> checks on normals and closure → integrate to CL and CD per case (four lines, above) → one row per
+  case → model the coefficient from the design parameters and conditions → <strong>test in-distribution and at the
+  edge of the parameter range</strong> → say where the model should not be trusted.</li>
+<li><strong>Pitfalls:</strong> pressure not yet a coefficient; drag from pressure alone misses friction; cases flagged as
+  erroneous.</li>
+<li><strong>Practice:</strong> the snippet above, F03 (integration to drag), H05 (small data, uncertainty).</li>
+</ul>
+<h3 id="version-6-mostly-mesh-handling-then-discussion">Version 6. Mostly mesh handling, then discussion</h3>
+<ul>
+<li><strong>Data:</strong> a few meshes; the coding part is "identify the elements, find the bounding box, compute areas and
+  normals, integrate a field", as an earlier candidate reported. The rest is a conversation about the model,
+  its validation and how to serve it.</li>
+<li><strong>Plan:</strong> do each mesh step with a check that proves it (areas add up to a known value, area vectors add up to
+  zero, an integral reproduces a reported number). Then answer the design questions with the structures in the
+  study guide (parts 2 and 5).</li>
+<li><strong>Practice:</strong> the first four stages of W01 and W02, re-typed from an empty notebook; notebook 01; the template
+  notes' mesh toolkit.</li>
+</ul>
+<h3 id="the-plan-that-works-for-all-six-say-it-at-the-start">The plan that works for all six (say it at the start)</h3>
+<ol>
+<li>Read the README and the table. Say what one case is and what the target is.</li>
+<li>Open one mesh. Identify it: surface or volume, element types, points and cells, where the data sit, bounding
+   box, closed or open.</li>
+<li>Do one physical check that ties the mesh to the table.</li>
+<li>Build the modelling table (one row per case, or one row per point). Say which.</li>
+<li>Split by what must be new at prediction time (the wing, or the flow condition).</li>
+<li>Baseline, then one simple and one flexible model.</li>
+<li>Evaluate at the level the customer cares about, and show where the model is weak.</li>
+<li>Four sentences: data, model, limits, next step.</li>
+</ol>
+<hr />
+<h2 id="6-practising-on-a-real-public-sample-optional">6. Practising on a real public sample (optional)</h2>
+<p>The pack's data are synthetic. If you want one run on real CFD data before the session:</p>
+<ul>
+<li><strong>BlendedNet</strong> is the most practical: each case is one VTK surface file of a few megabytes, so twenty or
+  thirty cases plus the tables are a small download. Read them with the PyVista snippet in the template notes
+  (<code>pv.read</code>, then <code>mesh.point_data</code> and <code>mesh.cell_data</code>), and rerun the W02 steps: identify, integrate, compare
+  with the tabulated CL, one row per point, split by geometry.</li>
+<li><strong>Emmi-Wing</strong> offers a small archive of 248 evaluation cases on its Hugging Face page; the surface arrays are
+  PyTorch tensors, so PyTorch must be installed to read them, and the cell areas and normals are NumPy files.</li>
+<li><strong>AirfRANS</strong> loads through PyTorch Geometric if you want to see a graph-learning data loader, in 2D.</li>
+</ul>
+<p>I have not downloaded these files; the layouts above are as their papers and dataset pages describe them, so
+check the README of whatever you download. Check each licence before use (several are non-commercial).</p>
+<hr />
+<h2 id="sources">Sources</h2>
+<p>Interview and role
+- Glassdoor, PhysicsX interview reports: https://www.glassdoor.com/Interview/PhysicsX-Interview-Questions-E9306867.htm
+- PhysicsX, Machine Learning Engineer job description: https://jobs.generalcatalyst.com/companies/physicsx/jobs/76040532-machine-learning-engineer
+- PhysicsX careers page (interview stages): https://www.physicsx.ai/careers
+- interviewquery, PhysicsX ML Engineer guide (generic): https://www.interviewquery.com/interview-guides/physicsx-ml-engineer
+- techinterview.org, PhysicsX guide (a reconstruction, by its own account): https://www.techinterview.org/post/3233477551/physicsx-interview-guide/</p>
+<p>PhysicsX's own material
+- Scaling Physics AI for Automotive Aerodynamics: https://www.physicsx.ai/resources/scaling-physics-ai-for-automotive-aerodynamics
+- Platform page: https://www.physicsx.ai/platform
+- Engineering in the Age of Physics AI: https://www.physicsx.ai/resources/engineering-in-the-age-of-physics-ai-the-platform-driving-the-shift
+- Welcome to Ai.rplane: https://www.physicsx.ai/newsroom/welcome-to-airplane
+- Company profile (Contrary Research): https://research.contrary.com/company/physicsx</p>
+<p>Datasets
+- BlendedNet: https://arxiv.org/abs/2509.07209
+- SuperWing: https://arxiv.org/abs/2512.14397
+- Emmi-Wing: https://arxiv.org/abs/2511.21474 and https://huggingface.co/datasets/EmmiAI/Emmi-Wing
+- Aero-Nef (XRF1 wing): https://arxiv.org/abs/2407.19916
+- ONERA CRM WBPN database and challenge: https://arxiv.org/abs/2505.06265
+- SHIFT-Wing sample: https://huggingface.co/datasets/luminary-shift/Wing-sample
+- HiLiftAeroML: https://arxiv.org/abs/2605.19565
+- DrivAerML: https://arxiv.org/abs/2408.11969 · AhmedML: https://arxiv.org/abs/2407.20801 · WindsorML: https://arxiv.org/abs/2407.19320
+- Ground-Wing: https://arxiv.org/abs/2611.04571
+- NASA CRM graph dataset: https://zenodo.org/records/15560818
+- AirfRANS: https://arxiv.org/abs/2212.07564 and https://pytorch-geometric.readthedocs.io/en/latest/generated/torch_geometric.datasets.AirfRANS.html
+- Large Wing Model: https://arxiv.org/abs/2508.11827</p></main></div><script>
+const links = Array.from(document.querySelectorAll('aside a'));
+const box = document.getElementById('filter');
+box.addEventListener('input', () => {
+  const t = box.value.trim().toLowerCase();
+  links.forEach(a => { a.style.display = (!t || a.textContent.toLowerCase().includes(t)) ? '' : 'none'; });
+});
+document.getElementById('menu').addEventListener('click', () => {
+  document.querySelector('aside').classList.toggle('open');
+});
+links.forEach(a => a.addEventListener('click', () => document.querySelector('aside').classList.remove('open')));
+</script><a href="/" style="position:fixed;right:12px;bottom:12px;z-index:9;padding:6px 12px;border-radius:999px;background:#1f6fd0;color:#fff;font:14px system-ui,sans-serif;text-decoration:none;box-shadow:0 1px 4px rgba(0,0,0,.3)">Home</a></body></html>
