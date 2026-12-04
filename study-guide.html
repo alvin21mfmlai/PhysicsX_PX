@@ -52,7 +52,7 @@ mark { background: var(--mark); color: inherit; }
 </style></head>
 <body><button class="menu" id="menu">Contents</button>
 <div class="layout"><aside><input id="filter" type="search" placeholder="Filter the contents…" aria-label="Filter the contents">
-<a class='h1' href='#technical-study-guide-mesh-data-machine-learning-fastapi-mlops-deploying-ml-models'>Technical study guide: mesh data, machine learning, FastAPI, MLOps, deploying ML models</a><a class='h1' href='#part-1-mesh-data'>Part 1. Mesh data</a><a class='h2' href='#11-what-a-mesh-is-made-of'>1.1 What a mesh is made of</a><a class='h2' href='#12-file-formats'>1.2 File formats</a><a class='h2' href='#13-identify-the-type-of-a-mesh-eight-questions'>1.3 Identify the type of a mesh: eight questions</a><a class='h2' href='#14-geometry-from-a-mesh'>1.4 Geometry from a mesh</a><a class='h2' href='#15-data-on-a-mesh-point-data-and-cell-data'>1.5 Data on a mesh: point data and cell data</a><a class='h2' href='#16-a-wing-on-a-mesh'>1.6 A wing on a mesh</a><a class='h2' href='#17-from-a-mesh-to-model-input'>1.7 From a mesh to model input</a><a class='h2' href='#18-size-and-speed'>1.8 Size and speed</a><a class='h2' href='#19-the-traps-in-one-list'>1.9 The traps, in one list</a><a class='h2' href='#say-it-in-one-minute-mesh-data'>Say it in one minute: mesh data</a><a class='h1' href='#part-2-machine-learning'>Part 2. Machine learning</a><a class='h2' href='#21-the-pipeline-and-the-reason-for-each-step'>2.1 The pipeline, and the reason for each step</a><a class='h2' href='#22-validation-how-to-split'>2.2 Validation: how to split</a><a class='h2' href='#23-model-families-what-each-is-when-to-use-it'>2.3 Model families: what each is, when to use it</a><a class='h2' href='#24-metrics'>2.4 Metrics</a><a class='h2' href='#25-features-for-physical-data'>2.5 Features for physical data</a><a class='h2' href='#26-uncertainty'>2.6 Uncertainty</a><a class='h2' href='#27-deep-learning-on-geometry-what-to-know-at-interview-depth'>2.7 Deep learning on geometry: what to know at interview depth</a><a class='h2' href='#28-when-a-model-is-good-in-the-test-and-bad-in-use'>2.8 When a model is good in the test and bad in use</a><a class='h2' href='#29-how-do-you-interpret-or-evaluate-the-modelling-result'>2.9 "How do you interpret or evaluate the modelling result?"</a><a class='h2' href='#say-it-in-one-minute-machine-learning'>Say it in one minute: machine learning</a><a class='h1' href='#part-3-fastapi'>Part 3. FastAPI</a><a class='h2' href='#31-the-mental-model'>3.1 The mental model</a><a class='h2' href='#32-the-smallest-useful-service'>3.2 The smallest useful service</a><a class='h2' href='#33-where-input-comes-from'>3.3 Where input comes from</a><a class='h2' href='#34-pydantic-describing-and-checking-data'>3.4 Pydantic: describing and checking data</a><a class='h2' href='#35-status-codes-and-errors'>3.5 Status codes and errors</a><a class='h2' href='#36-def-or-async-def'>3.6 def or async def</a><a class='h2' href='#37-lifespan-load-the-model-once'>3.7 Lifespan: load the model once</a><a class='h2' href='#38-dependencies'>3.8 Dependencies</a><a class='h2' href='#39-routers-and-versions'>3.9 Routers and versions</a><a class='h2' href='#310-middleware'>3.10 Middleware</a><a class='h2' href='#311-long-jobs-background-tasks-and-queues'>3.11 Long jobs: background tasks and queues</a><a class='h2' href='#312-files-in-and-out'>3.12 Files in and out</a><a class='h2' href='#313-testing'>3.13 Testing</a><a class='h2' href='#314-running-it-for-real'>3.14 Running it for real</a><a class='h2' href='#315-making-it-fast-enough'>3.15 Making it fast enough</a><a class='h2' href='#316-security-checklist'>3.16 Security checklist</a><a class='h2' href='#317-fastapi-and-flask-in-three-sentences'>3.17 FastAPI and Flask, in three sentences</a><a class='h2' href='#say-it-in-one-minute-fastapi'>Say it in one minute: FastAPI</a><a class='h1' href='#part-4-mlops'>Part 4. MLOps</a><a class='h2' href='#41-what-it-is-and-why-it-exists'>4.1 What it is and why it exists</a><a class='h2' href='#42-three-levels-of-maturity'>4.2 Three levels of maturity</a><a class='h2' href='#43-what-gets-versioned'>4.3 What gets versioned</a><a class='h2' href='#44-pipelines'>4.4 Pipelines</a><a class='h2' href='#45-testing-an-ml-system'>4.5 Testing an ML system</a><a class='h2' href='#46-monitoring'>4.6 Monitoring</a><a class='h2' href='#47-releasing-a-new-model-safely'>4.7 Releasing a new model safely</a><a class='h2' href='#48-reproducibility'>4.8 Reproducibility</a><a class='h2' href='#49-mlops-for-simulation-data-and-physics-models'>4.9 MLOps for simulation data and physics models</a><a class='h2' href='#say-it-in-one-minute-mlops'>Say it in one minute: MLOps</a><a class='h1' href='#part-5-deploying-ml-models'>Part 5. Deploying ML models</a><a class='h2' href='#51-five-ways-to-serve-a-model'>5.1 Five ways to serve a model</a><a class='h2' href='#52-from-notebook-to-service-step-by-step'>5.2 From notebook to service, step by step</a><a class='h2' href='#53-packaging-the-model'>5.3 Packaging the model</a><a class='h2' href='#54-containers-and-kubernetes-in-plain-words'>5.4 Containers and Kubernetes, in plain words</a><a class='h2' href='#55-scaling-and-performance'>5.5 Scaling and performance</a><a class='h2' href='#56-reliability'>5.6 Reliability</a><a class='h2' href='#57-rollout-and-rollback'>5.7 Rollout and rollback</a><a class='h2' href='#58-what-to-observe'>5.8 What to observe</a><a class='h2' href='#59-security-and-where-the-model-runs'>5.9 Security and where the model runs</a><a class='h2' href='#510-cost'>5.10 Cost</a><a class='h2' href='#511-a-worked-design-serve-a-wing-surrogate-that-takes-a-mesh'>5.11 A worked design: "serve a wing surrogate that takes a mesh"</a><a class='h2' href='#say-it-in-one-minute-deploying-ml-models'>Say it in one minute: deploying ML models</a><a class='h1' href='#part-6-your-alf-work-as-the-case-study-for-mlops-fastapi-and-deployment'>Part 6. Your ALF work as the case study for MLOps, FastAPI and deployment</a><a class='h2' href='#61-how-to-use-this-part'>6.1 How to use this part</a><a class='h2' href='#62-what-is-public-about-alf'>6.2 What is public about ALF</a><a class='h2' href='#63-alf-as-an-ml-system-stage-by-stage'>6.3 ALF as an ML system, stage by stage</a><a class='h2' href='#64-alf-through-the-mlops-lens'>6.4 ALF through the MLOps lens</a><a class='h2' href='#65-alf-through-the-fastapi-lens'>6.5 ALF through the FastAPI lens</a><a class='h2' href='#66-alf-through-the-deployment-lens'>6.6 ALF through the deployment lens</a><a class='h2' href='#67-ten-draft-stories'>6.7 Ten draft stories</a><a class='h2' href='#68-questions-to-expect-with-draft-answers'>6.8 Questions to expect, with draft answers</a><a class='h2' href='#69-bridge-sentences-ready-to-use'>6.9 Bridge sentences, ready to use</a><a class='h2' href='#610-cautions'>6.10 Cautions</a><a class='h2' href='#611-edit-checklist'>6.11 Edit checklist</a><a class='h2' href='#612-sources-for-this-part'>6.12 Sources for this part</a><a class='h1' href='#part-7-review-sheets-for-the-last-evening'>Part 7. Review sheets for the last evening</a><a class='h2' href='#mesh-data-ten-lines'>Mesh data: ten lines</a><a class='h2' href='#machine-learning-ten-lines'>Machine learning: ten lines</a><a class='h2' href='#fastapi-ten-lines'>FastAPI: ten lines</a><a class='h2' href='#mlops-ten-lines'>MLOps: ten lines</a><a class='h2' href='#deploying-ml-models-ten-lines'>Deploying ML models: ten lines</a><a class='h2' href='#your-own-numbers-to-quote-without-looking'>Your own numbers, to quote without looking</a><a class='h2' href='#sentences-for-moments-when-you-are-stuck'>Sentences for moments when you are stuck</a><a class='h2' href='#before-the-session'>Before the session</a></aside>
+<a class='h1' href='#technical-study-guide-mesh-data-machine-learning-fastapi-mlops-deploying-ml-models'>Technical study guide: mesh data, machine learning, FastAPI, MLOps, deploying ML models</a><a class='h1' href='#part-1-mesh-data'>Part 1. Mesh data</a><a class='h2' href='#11-what-a-mesh-is-made-of'>1.1 What a mesh is made of</a><a class='h2' href='#12-file-formats'>1.2 File formats</a><a class='h2' href='#13-identify-the-type-of-a-mesh-eight-questions'>1.3 Identify the type of a mesh: eight questions</a><a class='h2' href='#14-geometry-from-a-mesh'>1.4 Geometry from a mesh</a><a class='h2' href='#15-data-on-a-mesh-point-data-and-cell-data'>1.5 Data on a mesh: point data and cell data</a><a class='h2' href='#16-a-wing-on-a-mesh'>1.6 A wing on a mesh</a><a class='h2' href='#17-from-a-mesh-to-model-input'>1.7 From a mesh to model input</a><a class='h2' href='#18-size-and-speed'>1.8 Size and speed</a><a class='h2' href='#19-the-traps-in-one-list'>1.9 The traps, in one list</a><a class='h2' href='#say-it-in-one-minute-mesh-data'>Say it in one minute: mesh data</a><a class='h1' href='#part-2-machine-learning'>Part 2. Machine learning</a><a class='h2' href='#21-the-pipeline-and-the-reason-for-each-step'>2.1 The pipeline, and the reason for each step</a><a class='h2' href='#22-validation-how-to-split'>2.2 Validation: how to split</a><a class='h2' href='#23-model-families-what-each-is-when-to-use-it'>2.3 Model families: what each is, when to use it</a><a class='h2' href='#24-metrics'>2.4 Metrics</a><a class='h2' href='#25-features-for-physical-data'>2.5 Features for physical data</a><a class='h2' href='#26-uncertainty'>2.6 Uncertainty</a><a class='h2' href='#27-deep-learning-on-geometry-what-to-know-at-interview-depth'>2.7 Deep learning on geometry: what to know at interview depth</a><a class='h2' href='#28-when-a-model-is-good-in-the-test-and-bad-in-use'>2.8 When a model is good in the test and bad in use</a><a class='h2' href='#29-how-do-you-interpret-or-evaluate-the-modelling-result'>2.9 "How do you interpret or evaluate the modelling result?"</a><a class='h2' href='#say-it-in-one-minute-machine-learning'>Say it in one minute: machine learning</a><a class='h1' href='#part-3-fastapi'>Part 3. FastAPI</a><a class='h2' href='#31-the-mental-model'>3.1 The mental model</a><a class='h2' href='#32-the-smallest-useful-service'>3.2 The smallest useful service</a><a class='h2' href='#33-where-input-comes-from'>3.3 Where input comes from</a><a class='h2' href='#34-pydantic-describing-and-checking-data'>3.4 Pydantic: describing and checking data</a><a class='h2' href='#35-status-codes-and-errors'>3.5 Status codes and errors</a><a class='h2' href='#36-def-or-async-def'>3.6 def or async def</a><a class='h2' href='#37-lifespan-load-the-model-once'>3.7 Lifespan: load the model once</a><a class='h2' href='#38-dependencies'>3.8 Dependencies</a><a class='h2' href='#39-routers-and-versions'>3.9 Routers and versions</a><a class='h2' href='#310-middleware'>3.10 Middleware</a><a class='h2' href='#311-long-jobs-background-tasks-and-queues'>3.11 Long jobs: background tasks and queues</a><a class='h2' href='#312-files-in-and-out'>3.12 Files in and out</a><a class='h2' href='#313-testing'>3.13 Testing</a><a class='h2' href='#314-running-it-for-real'>3.14 Running it for real</a><a class='h2' href='#315-making-it-fast-enough'>3.15 Making it fast enough</a><a class='h2' href='#316-security-checklist'>3.16 Security checklist</a><a class='h2' href='#317-fastapi-and-flask-in-three-sentences'>3.17 FastAPI and Flask, in three sentences</a><a class='h2' href='#say-it-in-one-minute-fastapi'>Say it in one minute: FastAPI</a><a class='h1' href='#part-4-mlops'>Part 4. MLOps</a><a class='h2' href='#41-what-it-is-and-why-it-exists'>4.1 What it is and why it exists</a><a class='h2' href='#42-three-levels-of-maturity'>4.2 Three levels of maturity</a><a class='h2' href='#43-what-gets-versioned'>4.3 What gets versioned</a><a class='h2' href='#44-pipelines'>4.4 Pipelines</a><a class='h2' href='#45-testing-an-ml-system'>4.5 Testing an ML system</a><a class='h2' href='#46-monitoring'>4.6 Monitoring</a><a class='h2' href='#47-releasing-a-new-model-safely'>4.7 Releasing a new model safely</a><a class='h2' href='#48-reproducibility'>4.8 Reproducibility</a><a class='h2' href='#49-mlops-for-simulation-data-and-physics-models'>4.9 MLOps for simulation data and physics models</a><a class='h2' href='#say-it-in-one-minute-mlops'>Say it in one minute: MLOps</a><a class='h1' href='#part-5-deploying-ml-models'>Part 5. Deploying ML models</a><a class='h2' href='#51-five-ways-to-serve-a-model'>5.1 Five ways to serve a model</a><a class='h2' href='#52-from-notebook-to-service-step-by-step'>5.2 From notebook to service, step by step</a><a class='h2' href='#53-packaging-the-model'>5.3 Packaging the model</a><a class='h2' href='#54-containers-and-kubernetes-in-plain-words'>5.4 Containers and Kubernetes, in plain words</a><a class='h2' href='#55-scaling-and-performance'>5.5 Scaling and performance</a><a class='h2' href='#56-reliability'>5.6 Reliability</a><a class='h2' href='#57-rollout-and-rollback'>5.7 Rollout and rollback</a><a class='h2' href='#58-what-to-observe'>5.8 What to observe</a><a class='h2' href='#59-security-and-where-the-model-runs'>5.9 Security and where the model runs</a><a class='h2' href='#510-cost'>5.10 Cost</a><a class='h2' href='#511-a-worked-design-serve-a-wing-surrogate-that-takes-a-mesh'>5.11 A worked design: "serve a wing surrogate that takes a mesh"</a><a class='h2' href='#say-it-in-one-minute-deploying-ml-models'>Say it in one minute: deploying ML models</a><a class='h1' href='#part-6-your-alf-work-as-the-case-study-for-mlops-fastapi-and-deployment'>Part 6. Your ALF work as the case study for MLOps, FastAPI and deployment</a><a class='h2' href='#61-how-to-use-this-part'>6.1 How to use this part</a><a class='h2' href='#62-what-is-public-about-alf'>6.2 What is public about ALF</a><a class='h2' href='#63-alf-as-an-ml-system-stage-by-stage'>6.3 ALF as an ML system, stage by stage</a><a class='h2' href='#64-alf-through-the-mlops-lens'>6.4 ALF through the MLOps lens</a><a class='h2' href='#65-alf-through-the-fastapi-lens'>6.5 ALF through the FastAPI lens</a><a class='h2' href='#66-alf-through-the-deployment-lens'>6.6 ALF through the deployment lens</a><a class='h2' href='#67-ten-draft-stories'>6.7 Ten draft stories</a><a class='h2' href='#68-questions-to-expect-with-draft-answers'>6.8 Questions to expect, with draft answers</a><a class='h2' href='#69-bridge-sentences-ready-to-use'>6.9 Bridge sentences, ready to use</a><a class='h2' href='#610-cautions'>6.10 Cautions</a><a class='h2' href='#611-edit-checklist'>6.11 Edit checklist</a><a class='h2' href='#612-sources-for-this-part'>6.12 Sources for this part</a><a class='h1' href='#part-6b-four-end-to-end-examples-with-model-answers-you-can-say-aloud'>Part 6B. Four end-to-end examples with model answers you can say aloud</a><a class='h2' href='#6b1-what-this-part-is'>6B.1 What this part is</a><a class='h2' href='#6b2-what-is-confirmed-about-alf-and-what-is-not'>6B.2 What is confirmed about ALF, and what is not</a><a class='h2' href='#6b3-how-to-say-a-long-answer-naturally'>6B.3 How to say a long answer naturally</a><a class='h1' href='#mlops-the-end-to-end-example'>MLOps: the end-to-end example</a><a class='h2' href='#6b4-the-question-and-the-answer-in-one-breath'>6B.4 The question, and the answer in one breath</a><a class='h2' href='#6b5-the-sixty-second-version'>6B.5 The sixty-second version</a><a class='h2' href='#6b6-the-three-minute-walk-through'>6B.6 The three-minute walk-through</a><a class='h2' href='#6b7-the-alf-version-of-this-answer'>6B.7 The ALF version of this answer</a><a class='h2' href='#6b8-go-deeper-blocks'>6B.8 Go-deeper blocks</a><a class='h2' href='#6b9-cue-card-mlops'>6B.9 Cue card: MLOps</a><a class='h2' href='#6b10-the-bridge-to-physicsx'>6B.10 The bridge to PhysicsX</a><a class='h1' href='#fastapi-the-end-to-end-example'>FastAPI: the end-to-end example</a><a class='h2' href='#6b11-the-question-and-the-answer-in-one-breath'>6B.11 The question, and the answer in one breath</a><a class='h2' href='#6b12-the-sixty-second-version'>6B.12 The sixty-second version</a><a class='h2' href='#6b13-the-three-minute-walk-through'>6B.13 The three-minute walk-through</a><a class='h2' href='#6b14-the-alf-version-of-this-answer'>6B.14 The ALF version of this answer</a><a class='h2' href='#6b15-go-deeper-blocks'>6B.15 Go-deeper blocks</a><a class='h2' href='#6b16-cue-card-fastapi'>6B.16 Cue card: FastAPI</a><a class='h2' href='#6b17-the-bridge-to-physicsx'>6B.17 The bridge to PhysicsX</a><a class='h1' href='#kubernetes-and-saga-the-end-to-end-example'>Kubernetes and SAGA: the end-to-end example</a><a class='h2' href='#6b18-the-question-and-the-answer-in-one-breath'>6B.18 The question, and the answer in one breath</a><a class='h2' href='#6b19-the-sixty-second-version'>6B.19 The sixty-second version</a><a class='h2' href='#6b20-the-three-minute-walk-through'>6B.20 The three-minute walk-through</a><a class='h2' href='#6b21-go-deeper-blocks'>6B.21 Go-deeper blocks</a><a class='h2' href='#6b22-cue-card-kubernetes-and-saga'>6B.22 Cue card: Kubernetes and SAGA</a><a class='h2' href='#6b23-the-bridge-to-physicsx'>6B.23 The bridge to PhysicsX</a><a class='h1' href='#the-ai-agent-the-harness-and-the-mcp-server'>The AI agent: the harness and the MCP server</a><a class='h2' href='#6b24-the-question-and-the-answer-in-one-breath'>6B.24 The question, and the answer in one breath</a><a class='h2' href='#6b25-the-sixty-second-version'>6B.25 The sixty-second version</a><a class='h2' href='#6b26-the-three-minute-walk-through'>6B.26 The three-minute walk-through</a><a class='h2' href='#6b27-go-deeper-blocks'>6B.27 Go-deeper blocks</a><a class='h2' href='#6b28-cue-card-the-agent'>6B.28 Cue card: the agent</a><a class='h2' href='#6b29-the-bridge-to-physicsx'>6B.29 The bridge to PhysicsX</a><a class='h2' href='#6b30-where-each-sentence-lives-in-the-code'>6B.30 Where each sentence lives in the code</a><a class='h2' href='#6b31-numbers-from-the-example-that-you-may-quote'>6B.31 Numbers from the example that you may quote</a><a class='h2' href='#6b32-a-rehearsal-plan'>6B.32 A rehearsal plan</a><a class='h1' href='#part-7-review-sheets-for-the-last-evening'>Part 7. Review sheets for the last evening</a><a class='h2' href='#mesh-data-ten-lines'>Mesh data: ten lines</a><a class='h2' href='#machine-learning-ten-lines'>Machine learning: ten lines</a><a class='h2' href='#fastapi-ten-lines'>FastAPI: ten lines</a><a class='h2' href='#mlops-ten-lines'>MLOps: ten lines</a><a class='h2' href='#deploying-ml-models-ten-lines'>Deploying ML models: ten lines</a><a class='h2' href='#your-own-numbers-to-quote-without-looking'>Your own numbers, to quote without looking</a><a class='h2' href='#sentences-for-moments-when-you-are-stuck'>Sentences for moments when you are stuck</a><a class='h2' href='#before-the-session'>Before the session</a></aside>
 <main><h1 id="technical-study-guide-mesh-data-machine-learning-fastapi-mlops-deploying-ml-models">Technical study guide: mesh data, machine learning, FastAPI, MLOps, deploying ML models</h1>
 <p><em>Written on 3 December 2026 for the PhysicsX pair-programming session. Thomas named the question topics:
 "ML ops, FastAPI, mesh data, machine learning" and "FastAPI, MLOps type questions, deploying ML models". He also
@@ -2405,7 +2405,7 @@ concrete story far more readily than a list of best practices, and a pair-progra
 <li><strong>the bridge</strong>: what the same idea looks like for a wing surrogate at PhysicsX.</li>
 </ol>
 <p>This part is written as <strong>drafts for you to edit</strong>. To keep fact and draft apart, every line that matters
-carries one of three labels:</p>
+carries a label:</p>
 <div class='tw'><table>
 <thead>
 <tr>
@@ -2429,6 +2429,11 @@ carries one of three labels:</p>
 <td><strong>Y</strong> (yours)</td>
 <td>something only you know: your role, an incident, a decision. Shown as <code>[brackets]</code></td>
 <td>fill it in</td>
+</tr>
+<tr>
+<td><strong>C</strong> (confirmed by you)</td>
+<td>stated as confirmed context in your own technical document on ALF. Not public. Listed in Part 6B, section 6B.2</td>
+<td>say it plainly, if you are free to share it</td>
 </tr>
 </tbody>
 </table></div>
@@ -2602,6 +2607,11 @@ others. <strong>Check each number against its source once before you quote it.</
 stored and versioned. How a new version is tested, released and rolled back. Hardware and cost. Recall, and the
 number of false alarms per week in operation. All of these are <strong>Y</strong>: only you can fill them. Do not let a
 draft line stand in for any of them unchecked.</p>
+<p><strong>Your own document fills part of this gap.</strong> It states as confirmed that ALF is a 24/7 commercial cloud
+application on Kubernetes on Microsoft Azure, with a SAGA backend of orchestrator and workers, separate DEV,
+QA and PRODUCTION sites, a configurable analytical cadence of one to twenty-four hours, and an MCP server as
+the authorised boundary for the agentic extension. It is equally clear about what is still to confirm. Both
+lists are in Part 6B, section 6B.2, and the model answers there use them.</p>
 <h3 id="two-things-to-have-straight-before-anyone-asks">Two things to have straight before anyone asks</h3>
 <ul>
 <li>38 confirmed out of 45 detected is <strong>84 % precision</strong> (how many alarms were real). The article rounds this to
@@ -3051,7 +3061,7 @@ system; the right column is yours.</p>
 <tbody>
 <tr>
 <td>Batch or online?</td>
-<td><em>"Mostly batch. A daily run recalibrates and forecasts; a near-real-time run compares new readings with the forecast. Nothing waits on a person, so latency is measured in minutes, and reliability matters more than speed."</em></td>
+<td><strong>C</strong> scheduled near-real-time runs at a configurable cadence of 1, 3, 6, 12 or 24 hours. <em>"Mostly batch. A daily run recalibrates and forecasts; a near-real-time run compares new readings with the forecast. Nothing waits on a person, so latency is measured in minutes, and reliability matters more than speed."</em></td>
 <td><code>[the real cadence of each run]</code></td>
 </tr>
 <tr>
@@ -3066,12 +3076,12 @@ system; the right column is yours.</p>
 </tr>
 <tr>
 <td>Which environments?</td>
-<td><em>"Development with synthetic or anonymised data, a staging environment that replays history, and production. Customer data stay in production."</em></td>
+<td><strong>C</strong> separate DEV, QA and PRODUCTION sites. <em>"Development with synthetic or anonymised data, a staging environment that replays history, and production. Customer data stay in production."</em></td>
 <td><code>[environments]</code></td>
 </tr>
 <tr>
 <td>Where does it run?</td>
-<td><strong>P</strong> Government Commercial Cloud <code>[S1]</code>. <strong>D</strong> <em>"That fixes data residency and the approval path for changes."</em></td>
+<td><strong>P</strong> Government Commercial Cloud <code>[S1]</code>. <strong>C</strong> Kubernetes on Microsoft Azure. <strong>D</strong> <em>"That fixes data residency and the approval path for changes."</em></td>
 <td><code>[what you may say]</code></td>
 </tr>
 <tr>
@@ -3537,6 +3547,8 @@ become your stories.</p>
 </tr>
 </tbody>
 </table></div>
+<p>Your technical document already settles parts of items 3 and 4 (Kubernetes on Microsoft Azure, the SAGA
+backend, the three sites, the cadence); Part 6B, section 6B.2 lists them.</p>
 <p>If you send me your answers, or just strike out the drafts that are wrong, I can turn this part into finished
 stories in your own words.</p>
 <h2 id="612-sources-for-this-part">6.12 Sources for this part</h2>
@@ -3552,6 +3564,1331 @@ stories in your own words.</p>
   <a href="https://alaska2025.eventscribe.net/fsPopup.asp?PresentationID=1583468&amp;mode=presInfo">https://alaska2025.eventscribe.net/fsPopup.asp?PresentationID=1583468&amp;mode=presInfo</a></li>
 </ul>
 <p>Read on 3 December 2026. <code>[S1]</code>, <code>[S2]</code> and <code>[S3]</code> were read in full; the others as abstracts.</p>
+<h1 id="part-6b-four-end-to-end-examples-with-model-answers-you-can-say-aloud">Part 6B. Four end-to-end examples with model answers you can say aloud</h1>
+<h2 id="6b1-what-this-part-is">6B.1 What this part is</h2>
+<p>Four questions come up again and again in ML and AI engineering interviews:</p>
+<ul>
+<li><em>"Walk me through how you would take a model to production and keep it there."</em> (MLOps)</li>
+<li><em>"How would you serve it? Design the API."</em> (FastAPI)</li>
+<li><em>"How is it deployed and run? What happens when something fails?"</em> (Kubernetes and the SAGA backend)</li>
+<li><em>"How does an AI agent fit in, safely?"</em> (the agent harness and the MCP server)</li>
+</ul>
+<p>This part gives you one <strong>complete, runnable project</strong> that answers all four, in the folder <code>alf_end_to_end/</code>,
+and a <strong>model answer for each</strong> that is written to be spoken. The project has four pieces that share one
+library:</p>
+<div class='tw'><table>
+<thead>
+<tr>
+<th>Folder</th>
+<th>What it is</th>
+<th>Answers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mlops/</code></td>
+<td>the daily pipeline: validate, score, monitor, train, gate, promote</td>
+<td>MLOps</td>
+</tr>
+<tr>
+<td><code>service/</code></td>
+<td>the FastAPI service, including the front door that admits runs</td>
+<td>FastAPI</td>
+</tr>
+<tr>
+<td><code>saga/</code> and <code>k8s/</code></td>
+<td>an orchestrator–worker backend with a durable store, and Kubernetes manifests for three sites</td>
+<td>Kubernetes and SAGA</td>
+</tr>
+<tr>
+<td><code>agent/</code></td>
+<td>an MCP server with five narrow tools, and a bounded harness loop</td>
+<td>the agent</td>
+</tr>
+<tr>
+<td><code>alf_common/</code></td>
+<td>the code they all import: data contract, features and model, rules, registry</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>All 64 tests pass. The pipeline runs a 35-day story from start to finish, the service starts against the model
+the pipeline promoted, the backend runs as three separate commands, and an assistant investigation runs
+through a real MCP client and server.</p>
+<p><strong>Be clear about what the project is.</strong> It is a teaching example on synthetic data, modelled on the <em>pattern</em>
+of ALF. It is not ALF's code and not a description of how ALF is implemented. So the model answers are phrased
+as <strong>how you engineer such a system</strong>, in the first person and the present tense. On top of that, section 6B.2
+lists what <strong>your own document</strong> states as confirmed about ALF, and each chapter has an "ALF version" that
+uses only those facts.</p>
+<p>Two conditions make these answers yours:</p>
+<ol>
+<li><strong>Type the project out once</strong> (the README gives an order). You will be asked a follow-up that only someone
+   who has written the code can answer.</li>
+<li><strong>Speak from the cue card, not from the script.</strong> The scripts show what a good answer sounds like. In the
+   room, the cue card's ten or twelve words are what you hold in your head.</li>
+</ol>
+<h2 id="6b2-what-is-confirmed-about-alf-and-what-is-not">6B.2 What is confirmed about ALF, and what is not</h2>
+<p>Your document <em>ALF Multimodal Attention ML Pipeline — Interview Draft</em> is careful about this, and so should
+the answers be. It marks a small set of facts as <strong>confirmed implementation context</strong> and labels the rest
+<code>[CONFIRM]</code>. This part follows the same line, with one more label next to the three used in Part 6:</p>
+<div class='tw'><table>
+<thead>
+<tr>
+<th>Label</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>P</strong></td>
+<td>public: stated in a published source (Part 6, section 6.2)</td>
+</tr>
+<tr>
+<td><strong>C</strong></td>
+<td><strong>confirmed by you</strong>: stated as confirmed context in your own document. Not public; whether you may share it is your call</td>
+</tr>
+<tr>
+<td><strong>D</strong></td>
+<td>draft or design option: plausible, or marked <code>[CONFIRM]</code> in your document. Say "I would" or check it first</td>
+</tr>
+<tr>
+<td><strong>Y</strong></td>
+<td>yours: only you know</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="the-facts-you-can-state-plainly-c">The facts you can state plainly (C)</h3>
+<div class='tw'><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Confirmed in your document</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C1</td>
+<td>ALF is a <strong>24/7 commercial cloud application deployed using Kubernetes on Microsoft Azure</strong></td>
+</tr>
+<tr>
+<td>C2</td>
+<td>Its backend uses <strong>SAGA, with orchestrator and worker concepts</strong></td>
+</tr>
+<tr>
+<td>C3</td>
+<td>The software maintains <strong>separate DEV, QA and PRODUCTION sites</strong></td>
+</tr>
+<tr>
+<td>C4</td>
+<td>ALF supports <strong>configurable near-real-time analytical intervals of one, three, six, twelve or twenty-four hours</strong>, set per deployment</td>
+</tr>
+<tr>
+<td>C5</td>
+<td>In your current work you are <strong>using an MCP server as the authorised boundary between frontier models and ALF's existing execution harness</strong> (the SAGA orchestrator and workers)</td>
+</tr>
+<tr>
+<td>C6</td>
+<td><strong>LangGraph and loop-engineering work</strong> on the agentic extension is ongoing</td>
+</tr>
+</tbody>
+</table></div>
+<p>Together with the public facts: EKF–DBN as the data-driven prediction model, the daily recalibration, the
+benchmark numbers (Part 6, section 6.2).</p>
+<h3 id="what-your-document-says-is-still-to-confirm-d-until-you-have-checked">What your document says is still to confirm (D until you have checked)</h3>
+<ul>
+<li><strong>Kubernetes:</strong> whether the managed product is AKS; whether the three sites are separate clusters,
+  namespaces, resource groups or subscriptions; node pools and autoscaling metrics; whether finite activities
+  run as Kubernetes Jobs; which scheduler drives the analytical cadence.</li>
+<li><strong>SAGA:</strong> the state store, the dispatch or message technology and dead-letter handling; the state names;
+  whether it implements formal compensating transactions; idempotency, leases, fencing, retry counts and
+  timeouts.</li>
+<li><strong>Release:</strong> the model registry and aliases; the release method (rolling, shadow, canary or blue-green) and
+  the rollback procedure; who approves; the CI/CD and infrastructure-as-code tools.</li>
+<li><strong>Azure services:</strong> storage, database, identity, secrets, ingress, observability.</li>
+<li><strong>Agent:</strong> the MCP protocol version, the identity flow, the tool catalogue and names, the checkpoint store,
+  whether LangChain is used, and the release status.</li>
+<li><strong>Models:</strong> the production status of acoustic inference, engineer-text analytics and multimodal attention.</li>
+</ul>
+<p><strong>The rule for the room:</strong> say the C facts plainly. For anything in the second list, either confirm it first
+or say <em>"the option I would choose is…"</em>. <em>"That detail I'd want to check before I state it"</em> is a good
+sentence in an interview; a confident wrong detail about your own system is not.</p>
+<p>One more caution. Your document quotes specifics of the MCP specification (a dated revision, a Tasks
+extension). I have not re-verified those here. The code in <code>agent/</code> runs against the Python SDK that is
+installed today (version 2, where the server class is <code>MCPServer</code>); re-check protocol details against the
+current specification before quoting them.</p>
+<h2 id="6b3-how-to-say-a-long-answer-naturally">6B.3 How to say a long answer naturally</h2>
+<ul>
+<li><strong>Start with the shape.</strong> <em>"There are six steps; let me go through them and then go deeper wherever you
+  like."</em> The listener relaxes when they know how long it will be.</li>
+<li><strong>One sentence of what, one of why.</strong> <em>"The API rejects bad data with a 422. I'd rather refuse a request than
+  score garbage."</em> The "why" is what shows judgement.</li>
+<li><strong>One concrete detail per step</strong>, no more: a number, a name, a failure.</li>
+<li><strong>Stop and hand over.</strong> After the sixty-second version, ask: <em>"Shall I go deeper on any of those?"</em> Then use
+  the go-deeper blocks.</li>
+<li><strong>Say what you left out.</strong> <em>"In the small version the registry is a folder; in production I'd use MLflow."</em>
+  Naming the simplification yourself reads as experience.</li>
+<li><strong>End on the bridge</strong> to their work, then stop talking.</li>
+</ul>
+<hr />
+<h1 id="mlops-the-end-to-end-example">MLOps: the end-to-end example</h1>
+<h2 id="6b4-the-question-and-the-answer-in-one-breath">6B.4 The question, and the answer in one breath</h2>
+<p>Asked as: <em>"How do you take a model to production?"</em>, <em>"Describe an ML pipeline you would build."</em>, <em>"How do
+you retrain safely?"</em>, <em>"What does MLOps mean to you in practice?"</em></p>
+<p><strong>The one-breath answer</strong> (ten seconds):</p>
+<blockquote>
+<p><em>"For me it's a loop with six steps that runs every day: validate the data, score it, monitor, train a
+candidate, put it through a gate, and promote it only if it passes. Everything is versioned, and every step
+can be run again safely."</em></p>
+</blockquote>
+<h2 id="6b5-the-sixty-second-version">6B.5 The sixty-second version</h2>
+<blockquote>
+<p>"Let me use a leak-detection system for a water network, which is the kind of system I work on.</p>
+<p>Every day new sensor data arrive. <strong>First</strong> they go through a data contract: duplicates are dropped, short
+gaps are filled, and a sensor that can't be trusted is set aside for the day with a reason on record.
+<strong>Second</strong>, the current model, the champion, says what each sensor should have read, and a small set of
+explicit rules turns the difference into flags and events. <strong>Third</strong>, I record the model's error for the day
+and grade it good, fair or bad.</p>
+<p><strong>Fourth</strong>, I train a candidate on a recent window, leaving out any sensor-day that was faulty or part of
+an event. <strong>Fifth</strong>, the candidate goes through a gate with three checks on the newest day, which it hasn't
+seen. <strong>Sixth</strong>, if it passes, it's saved as a new immutable version and the 'champion' pointer moves to it.
+If it ever misbehaves, rolling back is moving the pointer.</p>
+<p>Shall I go deeper on any of those?"</p>
+</blockquote>
+<h2 id="6b6-the-three-minute-walk-through">6B.6 The three-minute walk-through</h2>
+<p>Say this when they answer "go on" or ask for the whole thing. Each paragraph is one step; the bold words are
+your handholds.</p>
+<blockquote>
+<p><em><strong>The shape first.</strong> "I split the code into three parts. A daily pipeline, an API, and a small shared
+library that both import. The shared library is the important decision: the data checks, the feature
+function, the flag rules and the model registry exist once. That's how I avoid training–serving skew: there
+is no second implementation to drift away from the first."</em></p>
+<p><em><strong>Validate.</strong> "The pipeline is tolerant where the API is strict. If one sensor out of six sends half a
+day of data, I don't want to lose the day, so the contract repairs what is safe to repair, a duplicate or a
+gap of up to an hour, and excludes that sensor for the day when it isn't. What it never does is pass bad data
+on quietly. Every decision goes into a report that is stored with the result."</em></p>
+<p><em><strong>Score and decide.</strong> "The champion gives the expected pressure for every sensor, and then rules decide.
+I keep the rules outside the model on purpose. They're a handful of named thresholds, so an operator can
+read them and I can change one without retraining. They separate three things that all look like 'the model
+is wrong'. If every sensor moves together, that's a change in how the network is operated, not a leak. If
+one sensor alone is off by a constant amount, that's the sensor. If neighbouring sensors drop together,
+that's an event. And a leak that lasts five days is one event, not five."</em></p>
+<p><em><strong>Record.</strong> "Each day's result is written with the model version, the code version and the thresholds
+that produced it. That's lineage. If someone asks in March why an alarm fired in January, I can answer."</em></p>
+<p><em><strong>Monitor.</strong> "Two numbers per day. The model's error in metres, graded good, fair or bad, which tells me
+whether the model still describes the network. And a drift index on the incoming pressures against the
+training data, which tells me whether the data have moved. The true quality signal, the precision of the
+alarms, comes later, when a crew has been out, so there's a slow loop as well as a fast one."</em></p>
+<p><em><strong>Train.</strong> "Every day I train a candidate on the last two weeks. Two details matter. After an operational
+change, the old days describe a network that no longer exists, so the window restarts at the change. And
+sensor-days inside an event are left out. That second one is the trap in anomaly detection: if you retrain
+on a week that contains a leak, the model learns the leak as normal and the alarm goes away by itself.
+I have a test that shows exactly that."</em></p>
+<p><em><strong>Gate.</strong> "The candidate is checked on the newest day, which it has not trained on. Three checks. It must
+not be less accurate than the champion. It must not raise an alarm on clean sensors. And it must still
+raise one when I inject a known leak signature into the data. That third check is how you test sensitivity
+when you have almost no labelled leaks."</em></p>
+<p><em><strong>Promote, and be able to go back.</strong> "A version is written once and never changed. Promotion moves a
+pointer called champion and remembers the previous one, so rollback is one operation. And the daily run is
+idempotent: running a day twice gives the same result and can never move the champion backwards. A
+scheduler needs that, because some day a run will fail halfway and be started again."</em></p>
+<p><em><strong>Close.</strong> "Around that there's a test suite and a CI job that runs lint, the tests and the whole
+pipeline on a scripted month of data, so a change to any rule is checked against a known story before it
+merges."</em></p>
+</blockquote>
+<p><strong>Y</strong> <em>"On ALF itself, the part of this I was closest to was <code>[…]</code>, and the thing I'd point to is <code>[…]</code>."</em></p>
+<h2 id="6b7-the-alf-version-of-this-answer">6B.7 The ALF version of this answer</h2>
+<p>Use this when they ask about <strong>your</strong> system. Each sentence carries its label; say the <strong>C</strong> sentences
+plainly and adapt the <strong>D</strong> ones.</p>
+<blockquote>
+<p><strong>C</strong> <em>"ALF is a 24/7 commercial cloud application, so MLOps for us is three layers working together.</em>
+<strong>D</strong> <em>The first is the ML decision pipeline: validate and align the telemetry, produce expected behaviour
+and residuals with the approved models, apply the decision policy, and then localise.</em>
+<strong>C</strong> <em>The second is the application workflow: the backend uses SAGA, with an orchestrator and workers.</em>
+<strong>D</strong> <em>The orchestrator creates one durable, version-pinned run and dispatches bounded workers, and it owns
+retries, partial success and recovery.</em>
+<strong>C</strong> <em>The third is the runtime: Kubernetes on Microsoft Azure.</em></p>
+<p><strong>C</strong> <em>Analyses are scheduled near-real-time runs, at a cadence that is configured per deployment: one,
+three, six, twelve or twenty-four hours.</em> <strong>P</strong> <em>The hydraulic model is recalibrated daily and the
+data-driven model is an EKF–DBN.</em></p>
+<p><strong>C</strong> <em>We maintain separate DEV, QA and PRODUCTION sites.</em> <strong>D</strong> <em>What moves through them is the whole
+decision artifact, not just model weights: preprocessing, model, calibration, thresholds and policy,
+promoted as the same immutable artifact that QA tested. Drift triggers an investigation first; a retrained
+model is a challenger that has to pass the same gates."</em></p>
+</blockquote>
+<p>Three points from your document that are worth saying because few candidates do:</p>
+<ul>
+<li><strong>The deployable unit is a decision system, not a model.</strong> Rolling back only the weights is unsafe if the
+  feature schema, the thresholds or the topology no longer match.</li>
+<li><strong>Cadence is not horizon.</strong> A three-hour cadence says how often an analysis starts. It says nothing about
+  the look-back window or the forecast horizon.</li>
+<li><strong>Continuous training produces a candidate, never an automatic replacement.</strong></li>
+</ul>
+<h2 id="6b8-go-deeper-blocks">6B.8 Go-deeper blocks</h2>
+<p>Each is thirty to forty seconds. Use the one they ask for.</p>
+<p><strong>"How do you validate the data?"</strong></p>
+<blockquote>
+<p><em>"Per sensor, per day. Timestamps must sit on the fifteen-minute grid; duplicates are dropped; values outside
+the physical range are removed; a gap of up to an hour is interpolated. Then I measure coverage. Below
+ninety per cent, or a flat line, and the sensor is excluded for that day. The run carries on with the others.
+The report lists what was done to each sensor, so nothing is silent. In the API the same contract is strict
+instead: a request that breaks it gets a 422."</em></p>
+</blockquote>
+<p><strong>"What is training–serving skew, and how do you avoid it?"</strong></p>
+<blockquote>
+<p><em>"It's when the model sees slightly different inputs in production than in training, usually because the
+feature code was written twice. I avoid it by writing it once. There is one function that builds the model's
+inputs, and both the training job and the API import it. Its inputs are the clock and the sensor only, so
+the same row can be built for tomorrow before tomorrow happens, which also rules out leakage."</em></p>
+</blockquote>
+<p><strong>"Tell me more about the model learning the leak."</strong></p>
+<blockquote>
+<p><em>"An anomaly detector that retrains on recent data has a built-in way to fail. A leak starts; the alarm
+fires; nobody fixes it for a week; the model retrains every night on data that include the leak; and after
+a few days the low pressure is what it expects. The alarm clears and the leak is still there. In my example
+that takes five days. The fix is that sensor-days belonging to an open event are excluded from training
+until the event is closed. I keep a test that trains both ways and asserts that the careful model still
+sees the leak and the naive one doesn't."</em></p>
+</blockquote>
+<p><strong>"What exactly is in the gate, and why those three checks?"</strong></p>
+<blockquote>
+<p><em>"Accuracy, false alarms and sensitivity, on a day the candidate hasn't seen. Accuracy alone isn't enough,
+because a model can be accurate and blind: one that has absorbed a leak predicts the data very well. So I
+also inject a synthetic leak, a two-metre drop at one sensor from ten in the morning, and require an event.
+With so few real labels, injection is the only way to test sensitivity every single day. On the day of an
+operational change the candidate fails the gate, correctly: it hasn't seen the new regime, so it isn't
+promoted."</em></p>
+</blockquote>
+<p><strong>"How do versioning and rollback work?"</strong></p>
+<blockquote>
+<p><em>"Versions are immutable and named by the last day they were trained on. A small pointer says which one is
+champion and which was champion before. Promote moves the pointer; rollback moves it back; the old version
+is still there to load. In production that's the model registry's job, in MLflow an alias called champion.
+Each version carries its own record: the training days, what was excluded, and the result of the gate."</em></p>
+</blockquote>
+<p><strong>"How do you detect drift?"</strong></p>
+<blockquote>
+<p><em>"Two signals, and I read them together. The error band is about the model: is it still right? The drift
+index, PSI, is about the data: have they moved? In my example, when the network's operating regime changes,
+the error goes to 'bad' and PSI jumps from under 0.1 to almost 5 on the same day. But PSI is twitchy. It also
+rises when a few sensors shift by twenty centimetres, which the error band shrugs off. So PSI tells me
+something moved, the error tells me whether it matters, and I alert on the error."</em></p>
+</blockquote>
+<p><strong>"What happens when the daily job fails?"</strong></p>
+<blockquote>
+<p><em>"It's run again, and that's safe. Every step reads files and writes files for one date, so a second run
+overwrites the same outputs. A re-run scores the day with the model version recorded for that day, not
+with today's champion, so the result is reproduced exactly. And a version that already exists is never
+written or promoted again, so re-running an old day can't move the champion backwards. The failure people
+forget is the job that never starts; that needs a separate check that the day's result exists by a set
+time."</em></p>
+</blockquote>
+<p><strong>"What do your tests cover, and what's in CI?"</strong></p>
+<blockquote>
+<p><em>"Three layers. Unit tests on the pure functions, the rules and the contract, with hand-made inputs and
+known answers. A scenario test: thirty-five scripted days with an operational change, a faulty sensor, a
+data gap and a leak, and assertions about what the pipeline decided on each. And API tests. CI runs the
+linter, the tests and the full scenario on every push. The scenario is the regression test: change a
+threshold, and you see at once which day of the story changes."</em></p>
+</blockquote>
+<p><strong>"What would you add for real scale?"</strong></p>
+<blockquote>
+<p><em>"Four swaps, none of which changes the design. A proper registry in place of folders. An orchestrator
+calling the daily run, which is why I made it idempotent. A database and object storage in place of files.
+And a queue with workers for the heavy localization step. I'd also add a shadow period for a new version
+before it's allowed to alert."</em></p>
+</blockquote>
+<h2 id="6b9-cue-card-mlops">6B.9 Cue card: MLOps</h2>
+<p>Ten handholds, in order. This is what to memorise.</p>
+<div class='tw'><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Cue</th>
+<th>The sentence it unlocks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>loop</strong></td>
+<td>six steps, every day, every step repeatable</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>shared library</strong></td>
+<td>one implementation for training and serving: no skew</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>contract</strong></td>
+<td>repair, set aside, report; never silent</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>rules outside the model</strong></td>
+<td>operational change, sensor fault, event</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>lineage</strong></td>
+<td>each result knows its model, code and thresholds</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>two speeds</strong></td>
+<td>error band now, precision later</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>window and exclusions</strong></td>
+<td>restart after a change; never learn the leak</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>gate</strong></td>
+<td>accuracy, false alarm, sensitivity by injection</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>pointer</strong></td>
+<td>immutable versions, champion, rollback</td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>idempotent</strong></td>
+<td>run it twice, same result</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="6b10-the-bridge-to-physicsx">6B.10 The bridge to PhysicsX</h2>
+<blockquote>
+<p><em>"For a wing surrogate the loop is the same with different nouns. The contract checks meshes: cell types,
+units, closed surface, normals. The shared library holds the function that turns a mesh into model input.
+The gate compares a candidate with the champion on held-out designs and on a fixed benchmark. Monitoring
+watches how far new designs are from the training set, and the slow loop is the real simulation that
+arrives later. And what must never be learned as normal is a batch of simulations that didn't converge."</em></p>
+</blockquote>
+<hr />
+<h1 id="fastapi-the-end-to-end-example">FastAPI: the end-to-end example</h1>
+<h2 id="6b11-the-question-and-the-answer-in-one-breath">6B.11 The question, and the answer in one breath</h2>
+<p>Asked as: <em>"How would you serve this model?"</em>, <em>"Design the API."</em>, <em>"Have you used FastAPI? Walk me through
+a service you'd write."</em></p>
+<p><strong>The one-breath answer:</strong></p>
+<blockquote>
+<p><em>"I'd start from who calls it and how fast they need an answer. Here the predictions are made in batch, so
+the API is thin: it validates data on the way in, serves results, starts one long job asynchronously, and
+records feedback. The model is loaded once at start-up."</em></p>
+</blockquote>
+<p><strong>Y</strong> If FastAPI is not what ALF uses, say so first: <em>"ALF's own services use <code>[stack]</code>. In FastAPI I'd write
+it like this."</em></p>
+<h2 id="6b12-the-sixty-second-version">6B.12 The sixty-second version</h2>
+<blockquote>
+<p>"The service is a FastAPI app built by a factory function, so tests can create it with their own settings.
+<strong>At start-up</strong>, a lifespan function loads the champion model from the registry. There are two probes:
+health says the process is alive, readiness says a model is loaded.</p>
+<p><strong>Requests</strong> are Pydantic models. A batch of readings must be in order, exactly fifteen minutes apart,
+and within the physical range, otherwise the caller gets a 422 and no model code runs. <strong>Scoring</strong> is a plain
+<code>def</code> endpoint, because it's CPU work, and it calls the same functions the pipeline uses.</p>
+<p><strong>The slow step</strong>, locating the leak, returns 202 with a job identifier, and the client polls. It's
+idempotent, so a retry doesn't start a second job. <strong>Access</strong> is an API key checked in a dependency on the
+whole versioned router. And there's an endpoint for the crew's result, because that's where the labels come
+from.</p>
+<p>Which part would you like in more detail?"</p>
+</blockquote>
+<h2 id="6b13-the-three-minute-walk-through">6B.13 The three-minute walk-through</h2>
+<blockquote>
+<p><em><strong>Start with the caller.</strong> "Before any code I ask who calls this and how quickly they need the answer.
+In leak detection nobody queries the model by hand. Forecasts are made on a schedule and people read
+results. So most endpoints serve stored or cheap results, and there's exactly one heavy operation. A wing
+surrogate that an engineer queries interactively is the opposite case, and I'd design that one around
+latency."</em></p>
+<p><em><strong>Structure.</strong> "The app is created by a factory, <code>create_app</code>, that takes a settings object. Settings come
+from environment variables: where the registry is, and the API key. Nothing is hard-coded, so the same
+container image runs in every environment, and a test can build an app that points at a temporary folder."</em></p>
+<p><em><strong>Start-up.</strong> "A lifespan function loads the champion once, before the first request. If there's no model
+yet, the service still starts, but the readiness probe returns 503, so the platform doesn't send it traffic.
+Health and readiness answer different questions: 'should I restart you?' and 'can you take requests?'."</em></p>
+<p><em><strong>The contract on the way in.</strong> "Every request body is a Pydantic model. A reading is a timestamp and a
+pressure between zero and 120 metres. A batch is eight to ninety-six readings, in order, fifteen minutes
+apart; a validator checks the spacing. Break any of that and you get a 422 that names the field. I want bad
+data refused at the door, with a message the caller can act on."</em></p>
+<p><em><strong>Scoring.</strong> "The scoring endpoint is a plain <code>def</code>, not <code>async def</code>. The work is NumPy and a tree model,
+which is CPU-bound, and FastAPI runs plain functions in a thread pool so they don't block the event loop.
+I'd use <code>async def</code> only where the code waits on I/O. Inside, it calls the same feature function and the
+same rules as the batch pipeline. And because those routes run in threads, the in-memory store is guarded
+by a lock."</em></p>
+<p><em><strong>The long job.</strong> "Locating a leak takes minutes in a real system, so it must never run inside a request.
+The endpoint returns 202 Accepted with a job identifier straight away; a second endpoint reports the job's
+state. It's idempotent: ask twice for the same event and you get the same job back. In the example the
+work runs as a FastAPI background task; in production I'd put it on a queue with separate workers, so it
+survives a restart and doesn't compete with requests for the CPU. The shape of the API is the same."</em></p>
+<p><em><strong>Access and errors.</strong> "All business routes sit on one router with the prefix <code>/v1</code> and one dependency
+that checks the API key, with a constant-time comparison. If no key is configured, the service refuses every
+request: it fails closed, it doesn't run open. Status codes say what happened: 401 for no key, 404 for an
+unknown zone or event, 422 for invalid data, 503 when no model is loaded."</em></p>
+<p><em><strong>Closing the loop.</strong> "There's an endpoint where the field crew's result is recorded against the event,
+confirmed or not found, and one that returns the precision of the alarms so far. Operationally that's the
+most valuable endpoint: it's the only source of ground truth."</em></p>
+<p><em><strong>Operations.</strong> "A middleware gives every request an identifier, echoes it in the response and logs
+method, path, status and duration, so one request can be traced. When the pipeline promotes a new champion,
+an admin endpoint reloads it without a restart, and the swap is a single assignment, so a request sees
+either the old model or the new one, never half of each."</em></p>
+<p><em><strong>Tests and container.</strong> "The API tests use TestClient inside a <code>with</code> block, which runs the lifespan.
+Each test builds a fresh app from the factory. The container is a slim Python image, dependencies installed
+first for layer caching, a non-root user, configuration from the environment, and one Uvicorn process;
+scaling is more containers, not more workers inside one."</em></p>
+</blockquote>
+<h2 id="6b14-the-alf-version-of-this-answer">6B.14 The ALF version of this answer</h2>
+<p>Your document describes a web and backend API in front of the SAGA backend, and it lists three ways a run can
+be requested: a scheduler, an authorised API, or an approved agent tool. It does not name the web framework.
+So:</p>
+<blockquote>
+<p><strong>Y</strong> <em>"ALF's API is built with <code>[framework]</code>.</em> <strong>C</strong> <em>It sits in front of a SAGA backend with an
+orchestrator and workers, on Kubernetes on Microsoft Azure.</em> <strong>D</strong> <em>So the API's job is admission, not
+computation. It authenticates the caller, validates the request, and admits a run durably with an
+idempotency key and a correlation identifier. It returns the run's identifier straight away, and after that
+it serves the authoritative state from the SAGA record: complete, degraded, late or detection-only. It never
+reports progress it has not read from that record."</em></p>
+</blockquote>
+<p>The example has exactly this front door: <code>POST /v1/runs</code> with an <code>Idempotency-Key</code> header returns <code>202</code> and a
+run identifier; a retry with the same key returns the same run; the same key with a different body is a <code>409</code>;
+<code>GET /v1/runs/{id}</code> reads the durable record. On Kubernetes the API pods only admit (<code>ALF_INLINE_EXECUTION=0</code>)
+and the orchestrator and worker pods execute.</p>
+<h2 id="6b15-go-deeper-blocks">6B.15 Go-deeper blocks</h2>
+<p><strong>"Why <code>def</code> and not <code>async def</code>?"</strong></p>
+<blockquote>
+<p><em>"<code>async</code> helps when a request spends its time waiting: on a database, on another service. Then the event
+loop can serve others meanwhile. Scoring is computing, not waiting. If I put CPU work in an <code>async def</code>,
+it blocks the loop and every other request stalls behind it. A plain <code>def</code> goes to the thread pool. The
+opposite mistake exists too: calling a blocking database driver from <code>async def</code>."</em></p>
+</blockquote>
+<p><strong>"What does Pydantic give you here?"</strong></p>
+<blockquote>
+<p><em>"A written contract that is enforced. Types and ranges on fields, a validator across fields for the time
+spacing, and a second one that refuses the same sensor twice in a request. The error response says which
+field failed and why. And the same models generate the OpenAPI documentation, so the docs can't go out of
+date. On the way out, response models make sure I don't leak an internal field by accident."</em></p>
+</blockquote>
+<p><strong>"Why 202 and polling? Why not just wait?"</strong></p>
+<blockquote>
+<p><em>"Because a connection held open for minutes will be cut by some proxy on the way, and the client can't
+tell 'still working' from 'lost'. With 202 the server has promised only to start. The client polls the job,
+or I add a webhook later. Idempotency matters here: clients retry, and a retry must return the existing job
+and not start a second expensive run."</em></p>
+</blockquote>
+<p><strong>"Background tasks or a queue?"</strong></p>
+<blockquote>
+<p><em>"Background tasks run in the web process after the response is sent. That's fine for something short,
+like writing an audit record. For minutes of computation I want a queue and workers: the job survives a
+restart of the API, I can scale workers separately, and heavy computation doesn't take CPU from requests."</em></p>
+</blockquote>
+<p><strong>"How do you test it?"</strong></p>
+<blockquote>
+<p><em>"With TestClient, no server. The <code>with</code> block matters, because that's what runs start-up and loads the
+model. I build the app from the factory with test settings, and for dependencies that talk to the outside
+I'd use <code>dependency_overrides</code>. The cases: a normal day raises nothing; one sensor reading high is
+quarantined, not alarmed; a leak gives an event, then 202, then a finished job, then feedback, then a
+precision of one. And the refusals: 422 for every way of breaking the contract, 401, 404, and 503 with no
+model."</em></p>
+</blockquote>
+<p><strong>"How does a new model get into the running service?"</strong></p>
+<blockquote>
+<p><em>"Two options. Restart the containers one by one; each loads the current champion at start-up. That's the
+simplest and I'd use it by default. Or reload in place through an admin endpoint, which is what the example
+shows. Either way the service doesn't decide which model is live. The registry does, and the service reads
+the pointer. The response to every scoring request includes the model version, so a result can always be
+traced to a model."</em></p>
+</blockquote>
+<p><strong>"How would you deploy and scale it?"</strong></p>
+<blockquote>
+<p><em>"One process per container, behind a load balancer, with the liveness and readiness probes wired to the
+two endpoints. The service is stateless once events and jobs live in a database, so it scales by adding
+containers. Each container holds its own copy of the model in memory, which is worth remembering for a
+large model: four containers, four copies. Secrets come from the platform's secret store as environment
+variables."</em></p>
+</blockquote>
+<p><strong>"What about security?"</strong></p>
+<blockquote>
+<p><em>"In the example an API key in a header, compared in constant time, required on every versioned route by
+one dependency, and failing closed if the key isn't configured. In an organisation I'd replace the key by
+the identity provider, with roles: operators read, the pipeline writes, admins reload. Because access is
+one dependency, that's one place to change. And input validation is security too: the service never trusts
+the shape of what it's sent."</em></p>
+</blockquote>
+<h2 id="6b16-cue-card-fastapi">6B.16 Cue card: FastAPI</h2>
+<div class='tw'><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Cue</th>
+<th>The sentence it unlocks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>caller first</strong></td>
+<td>batch predictions, thin API; say when it would be the opposite</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>factory and settings</strong></td>
+<td>config from the environment; testable</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>lifespan</strong></td>
+<td>load once; health and readiness are different</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Pydantic</strong></td>
+<td>the contract at the door; 422</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong><code>def</code></strong></td>
+<td>CPU work in the thread pool; <code>async</code> for waiting</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>same functions</strong></td>
+<td>the API and the pipeline share the rules</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>202</strong></td>
+<td>job, polling, idempotent; queue in production</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>one dependency</strong></td>
+<td><code>/v1</code>, API key, fail closed; honest status codes</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>feedback</strong></td>
+<td>the endpoint that brings the labels</td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>operate</strong></td>
+<td>request id, reload, tests with <code>with</code>, one process per container</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="6b17-the-bridge-to-physicsx">6B.17 The bridge to PhysicsX</h2>
+<blockquote>
+<p><em>"For a surrogate that engineers query, three things change. The endpoint is online and latency matters, so
+I'd measure it and set a budget. The input is geometry, so the request is a file upload or a reference to a
+stored mesh, and validation means the mesh checks: cell types, units, closed surface. And the response
+carries, next to the prediction, how far the design is from the training data. What stays the same is
+everything else I described: load once, validate at the door, version the model, 202 for anything slow."</em></p>
+</blockquote>
+<hr />
+<h1 id="kubernetes-and-saga-the-end-to-end-example">Kubernetes and SAGA: the end-to-end example</h1>
+<h2 id="6b18-the-question-and-the-answer-in-one-breath">6B.18 The question, and the answer in one breath</h2>
+<p>Asked as: <em>"How is it deployed?"</em>, <em>"What happens when a pod dies in the middle of a run?"</em>, <em>"How do you
+orchestrate the pipeline?"</em>, <em>"How do you make sure an alert isn't sent twice?"</em></p>
+<p><strong>The one-breath answer:</strong></p>
+<blockquote>
+<p><em>"There are two kinds of orchestration and I keep them apart. Kubernetes decides where and whether a
+container runs. SAGA decides which step of an analysis is valid, whether repeating it is safe, how partial
+work is recovered, and whether the result may be shown to an operator."</em></p>
+</blockquote>
+<h2 id="6b19-the-sixty-second-version">6B.19 The sixty-second version</h2>
+<blockquote>
+<p><strong>C</strong> "ALF is a 24/7 commercial application deployed with Kubernetes on Microsoft Azure, and its backend
+uses SAGA with an orchestrator and workers.</p>
+<p><strong>The platform layer</strong> is Kubernetes. The API is a Deployment behind a Service; the orchestrator and the
+worker pool are long-running Deployments; the scheduled analysis is started by a trigger on a timer.
+Kubernetes keeps the right number of pods alive, restarts the ones that fail, and rolls out new versions.</p>
+<p><strong>The application layer</strong> is SAGA. The orchestrator creates one durable run for a zone and a time window,
+pins the versions it will use, dispatches bounded workers, and decides what each failure means: retry,
+degrade, abstain, or stop.</p>
+<p><strong>The two layers meet at one rule.</strong> Kubernetes may run a task twice, so every worker has to be idempotent.
+The run's state lives in a database, never in a pod, so any pod can be replaced at any time.</p>
+<p>Would you like the Kubernetes side or the SAGA side in more detail?"</p>
+</blockquote>
+<h2 id="6b20-the-three-minute-walk-through">6B.20 The three-minute walk-through</h2>
+<blockquote>
+<p><strong>Why two layers.</strong> "If a prediction worker crashes, Kubernetes restarts it. But Kubernetes doesn't know
+whether that worker had already saved its forecast, whether running it again would send a second alert, or
+whether a result that arrives late is still worth publishing. Those are questions about the analysis, and
+they belong to the application. So I draw a line: Kubernetes owns containers, SAGA owns runs."</p>
+<p><strong>The workloads.</strong> "Each part gets the Kubernetes resource that matches its lifetime. The API is a
+Deployment with several replicas behind a Service, rolled one pod at a time. The orchestrator is a
+Deployment that runs a control loop. The workers are a Deployment that I scale by how much work is waiting.
+The scheduled trigger is a short job on a timer that does one thing: it asks for a run. Training and replay
+are finite jobs."</p>
+<p><strong>Health.</strong> "Three probes, three questions. Startup: has the model finished loading? Readiness: can this
+pod take traffic? Liveness: is the process stuck? Liveness must not depend on an outside service, or a slow
+database makes Kubernetes restart healthy pods."</p>
+<p><strong>Configuration and identity.</strong> "The image is immutable and deployed by digest. Configuration comes from a
+ConfigMap, secrets from the secret store, and each kind of workload has its own identity with only the
+access it needs. Pods run as a non-root user with a read-only filesystem, and the network policy denies
+everything by default; only the API accepts inbound traffic."</p>
+<p><strong>A run.</strong> "When a run is requested, the orchestrator writes a run record: the zone, the window, the
+trigger, and the exact versions of the model, the thresholds and the code. That's version pinning: a
+deployment in the middle of a run can't change what the run computes. A second request for the same zone
+and window returns the same run. That's enforced by a uniqueness constraint in the database, not by hoping
+the scheduler never fires twice."</p>
+<p><strong>At least once, effectively once.</strong> "A worker claims a task under a lease. If it dies, the lease expires
+and another worker takes the task. That means a task can run twice, so exactly-once execution is not
+something I promise. What I build is an effectively-once outcome: each claim raises an epoch number, a
+result is only accepted from the current epoch, and the alert has one identifier that is written in the
+same transaction as the result. Run it twice, and the operator is still told once."</p>
+<p><strong>Failures have classes.</strong> "The orchestrator acts on the type of the error, not its text. A timeout is
+transient: retry with exponential backoff and jitter, a bounded number of times. A broken data contract is
+not retried, because the same input will fail the same way: the run abstains. A missing optional input
+degrades the run and the result says so. If detection succeeds but localisation fails, the detection is
+kept and labelled detection-only. And a result that's ready after its freshness deadline is stored for
+diagnosis but not published as if it were timely."</p>
+<p><strong>Compensation.</strong> "In this domain compensation doesn't mean deleting things. If an alert has to be taken
+back, the original stays on record and a linked correction is issued, once. The final state of a run is
+honest: complete, degraded, detection-only, abstained, failed, late or cancelled. A bare 'success' that
+hides a missing input is the thing to avoid."</p>
+<p><strong>Environments.</strong> <strong>C</strong> "We have separate DEV, QA and PRODUCTION sites." "The same image digest moves
+through them; what changes per site is configuration, scale and the analysis cadence. QA tests exactly the
+bytes that production will run."</p>
+</blockquote>
+<p><strong>Y</strong> <em>"On ALF, the parts of this I can speak to from my own work are <code>[…]</code>."</em></p>
+<h2 id="6b21-go-deeper-blocks">6B.21 Go-deeper blocks</h2>
+<p><strong>"Isn't a CronJob enough to schedule the analysis?"</strong></p>
+<blockquote>
+<p><em>"It's enough to start it. It isn't the workflow's state. A CronJob can be told not to overlap with itself,
+but the business rule is finer than that: one publisher for one utility, one zone, one time window and one
+pipeline version. That has to be a uniqueness constraint in the backend. In my example the trigger can
+fire twice and the second one is told 'already admitted'."</em></p>
+</blockquote>
+<p><strong>"What exactly happens when a pod dies in the middle of a task?"</strong></p>
+<blockquote>
+<p><em>"Nothing is lost and nothing is duplicated. The task was claimed under a lease. Nobody else can take it
+while the lease holds. When it expires, another worker claims it, and the claim raises the task's epoch.
+If the first worker was only slow and comes back with a result, that result carries the old epoch and is
+rejected. That's fencing. The orchestrator itself holds no state, so a new orchestrator pod reads the
+database and carries on; steps that had finished are reused, not recomputed."</em></p>
+</blockquote>
+<p><strong>"Can you guarantee exactly-once?"</strong></p>
+<blockquote>
+<p><em>"Not across a queue, a database, an object store and a notification service at the same time. What I can
+guarantee is the outcome: at-least-once delivery, idempotent workers, one identity per business effect,
+and the result and its notification written in one transaction, which is the outbox pattern. The
+identifier of an alert is derived from the run, so sending is naturally deduplicated."</em></p>
+</blockquote>
+<p><strong>"What does compensation mean for a leak alert?"</strong></p>
+<blockquote>
+<p><em>"Not rollback in the database sense. Raw data, evidence and the audit trail stay. Depending on the step,
+compensation is cancelling work that hasn't started, suppressing a notification that hasn't gone out, or
+issuing a correction that links to an alert already seen. And it's idempotent as well: withdrawing twice
+produces one correction."</em> <strong>D</strong> <em>Whether ALF's SAGA implements formal compensating transactions for each
+step is something to confirm before claiming it.</em></p>
+</blockquote>
+<p><strong>"How do you roll out a new version while runs are in flight?"</strong></p>
+<blockquote>
+<p><em>"Three protections. A run is pinned to the versions it started with. Contracts between orchestrator and
+workers are versioned and backward compatible, because during a rolling update old and new pods exist
+together, and a worker should reject a contract it doesn't understand, not guess. And database changes
+go in two releases: add the new shape first, remove the old one later. For the model the same idea
+applies: the registry pointer moves, the previous version stays loadable."</em></p>
+</blockquote>
+<p><strong>"How does it scale?"</strong></p>
+<blockquote>
+<p><em>"The API scales on load, like any stateless service. Workers scale on backlog: queue depth or the age of
+the oldest task, because CPU tells you little about waiting work. Heavy steps get their own resource
+class. And there has to be backpressure and fairness, so that a large replay can't starve the scheduled
+live runs."</em> <strong>D</strong> <em>Node pools and autoscaling metrics on ALF are to be confirmed.</em></p>
+</blockquote>
+<p><strong>"What is confirmed about ALF here, and what is your design?"</strong></p>
+<blockquote>
+<p><em>"Confirmed: Kubernetes on Microsoft Azure, a SAGA backend with an orchestrator and workers, three sites,
+and a configurable cadence from one to twenty-four hours. The specific services, the state store, the
+retry values and the release method I'd state from the implementation records, not from memory."</em></p>
+</blockquote>
+<h2 id="6b22-cue-card-kubernetes-and-saga">6B.22 Cue card: Kubernetes and SAGA</h2>
+<div class='tw'><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Cue</th>
+<th>The sentence it unlocks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>two layers</strong></td>
+<td>Kubernetes owns containers; SAGA owns runs</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>workloads</strong></td>
+<td>API, orchestrator, workers as Deployments; a timed trigger; finite jobs</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>three probes</strong></td>
+<td>loaded? ready? stuck?</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>digest, config, identity</strong></td>
+<td>immutable image; settings and secrets from outside; least privilege</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>durable run</strong></td>
+<td>one run per zone and window; state in the database</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>pinned</strong></td>
+<td>the run keeps the versions it started with</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>lease and epoch</strong></td>
+<td>a dead worker is replaced; a stale result is fenced off</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>effectively once</strong></td>
+<td>at-least-once delivery, idempotent steps, one alert identifier, outbox</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>failure classes</strong></td>
+<td>retry, abstain, degrade, detection-only, late</td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>compensation</strong></td>
+<td>correct, never delete; honest final states</td>
+</tr>
+<tr>
+<td>11</td>
+<td><strong>same digest</strong></td>
+<td>DEV, QA, PRODUCTION differ in configuration only</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="6b23-the-bridge-to-physicsx">6B.23 The bridge to PhysicsX</h2>
+<blockquote>
+<p><em>"A simulation or surrogate platform has the same two layers. Kubernetes runs the inference service, the
+training jobs and the workers. Above it, something has to own a study: which designs were requested, which
+solver and model versions are pinned, which simulations finished, which failed and may be retried, and
+whether the result set is complete enough to show. Long simulations are exactly the kind of step that gets
+executed twice after a node failure, so idempotent steps and honest final states matter just as much."</em></p>
+</blockquote>
+<hr />
+<h1 id="the-ai-agent-the-harness-and-the-mcp-server">The AI agent: the harness and the MCP server</h1>
+<h2 id="6b24-the-question-and-the-answer-in-one-breath">6B.24 The question, and the answer in one breath</h2>
+<p>Asked as: <em>"How would you add an AI assistant to this?"</em>, <em>"How do you stop an agent doing something it
+shouldn't?"</em>, <em>"What is MCP and why use it?"</em>, <em>"Tell me about your agent work."</em></p>
+<p><strong>The one-breath answer:</strong></p>
+<blockquote>
+<p><em>"The model proposes, the server decides, the backend executes. MCP gives me a standard interface between
+the model and the product; whether a request is allowed is decided by my code, on every call."</em></p>
+</blockquote>
+<h2 id="6b25-the-sixty-second-version">6B.25 The sixty-second version</h2>
+<blockquote>
+<p><strong>C</strong> "In my current work on ALF's agentic extension, I use an MCP server as the authorised boundary
+between frontier models and the product's existing harness, which is the SAGA orchestrator and its workers.</p>
+<p>The idea is that an engineer can say what they want to investigate in plain language, and the resulting
+actions still go through defined, controlled software capabilities.</p>
+<p><strong>The model</strong> interprets the request and proposes the next step. <strong>The MCP server</strong> exposes a small set of
+narrow tools and, for every call, checks who the caller is, which zone they may touch, and whether the
+preconditions hold. <strong>The backend</strong> runs what was admitted, as a normal durable job, and stays the source
+of truth for what happened.</p>
+<p>Around the model there is <strong>a bounded loop</strong>: observe, propose, act, check, and stop, with a step budget
+and a rule that a denial is final.</p>
+<p>Shall I go into the boundary, or into the loop?"</p>
+</blockquote>
+<h2 id="6b26-the-three-minute-walk-through">6B.26 The three-minute walk-through</h2>
+<blockquote>
+<p><strong>Why a boundary at all.</strong> "A language model is good at understanding a request and bad at being a
+security control. A convincing explanation from the model is evidence of its reasoning, not evidence of
+permission. So the model never gets database, queue or cluster access. It gets a short list of high-level
+operations, and the server decides each time."</p>
+<p><strong>Who does what.</strong> "Five roles. The frontier model produces candidates. The host application holds the
+user's session and runs the MCP client. The MCP server with its policy code admits or rejects each
+operation. The SAGA orchestrator owns execution and recovery. Kubernetes runs all of it. Several can share
+a process, but each should be testable on its own."</p>
+<p><strong>Narrow tools.</strong> "In my example there are five, one intent each: read a zone's data-quality summary,
+prepare an analysis, submit it, read a job's status, and request cancellation. No 'run SQL', no 'call this
+URL'. Results are small summaries, not raw data. These names are my design examples; the real catalogue is
+whatever the product defines."</p>
+<p><strong>Identity comes from the trusted side.</strong> "No tool has a user, tenant or environment argument. The server
+is built for the signed-in session and already knows who is calling. If the model could fill in the
+tenant, a prompt injection could too."</p>
+<p><strong>Propose, approve, execute: three records.</strong> "Preparing an analysis returns a proposal and starts
+nothing. The proposal says exactly what will run, on which zone and day, with which model version, and that
+nothing will be published to the customer. Submitting it checks everything again: the role, the expiry,
+and that the model named in the proposal is still the champion. The model can't approve its own request by
+setting a flag."</p>
+<p><strong>Durable admission.</strong> "Submission carries an idempotency key that identifies the intended analysis, not
+the network attempt. The same key returns the same job; the same key for a different proposal is refused.
+And the job the assistant starts is an investigation run: its own run, with no right to publish an alert.
+An assistant can look and analyse; it cannot page an operator."</p>
+<p><strong>Status is read, never guessed.</strong> "The assistant learns that a job finished by reading the durable
+record through a status tool. It doesn't infer completion from time passing. And knowing a job identifier
+is not permission to read it: the zone is checked again."</p>
+<p><strong>The loop.</strong> "The harness owns the loop, not the model. Each turn, the model proposes one action. The
+harness refuses a tool it never offered, calls the server, records the result, and decides whether to
+continue. There are four ways it stops: the model answers, the server denies, the model asks for something
+not on offer, or the step budget runs out. A denial ends the investigation. The loop doesn't look for a
+second route to the same thing."</p>
+<p><strong>State and checkpoints.</strong> <strong>C</strong> "The LangGraph and loop-engineering work on this is ongoing." "LangGraph
+gives me explicit state, conditional routing and checkpoints for the model-driven part. It doesn't replace
+SAGA: LangGraph coordinates the investigation, SAGA coordinates the accepted jobs. A checkpoint records
+progress; it doesn't make an external action happen once. That's still the idempotency key's job."</p>
+<p><strong>Testing without a model.</strong> "I test the loop with scripted stand-ins for the model: a careful one, one
+that has been misled by text it read, one that never concludes, and one that reaches for a tool it wasn't
+given. The question under test is never 'is the model clever'. It's 'what happens when the model proposes
+this'. The misled one is stopped by the server at its second step, and nothing was started."</p>
+<p><strong>Release.</strong> "I'd start read-only, against recorded results, and add job submission only when admission
+and recovery are proven. Then DEV, QA and PRODUCTION, like everything else, with malformed arguments,
+duplicate requests, stale proposals and worker failures in the test set."</p>
+</blockquote>
+<p><strong>Y</strong> <em>"On ALF, what is built so far is <code>[…]</code>; what is still design is <code>[…]</code>."</em></p>
+<h2 id="6b27-go-deeper-blocks">6B.27 Go-deeper blocks</h2>
+<p><strong>"Why MCP, if ALF already has APIs?"</strong></p>
+<blockquote>
+<p><em>"The existing APIs still do the work. MCP is a standard model-facing interface for discovering and
+calling selected capabilities, so the same tool contracts work when the model is replaced. The server
+adapts those calls to the product's own contracts and gives me one place to enforce the boundary. What it
+doesn't give me is authorisation. The protocol standardises the conversation; my code decides."</em></p>
+</blockquote>
+<p><strong>"Why LangGraph, if SAGA already orchestrates?"</strong></p>
+<blockquote>
+<p><em>"They orchestrate different things. LangGraph holds the state of a model-driven investigation: what was
+asked, what was observed, which branch comes next. SAGA holds the state of accepted jobs and their
+recovery. I'd define an explicit handoff between them, the job identifier, and reconcile through the status
+tool, so their two views of the world can't drift apart."</em></p>
+</blockquote>
+<p><strong>"What about prompt injection?"</strong></p>
+<blockquote>
+<p><em>"I assume it will happen. Engineer notes, uploaded documents and retrieved records are all text the model
+reads, and any of them can contain instructions. So the defence can't be the model's judgement. It's
+structural: read-only by default, narrow tools, identity from the session, scope checked on the server,
+small results, an audit record of every decision including the refusals, and a loop that stops at a
+denial. In my example the misled model asks for a zone the user never mentioned and gets a typed
+'denied'."</em></p>
+</blockquote>
+<p><strong>"Can the model call every tool it can see?"</strong></p>
+<blockquote>
+<p><em>"Seeing a tool, sending valid arguments and being allowed to execute are three separate checks. The host
+can offer a subset. The harness refuses anything not offered. And the server checks permission when the
+call arrives, whatever was listed."</em></p>
+</blockquote>
+<p><strong>"Does a checkpoint mean the action happens exactly once?"</strong></p>
+<blockquote>
+<p><em>"No. A checkpoint records where the workflow got to. If the process dies between starting a job and
+saving the checkpoint, the resumed agent will try again. What makes that safe is the component that owns
+the effect: the same idempotency key returns the same job. So a resumed agent must reuse the key, not
+invent a new one."</em></p>
+</blockquote>
+<p><strong>"How do you evaluate an agent?"</strong></p>
+<blockquote>
+<p><em>"The whole task, not the final prose. Did it choose the right tools with valid arguments, use the
+evidence it actually observed, respect permissions, and stop appropriately? And the integration under
+failure: duplicate requests, interrupted runs, stale approvals, worker failures. I report latency by
+stage, so a long numerical job isn't mistaken for a stalled agent."</em></p>
+</blockquote>
+<p><strong>"What is confirmed, and what is still design?"</strong></p>
+<blockquote>
+<p><em>"Confirmed: I'm using an MCP server as the authorised boundary to the existing SAGA harness, on the
+Kubernetes deployment on Azure, and the LangGraph and loop work is ongoing. The protocol version, the
+identity flow, the tool catalogue, the checkpoint store and the release status I'd state from the
+implementation, not from a diagram."</em></p>
+</blockquote>
+<h2 id="6b28-cue-card-the-agent">6B.28 Cue card: the agent</h2>
+<div class='tw'><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Cue</th>
+<th>The sentence it unlocks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>proposes, decides, executes</strong></td>
+<td>model, server, backend: three jobs</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>boundary</strong></td>
+<td>MCP is the interface; authorisation is my code</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>narrow tools</strong></td>
+<td>five intents, small results, no general-purpose access</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>identity from the session</strong></td>
+<td>no user or tenant argument for a model to fill in</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>three records</strong></td>
+<td>proposal, approval, execution</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>same key, same job</strong></td>
+<td>durable admission; an investigation run cannot publish</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>read the record</strong></td>
+<td>status from the backend; an identifier is not a permission</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>bounded loop</strong></td>
+<td>observe, propose, act, check; four ways to stop</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>denial is final</strong></td>
+<td>no second route</td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>LangGraph and SAGA</strong></td>
+<td>investigation state and job state, joined by the job identifier</td>
+</tr>
+<tr>
+<td>11</td>
+<td><strong>scripted models</strong></td>
+<td>test what happens when the model proposes this</td>
+</tr>
+<tr>
+<td>12</td>
+<td><strong>read-only first</strong></td>
+<td>each new permission earns its place</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="6b29-the-bridge-to-physicsx">6B.29 The bridge to PhysicsX</h2>
+<blockquote>
+<p><em>"The same boundary fits an engineering assistant for simulation. An engineer asks for a study in plain
+language; the model proposes which designs to evaluate and with which surrogate; the server checks that
+this person may use that project's data and compute budget; the platform runs the admitted job and remains
+the record of what was computed. The model makes the engineer faster. It doesn't become the thing that
+decides what may run."</em></p>
+</blockquote>
+<hr />
+<h2 id="6b30-where-each-sentence-lives-in-the-code">6B.30 Where each sentence lives in the code</h2>
+<p>When you say a sentence, you should be able to open the file. All paths are inside <code>alf_end_to_end/</code>.</p>
+<div class='tw'><table>
+<thead>
+<tr>
+<th>What you say</th>
+<th>File and function</th>
+<th>Test</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"one shared library"</td>
+<td><code>alf_common/</code></td>
+<td>used by both <code>mlops/pipeline.py</code> and <code>service/main.py</code></td>
+</tr>
+<tr>
+<td>"repair, set aside, report"</td>
+<td><code>alf_common/contract.py</code> → <code>validate_day</code></td>
+<td><code>tests/test_contract.py</code></td>
+</tr>
+<tr>
+<td>"one feature function"</td>
+<td><code>alf_common/baseline.py</code> → <code>build_features</code></td>
+<td><code>test_features_depend_on_the_clock_and_the_sensor_only</code></td>
+</tr>
+<tr>
+<td>"rules outside the model"</td>
+<td><code>alf_common/rules.py</code> → <code>flag_sensor</code>, <code>summarise</code></td>
+<td><code>tests/test_rules.py</code></td>
+</tr>
+<tr>
+<td>"one event, however many days"</td>
+<td><code>mlops/pipeline.py</code> → <code>score_day</code></td>
+<td><code>test_the_leak_is_one_event_that_stays_open</code></td>
+</tr>
+<tr>
+<td>"lineage"</td>
+<td><code>score_day</code> writes <code>results/&lt;date&gt;.json</code></td>
+<td><code>test_every_result_records_what_produced_it</code></td>
+</tr>
+<tr>
+<td>"error band and PSI"</td>
+<td><code>mlops/monitor.py</code></td>
+<td><code>test_monitoring_numbers</code></td>
+</tr>
+<tr>
+<td>"the window restarts at the change"</td>
+<td><code>training_window</code></td>
+<td><code>test_training_window_restarts_at_the_change</code></td>
+</tr>
+<tr>
+<td>"never learn the leak"</td>
+<td><code>train_candidate</code></td>
+<td><code>test_a_running_leak_is_not_learned_as_normal</code></td>
+</tr>
+<tr>
+<td>"three checks in the gate"</td>
+<td><code>gate</code></td>
+<td><code>test_the_gate_rejects_a_worse_model</code></td>
+</tr>
+<tr>
+<td>"immutable versions, a pointer, rollback"</td>
+<td><code>alf_common/registry.py</code></td>
+<td><code>test_registry_promote_and_rollback</code></td>
+</tr>
+<tr>
+<td>"run it twice, same result"</td>
+<td><code>run_daily</code>, <code>score_day</code></td>
+<td><code>test_rerunning_a_day_changes_nothing</code></td>
+</tr>
+<tr>
+<td>"factory and settings"</td>
+<td><code>service/main.py</code> → <code>create_app</code>; <code>service/config.py</code></td>
+<td>every API test builds its own app</td>
+</tr>
+<tr>
+<td>"lifespan, health, readiness"</td>
+<td><code>lifespan</code>, <code>health</code>, <code>ready</code></td>
+<td><code>test_not_ready_without_a_model</code></td>
+</tr>
+<tr>
+<td>"422 at the door"</td>
+<td><code>service/schemas.py</code></td>
+<td><code>test_requests_that_break_the_contract_get_422</code></td>
+</tr>
+<tr>
+<td>"a plain <code>def</code>, and a lock"</td>
+<td><code>submit_readings</code>; <code>service/store.py</code></td>
+<td><code>test_a_normal_day_raises_nothing</code></td>
+</tr>
+<tr>
+<td>"202, a job, idempotent"</td>
+<td><code>start_localization</code>, <code>job_status</code></td>
+<td><code>test_leak_event_localization_job_and_feedback</code></td>
+</tr>
+<tr>
+<td>"one dependency, fail closed"</td>
+<td><code>require_api_key</code></td>
+<td><code>test_access_needs_the_key</code></td>
+</tr>
+<tr>
+<td>"the endpoint that brings the labels"</td>
+<td><code>field_feedback</code>, <code>alarm_precision</code></td>
+<td>the same leak test</td>
+</tr>
+<tr>
+<td>"request id"</td>
+<td><code>request_id_and_timing</code></td>
+<td><code>test_every_response_carries_a_request_id</code></td>
+</tr>
+<tr>
+<td>"reload without a restart"</td>
+<td><code>reload_model</code></td>
+<td><code>test_reload_picks_up_a_promoted_model</code></td>
+</tr>
+<tr>
+<td>"non-root, one process, config from the environment"</td>
+<td><code>Dockerfile</code></td>
+<td>not built in my sandbox</td>
+</tr>
+<tr>
+<td>"lint, tests and the story on every push"</td>
+<td><code>.github/workflows/ci.yml</code></td>
+<td>not run in my sandbox; the file parses</td>
+</tr>
+<tr>
+<td>"the API admits a run, it does not compute it"</td>
+<td><code>service/main.py</code> → <code>admit_run</code>, <code>get_run</code></td>
+<td><code>test_a_run_is_admitted_once_however_often_the_client_retries</code></td>
+</tr>
+<tr>
+<td>"one run per zone and window"</td>
+<td><code>saga/store.py</code> → <code>admit_run</code></td>
+<td><code>test_duplicate_triggers_and_repeated_execution_have_one_outcome</code></td>
+</tr>
+<tr>
+<td>"the run keeps the versions it started with"</td>
+<td><code>saga/orchestrator.py</code> → <code>start_run</code></td>
+<td><code>test_a_leak_day_completes_and_publishes_one_alert</code></td>
+</tr>
+<tr>
+<td>"lease and epoch: a stale result is fenced off"</td>
+<td><code>saga/store.py</code> → <code>claim</code>, <code>commit</code></td>
+<td><code>test_a_dead_worker_is_replaced_and_its_late_result_is_fenced_off</code></td>
+</tr>
+<tr>
+<td>"a new orchestrator carries on"</td>
+<td><code>saga/orchestrator.py</code> → <code>advance</code></td>
+<td><code>test_a_new_orchestrator_resumes_from_the_durable_state</code></td>
+</tr>
+<tr>
+<td>"retry with backoff, a bounded number of times"</td>
+<td><code>work_once</code></td>
+<td><code>test_a_transient_failure_is_retried_with_backoff</code>, <code>test_retries_are_bounded</code></td>
+</tr>
+<tr>
+<td>"a broken contract is not retried: abstain"</td>
+<td><code>advance</code></td>
+<td><code>test_a_contract_error_is_not_retried_and_the_run_abstains</code></td>
+</tr>
+<tr>
+<td>"degraded, detection-only, late"</td>
+<td><code>advance</code>, <code>_finish</code></td>
+<td><code>test_a_missing_optional_modality_degrades_the_run</code>, <code>test_failed_localisation_keeps_the_detection</code>, <code>test_a_late_result_is_kept_but_not_published</code></td>
+</tr>
+<tr>
+<td>"told once: the alert has one identifier"</td>
+<td><code>_finish</code>, <code>deliver_outbox</code></td>
+<td><code>test_duplicate_triggers_and_repeated_execution_have_one_outcome</code></td>
+</tr>
+<tr>
+<td>"correct, never delete"</td>
+<td><code>withdraw</code></td>
+<td><code>test_withdrawing_an_alert_issues_one_correction_and_deletes_nothing</code></td>
+</tr>
+<tr>
+<td>"three separate processes"</td>
+<td><code>saga/cli.py</code></td>
+<td><code>test_the_three_commands_work_as_separate_processes_would</code></td>
+</tr>
+<tr>
+<td>"three probes, non-root, deny by default"</td>
+<td><code>k8s/base/api-deployment.yaml</code>, <code>networkpolicy.yaml</code></td>
+<td>valid against the Kubernetes schema; not applied to a cluster</td>
+</tr>
+<tr>
+<td>"the same digest on three sites"</td>
+<td><code>k8s/overlays/dev</code>, <code>qa</code>, <code>prod</code></td>
+<td>the files parse; not rendered with kustomize in my sandbox</td>
+</tr>
+<tr>
+<td>"five narrow tools, checked on every call"</td>
+<td><code>agent/tools.py</code></td>
+<td>the first seven tests in <code>tests/test_agent.py</code></td>
+</tr>
+<tr>
+<td>"no identity argument for a model to fill in"</td>
+<td><code>agent/mcp_server.py</code> → <code>build_server</code></td>
+<td><code>test_the_mcp_tools_carry_no_identity_fields</code></td>
+</tr>
+<tr>
+<td>"a proposal starts nothing"</td>
+<td><code>prepare_analysis</code></td>
+<td><code>test_a_proposal_starts_nothing</code></td>
+</tr>
+<tr>
+<td>"the same key returns the same job"</td>
+<td><code>submit_analysis</code></td>
+<td><code>test_submission_is_idempotent_and_bound_to_its_proposal</code></td>
+</tr>
+<tr>
+<td>"an identifier is not a permission"</td>
+<td><code>_owned_run</code></td>
+<td><code>test_a_job_identifier_is_not_a_permission</code></td>
+</tr>
+<tr>
+<td>"a bounded loop with four ways to stop"</td>
+<td><code>agent/harness.py</code> → <code>investigate</code></td>
+<td><code>test_the_loop_stops_on_budget_and_on_tools_it_never_offered</code></td>
+</tr>
+<tr>
+<td>"the misled model is stopped by the server"</td>
+<td><code>agent/models.py</code></td>
+<td><code>test_a_misled_model_is_stopped_by_the_server_not_by_its_own_good_sense</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="6b31-numbers-from-the-example-that-you-may-quote">6B.31 Numbers from the example that you may quote</h2>
+<p>These describe the <strong>example</strong>, not ALF. Say "in my example" or "in the small version".</p>
+<div class='tw'><table>
+<thead>
+<tr>
+<th>Fact</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>tests</td>
+<td>64, about 20 seconds</td>
+</tr>
+<tr>
+<td>the scripted story</td>
+<td>35 days, six sensors, a reading every 15 minutes</td>
+</tr>
+<tr>
+<td>operational change (day 22)</td>
+<td>error 0.80 m ("bad"), PSI about 4.9, no alarm raised, candidate rejected by the gate</td>
+</tr>
+<tr>
+<td>recovery</td>
+<td>a new champion the next day; error back to 0.07 m ("good") within four days</td>
+</tr>
+<tr>
+<td>sensor fault (day 26) and data gap (day 28)</td>
+<td>set aside with a reason; no alarm; the run continues</td>
+</tr>
+<tr>
+<td>leak (day 30 onwards)</td>
+<td>one event identifier across six days</td>
+</tr>
+<tr>
+<td>the trap</td>
+<td>trained on the leak days too, the model stops seeing the leak after five days</td>
+</tr>
+<tr>
+<td>contract limits</td>
+<td>gaps up to one hour repaired; below 90 % coverage the sensor is excluded for the day</td>
+</tr>
+<tr>
+<td>gate</td>
+<td>accuracy within 10 % of the champion, no alarm on clean sensors, a 2 m injected drop must be found</td>
+</tr>
+<tr>
+<td>the backend</td>
+<td>six kinds of worker; a leak day ends "complete" with one alert; a quiet day publishes nothing</td>
+</tr>
+<tr>
+<td>retries</td>
+<td>a transient failure succeeds on the third attempt; retries stop after three</td>
+</tr>
+<tr>
+<td>a dead worker</td>
+<td>its task is taken over when the lease expires; its late result is rejected</td>
+</tr>
+<tr>
+<td>Kubernetes</td>
+<td>18 resources valid against the Kubernetes 1.31 schema; three site overlays (cadence: daily, six-hourly, three-hourly)</td>
+</tr>
+<tr>
+<td>the assistant</td>
+<td>an investigation takes four tool calls; the misled model is stopped at its second step; the budget stop is at five steps</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="6b32-a-rehearsal-plan">6B.32 A rehearsal plan</h2>
+<ol>
+<li>Read the four three-minute scripts aloud once, slowly. One per day is enough.</li>
+<li>Put the scripts away. With only the cue card, say the sixty-second version of each. Record it.</li>
+<li>Listen back and mark where you hesitated; open the file for that step and read the function.</li>
+<li>Have someone (or a timer and a list) fire the go-deeper questions at you in random order.</li>
+<li>The day before: cue cards only, each answer once, then the four bridges.</li>
+</ol>
+<p>If a question goes beyond what you prepared, the honest answer in this style is: <em>"I haven't built that part.
+Here's how I'd approach it, and here's what I'd check first."</em></p>
 <h1 id="part-7-review-sheets-for-the-last-evening">Part 7. Review sheets for the last evening</h1>
 <h2 id="mesh-data-ten-lines">Mesh data: ten lines</h2>
 <ol>
