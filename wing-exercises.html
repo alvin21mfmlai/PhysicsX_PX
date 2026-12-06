@@ -1,0 +1,2070 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta name="robots" content="noindex, nofollow"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wing mesh exercises: study guides 01–08</title><style>
+:root { --bg:#ffffff; --fg:#1d2733; --muted:#5b6876; --line:#d9e0e7; --card:#f6f8fa; --accent:#1f6fd0;
+        --mark:#fff2b3; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg:#12171d; --fg:#e6ebf0; --muted:#9aa7b4; --line:#2b3540; --card:#1a2129; --accent:#6aa9f0;
+          --mark:#5a4a00; }
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 16px; }
+body { margin:0; background:var(--bg); color:var(--fg);
+       font:16px/1.62 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.layout { display: grid; grid-template-columns: 290px minmax(0, 1fr); max-width: 1280px; margin: 0 auto; }
+aside { position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto; padding: 18px 14px 40px 18px;
+        border-right: 1px solid var(--line); font-size: 0.9rem; }
+aside input { width: 100%; padding: 7px 9px; border: 1px solid var(--line); border-radius: 6px;
+              background: var(--card); color: var(--fg); font: inherit; margin-bottom: 10px; }
+aside a { display: block; color: var(--fg); text-decoration: none; padding: 2px 0; }
+aside a.h1 { font-weight: 650; margin-top: 10px; }
+aside a.h2 { color: var(--muted); padding-left: 12px; }
+aside a:hover { color: var(--accent); }
+main { padding: 26px 34px 90px; min-width: 0; overflow-wrap: break-word; }
+h1 { font-size: 1.65rem; margin: 46px 0 10px; padding-top: 18px; border-top: 2px solid var(--line); line-height: 1.25; }
+main > h1:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+h2 { font-size: 1.22rem; margin: 32px 0 8px; }
+h3 { font-size: 1.04rem; margin: 22px 0 6px; }
+p, li { max-width: 78ch; }
+a { color: var(--accent); }
+.tw { overflow-x: auto; margin: 10px 0; }
+table { border-collapse: collapse; font-size: 0.93rem; }
+th, td { border: 1px solid var(--line); padding: 5px 10px; text-align: left; vertical-align: top; }
+th { background: var(--card); }
+code { overflow-wrap: break-word; background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; font-size: 0.9em; }
+pre { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 11px 13px;
+      overflow-x: auto; font-size: 0.86rem; line-height: 1.5; }
+pre code { border: 0; padding: 0; background: none; font-size: inherit; }
+blockquote { margin: 10px 0; padding: 2px 14px; border-left: 3px solid var(--line); color: var(--muted); }
+mark { background: var(--mark); color: inherit; }
+.menu { display: none; }
+@media (max-width: 900px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .tw table { min-width: 620px; }
+  aside { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line); display: none; }
+  aside.open { display: block; }
+  .menu { display: block; margin: 12px 16px 0; padding: 7px 12px; border: 1px solid var(--line); border-radius: 6px;
+          background: var(--card); color: var(--fg); font: inherit; }
+  main { padding: 16px 16px 70px; }
+}
+@media print { aside, .menu { display: none; } .layout { display: block; } pre { white-space: pre-wrap; } }
+
+main img { display:block; max-width:100%; height:auto; margin:12px 0; border:1px solid var(--line); border-radius:8px;
+           background:#ffffff; padding:6px; }
+details { border:1px solid var(--line); border-radius:8px; padding:6px 12px; margin:8px 0; background:var(--card); }
+details > summary { cursor:pointer; font-weight:600; }
+details[open] > summary { margin-bottom:6px; }
+.lead { color:var(--muted); font-style:italic; }
+.tag { display:inline-block; font-size:0.78rem; padding:1px 8px; border-radius:999px; border:1px solid var(--line);
+       color:var(--muted); margin-left:6px; vertical-align:middle; }
+.say { border-left:3px solid var(--accent); padding:4px 12px; margin:8px 0; }
+.say .from { color:var(--muted); font-size:0.85rem; }
+</style></head>
+<body><button class="menu" id="menu">Contents</button>
+<div class="layout"><aside><input id="filter" type="search" placeholder="Filter the contents…" aria-label="Filter the contents">
+<a class='h1' href='#wing-mesh-exercises'>Wing mesh exercises: the study guides (01–08)</a><a class='h2' href='#intro-key-numbers-to-expect'>Key numbers to expect</a><a class='h2' href='#intro-five-findings-worth-telling-as-stories'>Five findings worth telling as stories</a><a class='h1' href='#e01-exercise-01-2d-b-quad-structured-wing-meshes-predict-the-pressure-field'>Exercise 01 · 2D-B · Quad (structured) wing meshes → predict the pressure field</a><a class='h2' href='#e01-the-brief-the-questions-to-ask-and-the-plan'>The brief, the questions to ask, and the plan</a><a class='h2' href='#e01-1-what-structured-means'>📘 1. What &quot;structured&quot; means</a><a class='h2' href='#e01-2-the-two-checks-only-quads-need'>📘 2. The two checks only quads need</a><a class='h2' href='#e01-3-point-data-and-cell-data'>📘 3. Point data and cell data</a><a class='h2' href='#e01-4-getting-lift-back-from-the-pressure-the-key-check'>📘 4. Getting lift back from the pressure (the key check)</a><a class='h2' href='#e01-5-two-ways-to-set-up-a-field-problem'>📘 5. Two ways to set up a field problem</a><a class='h2' href='#e01-6-validation-vs-testing-and-how-to-score-a-field'>📘 6. Validation vs testing, and how to score a field</a><a class='h2' href='#e01-checkpoints-what-each-step-should-show'>Checkpoints: what each step should show</a><a class='h2' href='#e01-the-say-boxes-from-the-worked-solution-6'>The Say boxes from the worked solution (6)</a><a class='h2' href='#e01-deployment-the-60-second-wrap-up-and-follow-up-questions'>Deployment, the 60-second wrap-up, and follow-up questions</a><a class='h1' href='#e02-exercise-02-2d-c-free-form-triangle-wings-of-different-sizes-predict-the-pressure-field-and-lift'>Exercise 02 · 2D-C · Free-form triangle wings of DIFFERENT sizes → predict the pressure field and lift</a><a class='h2' href='#e02-the-brief-the-questions-to-ask-and-the-plan'>The brief, the questions to ask, and the plan</a><a class='h2' href='#e02-1-what-changes-when-every-wing-has-a-different-mesh'>📘 1. What changes when every wing has a different mesh?</a><a class='h2' href='#e02-2-two-problems-the-qa-will-find-and-how-to-fix-them'>📘 2. Two problems the QA will find, and how to fix them</a><a class='h2' href='#e02-3-describing-points-without-point-numbers'>📘 3. Describing points without point numbers</a><a class='h2' href='#e02-4-three-ways-to-model-a-field-on-meshes-of-different-sizes'>📘 4. Three ways to model a field on meshes of different sizes</a><a class='h2' href='#e02-5-scoring-a-field-fairly-on-different-meshes'>📘 5. Scoring a field fairly on different meshes</a><a class='h2' href='#e02-checkpoints-what-each-step-should-show'>Checkpoints: what each step should show</a><a class='h2' href='#e02-the-say-boxes-from-the-worked-solution-6'>The Say boxes from the worked solution (6)</a><a class='h2' href='#e02-deployment-the-60-second-wrap-up-and-follow-up-questions'>Deployment, the 60-second wrap-up, and follow-up questions</a><a class='h1' href='#e03-exercise-03-mixed-cells-quads-triangles-predict-lift-with-an-error-bar-and-know-when-not-to-trust-it'>Exercise 03 · Mixed cells (quads + triangles) → predict lift with an error bar, and know when not to trust it</a><a class='h2' href='#e03-the-brief-the-questions-to-ask-and-the-plan'>The brief, the questions to ask, and the plan</a><a class='h2' href='#e03-1-what-a-mixed-mesh-is-and-why-it-matters'>📘 1. What a &quot;mixed&quot; mesh is, and why it matters</a><a class='h2' href='#e03-2-closed-tip-open-root-what-euler-should-say'>📘 2. Closed tip, open root: what Euler should say</a><a class='h2' href='#e03-3-a-neat-normals-check-the-volume-inside-the-skin'>📘 3. A neat normals check: the volume inside the skin</a><a class='h2' href='#e03-4-an-error-bar-from-your-own-validation-errors-conformal'>📘 4. An error bar from your own validation errors (conformal)</a><a class='h2' href='#e03-5-outside-the-training-range-extrapolation'>📘 5. &quot;Outside the training range&quot; (extrapolation)</a><a class='h2' href='#e03-checkpoints-what-each-step-should-show'>Checkpoints: what each step should show</a><a class='h2' href='#e03-the-say-boxes-from-the-worked-solution-8'>The Say boxes from the worked solution (8)</a><a class='h2' href='#e03-deployment-the-60-second-wrap-up-and-follow-up-questions'>Deployment, the 60-second wrap-up, and follow-up questions</a><a class='h1' href='#e04-exercise-04-volume-mesh-of-the-air-around-a-wing-section-predict-the-section-lift-cl'>Exercise 04 · VOLUME mesh of the air around a wing section → predict the section lift Cl</a><a class='h2' href='#e04-the-brief-the-questions-to-ask-and-the-plan'>The brief, the questions to ask, and the plan</a><a class='h2' href='#e04-1-surface-mesh-vs-volume-mesh'>📘 1. Surface mesh vs volume mesh</a><a class='h2' href='#e04-2-the-3d-cells'>📘 2. The 3D cells</a><a class='h2' href='#e04-3-faces-and-boundaries-the-3d-version-of-edges-used-once'>📘 3. Faces and boundaries: the 3D version of &quot;edges used once&quot;</a><a class='h2' href='#e04-4-getting-the-lift-back-from-the-cells-next-to-the-wall'>📘 4. Getting the lift back from the cells next to the wall</a><a class='h2' href='#e04-5-what-to-model-and-what-to-keep'>📘 5. What to model, and what to keep</a><a class='h2' href='#e04-checkpoints-what-each-step-should-show'>Checkpoints: what each step should show</a><a class='h2' href='#e04-the-say-boxes-from-the-worked-solution-9'>The Say boxes from the worked solution (9)</a><a class='h2' href='#e04-deployment-the-60-second-wrap-up-and-follow-up-questions'>Deployment, the 60-second wrap-up, and follow-up questions</a><a class='h1' href='#e05-exercise-05-a-big-mesh-1-million-points-2-million-triangles-make-every-step-fast-and-prove-its-still-right'>Exercise 05 · A BIG mesh (1 million points, 2 million triangles) → make every step fast, and prove it&#x27;s still right</a><a class='h2' href='#e05-the-brief-the-questions-to-ask-and-the-plan'>The brief, the questions to ask, and the plan</a><a class='h2' href='#e05-1-how-big-is-big-count-the-bytes'>📘 1. How big is &quot;big&quot;? Count the bytes</a><a class='h2' href='#e05-2-vectorising-one-instruction-for-the-whole-column'>📘 2. Vectorising: one instruction for the whole column</a><a class='h2' href='#e05-3-counting-fast-edges-and-valence'>📘 3. Counting fast: edges and valence</a><a class='h2' href='#e05-4-float32-vs-float64-and-chunks'>📘 4. float32 vs float64, and chunks</a><a class='h2' href='#e05-5-sampling-points-for-ml-weight-by-area'>📘 5. Sampling points for ML: weight by area</a><a class='h2' href='#e05-6-nearest-point-lookups-kd-tree'>📘 6. Nearest-point lookups: KD-tree</a><a class='h2' href='#e05-checkpoints-what-each-step-should-show'>Checkpoints: what each step should show</a><a class='h2' href='#e05-the-say-boxes-from-the-worked-solution-8'>The Say boxes from the worked solution (8)</a><a class='h2' href='#e05-deployment-the-60-second-wrap-up-and-follow-up-questions'>Deployment, the 60-second wrap-up, and follow-up questions</a><a class='h1' href='#e06-exercise-06-fastapi-drill-turn-the-2d-a-wing-model-into-a-tested-web-service'>Exercise 06 · FastAPI drill → turn the 2D-A wing model into a tested web service</a><a class='h2' href='#e06-the-brief-the-questions-to-ask-and-the-plan'>The brief, the questions to ask, and the plan</a><a class='h2' href='#e06-1-what-an-api-is-in-one-picture'>📘 1. What an API is, in one picture</a><a class='h2' href='#e06-2-the-requests-journey'>📘 2. The request&#x27;s journey</a><a class='h2' href='#e06-3-status-codes-worth-knowing'>📘 3. Status codes worth knowing</a><a class='h2' href='#e06-4-one-shared-module-tests-docker-monitoring'>📘 4. One shared module, tests, Docker, monitoring</a><a class='h2' href='#e06-checkpoints-what-each-step-should-show'>Checkpoints: what each step should show</a><a class='h2' href='#e06-the-say-boxes-from-the-worked-solution-4'>The Say boxes from the worked solution (4)</a><a class='h1' href='#e07-exercise-07-cold-start-60-minute-mock-unfamiliar-format'>Exercise 07 · Cold-start 60-minute mock (unfamiliar format)</a><a class='h2' href='#e07-the-rules-read-these-then-start-a-timer'>The rules (read these, then start a timer)</a><a class='h2' href='#e07-a-60-minute-plan-glance-at-it-then-go'>A 60-minute plan (glance at it, then go)</a><a class='h2' href='#e07-worked-solution-talking-points-open-only-after-your-timed-attempt'>Worked-solution talking points</a><a class='h1' href='#e08-exercise-08-quick-fire-questions-30-spoken-8-code'>Exercise 08 · Quick-fire questions (30 spoken + 8 code)</a><a class='h2' href='#e08-how-to-use-these-questions'>How to use these questions</a><a class='h2' href='#e08-how-to-answer-a-quick-fire'>How to answer a quick-fire</a><a class='h2' href='#e08-meshes'>Meshes</a><a class='h2' href='#e08-machine-learning'>Machine learning</a><a class='h2' href='#e08-mlops-and-fastapi'>MLOps and FastAPI</a><a class='h2' href='#e08-code-quick-fires-task-then-a-solution'>Code quick-fires (task, then a solution)</a></aside><main><h1 id='wing-mesh-exercises'>Wing mesh exercises: the study guides (01–08)</h1>
+<p><em>Built on 6 December 2026 from the eight exercise notebooks in <code>PhysicsX_Wing_Mesh_Exercises.zip</code>. Each section
+below is that notebook's study guide: the brief and plan, the 📘 notes with their diagrams, the checkpoint numbers
+for every task, the Say boxes from the worked solution, and the deployment answer, 60-second wrap-up and follow-up
+questions. The code itself stays in the notebooks.</em></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Notebook</th>
+<th>Mesh or skill</th>
+<th>What it trains</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>2D-B quads</td>
+<td>Quad surface, structured 16 × 48 grid, VTK</td>
+<td>Structured vs unstructured, quad checks, point ↔ cell, lift check, point-wise GBM vs PCA field model</td>
+</tr>
+<tr>
+<td>02</td>
+<td>2D-C triangles</td>
+<td>Free-form triangles, every wing a different size</td>
+<td>Open seam (weld), inward normals (flip), mesh-independent point features, area weights, common grid and its floor</td>
+</tr>
+<tr>
+<td>03</td>
+<td>Mixed cells</td>
+<td>Quads + triangles in one file, capped tip</td>
+<td>Cell blocks, Euler 1, duplicate cells, enclosed-volume normals check, GP, conformal intervals, out-of-range flag</td>
+</tr>
+<tr>
+<td>04</td>
+<td>Volume mesh</td>
+<td>Hexahedra + wedges around an aerofoil, VTU, Cp per cell</td>
+<td>Cell volumes, face counting, finding the wall, lift from wall cells, a physics helper feature</td>
+</tr>
+<tr>
+<td>05</td>
+<td>Big mesh</td>
+<td>1M points, 2M triangles</td>
+<td>Memory, vectorising, int64 edge keys, bincount, float32 vs float64, chunks, sampling for ML, KD-tree</td>
+</tr>
+<tr>
+<td>06</td>
+<td>FastAPI</td>
+<td>STL wings (2D-A data)</td>
+<td>Shared feature module, model card, FastAPI, TestClient, pytest, uvicorn, Docker, monitoring</td>
+</tr>
+<tr>
+<td>07</td>
+<td>Cold-start mock</td>
+<td>npz geometry + pressure in Pa</td>
+<td>A timed 60-minute mock with a self-scorecard</td>
+</tr>
+<tr>
+<td>08</td>
+<td>Quick-fire</td>
+<td>—</td>
+<td>30 spoken questions with model answers, 8 code quick-fires with solutions</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id='intro-key-numbers-to-expect'>Key numbers to expect</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Lift check (mesh vs table)</th>
+<th>Best validated model</th>
+<th>Headline result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>≈ 0.002</td>
+<td>PCA + linear (CV CL MAE ≈ 0.014)</td>
+<td>Test CL MAE ≈ 0.011 for both models</td>
+</tr>
+<tr>
+<td>02</td>
+<td>≈ 0.002 (after weld + flip)</td>
+<td>Common grid + PCA (CV CL MAE ≈ 0.014)</td>
+<td>New wing CL ≈ 0.51 at 5° (true ≈ 0.53)</td>
+</tr>
+<tr>
+<td>03</td>
+<td>— (geometry only)</td>
+<td>GP (CV RMSE ≈ 0.008)</td>
+<td>± 0.014 interval held; wing B flagged outside the range</td>
+</tr>
+<tr>
+<td>04</td>
+<td>≈ 0.4% low (cell centres sit off the wall)</td>
+<td>Linear + thin-aerofoil helper (CV RMSE ≈ 0.0015)</td>
+<td>New aerofoil Cl ≈ 0.55 at 4°</td>
+</tr>
+<tr>
+<td>05</td>
+<td>0.45838 (float64 and chunks)</td>
+<td>—</td>
+<td>~100× (areas), ~50× (edges), ~1000× (KD-tree) faster</td>
+</tr>
+<tr>
+<td>06</td>
+<td>—</td>
+<td>Linear + helper (CV RMSE ≈ 0.016)</td>
+<td>New wing CL ≈ 0.58 at 5°; 7 tests pass</td>
+</tr>
+<tr>
+<td>07</td>
+<td>≈ 0.002</td>
+<td>Linear + helper (CV RMSE ≈ 0.011)</td>
+<td>4 predictions within ± 0.02</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id='intro-five-findings-worth-telling-as-stories'>Five findings worth telling as stories</h2>
+<ul>
+<li><strong>03:</strong> the GP wins inside the training range; outside it, the linear model with the physics helper extrapolates
+  best and the random forest goes flat. The best model inside the range is not always the best outside it.</li>
+<li><strong>04:</strong> a plain linear model left an arch in its errors across the angles; a thin-aerofoil helper removed it and cut
+  the error about 8×.</li>
+<li><strong>05:</strong> uniform sampling beat area-weighted sampling, even on the area-weighted score, because the mesher crowds
+  points where the pressure is hardest to learn. Sample for learning, score for the engineer.</li>
+<li><strong>06:</strong> a model card that rounded the training range made a training wing look "outside the range". Store ranges at
+  full precision.</li>
+<li><strong>07:</strong> one new geometry is a little outside the training range on aspect ratio: give the number, with a flag.</li>
+</ul>
+<h1 id='e01-exercise-01-2d-b-quad-structured-wing-meshes-predict-the-pressure-field'>Exercise 01 · 2D-B · Quad (structured) wing meshes → predict the pressure field</h1>
+<p class='lead'>&quot;Each VTK file is one wing at one angle of attack: a surface of four-sided cells (quads) laid out like a grid, 16 rows along the span × 48 columns around the aerofoil, with the pressure coefficient Cp stored at the points. Every wing uses the same grid, so the same point number means the same place on every wing.&quot;</p>
+<h2 id='e01-the-brief-the-questions-to-ask-and-the-plan'>The brief, the questions to ask, and the plan</h2>
+<p><strong>Data:</strong> <code>data/quad/</code> (24 wings × 5 angles = 120 VTK files + <code>cases.csv</code>). <strong>Libraries:</strong> numpy, pandas, matplotlib,
+scikit-learn, meshio. <strong>Time box:</strong> about 75 minutes for Part B.</p>
+<h3 id='e01-the-brief-as-the-interviewer-would-say-it'>The brief (as the interviewer would say it)</h3>
+<blockquote>
+<p><em>"Here are wing surface meshes with the pressure coefficient Cp from our simulations, one file per wing per angle
+of attack, plus a table of cases. Build a model that predicts the pressure on a wing it hasn't seen, and tell us how
+good it is."</em></p>
+</blockquote>
+<p><strong>Clarifying questions to ask:</strong> Is the output the whole field (Cp at every point)? Is Cp on the points or the cells?
+Is accuracy judged point by point, or on lift? Do all wings share one mesh layout?</p>
+<p><strong>Assumptions to state (and check):</strong> all wings share one grid · Cp is point data · <code>CL_reported</code> came from the same
+field · a "new design" is a wing the model has never seen · <strong>lift error is the main score</strong>, point error second.</p>
+<p><strong>My plan (12 steps):</strong> import → list files → read one file, identify, check, then check all files → features →
+review the QA and repair → keep 5 test wings apart → clean the cases table → merge into a training table → EDA →
+train and validate (GroupKFold) → test on the 5 unseen wings → save.</p>
+<h2 id='e01-1-what-structured-means'>📘 1. What "structured" means</h2>
+<p><img alt="Structured grid" src="img/wing/b_structured.png" /></p>
+<p><strong>The big picture:</strong> in a <strong>structured</strong> mesh the points sit in <strong>rows and columns</strong>, like seats in a cinema. A point's
+neighbours follow from its (row, column) position, so the file doesn't need to store who is next to whom.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Structured (this exercise)</th>
+<th>Unstructured (exercise 02)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Layout</td>
+<td>Rows and columns</td>
+<td>Free-form, any pattern</td>
+</tr>
+<tr>
+<td>Neighbours</td>
+<td>Follow from (row, column)</td>
+<td>Stored as a list for each cell</td>
+</tr>
+<tr>
+<td>Typical cells</td>
+<td>Quads (2D), hexahedra (3D)</td>
+<td>Triangles (2D), tetrahedra (3D)</td>
+</tr>
+<tr>
+<td>Cells around an inside point</td>
+<td>Always 4</td>
+<td>Varies</td>
+</tr>
+<tr>
+<td>For ML</td>
+<td>The field is an <strong>image</strong>: same pixel = same place on every wing</td>
+<td>No fixed layout: needs other tricks</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Watch out:</strong> the file says <code>UNSTRUCTURED_GRID</code>. That's only the <strong>storage format</strong>. Whether the <strong>mesh</strong> is
+structured depends on how the points are connected, so you test it: 4 quads around every inside point, and the
+points lay out cleanly as rows × columns.</p>
+<p><strong>VTK cell-type numbers worth remembering:</strong> 5 triangle · 9 quad · 10 tetrahedron · 12 hexahedron · 13 wedge · 14 pyramid.</p>
+<h2 id='e01-2-the-two-checks-only-quads-need'>📘 2. The two checks only quads need</h2>
+<p><img alt="Quad quality" src="img/wing/b_quad_quality.png" /></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Simple meaning</th>
+<th>How it's tested</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Convex</strong></td>
+<td>No corner caves in</td>
+<td>Walk round the 4 corners; at each one the outline must turn the <strong>same way</strong> (compare the turn with the quad's normal)</td>
+</tr>
+<tr>
+<td><strong>Flat (low warp)</strong></td>
+<td>The 4 corners lie in one plane</td>
+<td>Distance of each corner from the quad's average plane, divided by the quad's size</td>
+</tr>
+<tr>
+<td><strong>Aspect ratio</strong></td>
+<td>How stretched it is</td>
+<td>Longest side ÷ shortest side. Large values are normal near the front and back edges</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Area vector of a quad</strong> = ½ × (diagonal 1 × diagonal 2). Its direction is the normal, and its length is the area. One line, no splitting into triangles.</p>
+<h2 id='e01-3-point-data-and-cell-data'>📘 3. Point data and cell data</h2>
+<p><img alt="Point and cell data" src="img/wing/b_point_cell.png" /></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Point data</th>
+<th>Cell data</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One value per…</td>
+<td>corner point (768 here)</td>
+<td>quad (720 here)</td>
+</tr>
+<tr>
+<td>How to spot it</td>
+<td>array length = number of points</td>
+<td>array length = number of cells</td>
+</tr>
+<tr>
+<td>Best for</td>
+<td>plotting, point-by-point models</td>
+<td>adding up forces (each cell has an area)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Point → cell:</strong> average the 4 corners. <strong>Cell → point:</strong> average the quads that touch the point.
+<strong>A few missing values:</strong> fill each one from its neighbours (average the quads around it, ignoring missing corners).</p>
+<h2 id='e01-4-getting-lift-back-from-the-pressure-the-key-check'>📘 4. Getting lift back from the pressure (the key check)</h2>
+<p><img alt="Force from pressure" src="img/wing/b_force.png" /></p>
+<ol>
+<li><strong>Cp of each quad</strong> = average of its 4 corners.</li>
+<li><strong>Force on each quad</strong> = −Cp × area vector. The minus sign is there because pressure pushes <strong>into</strong> the skin
+   while the area vector points <strong>out</strong>.</li>
+<li><strong>Total force</strong> = add up all quads.</li>
+<li><strong>Lift direction</strong> = (−sin α, 0, cos α): straight up, tilted back by the angle of attack.</li>
+<li><strong>CL</strong> = total force · lift direction ÷ planform ("shadow") area.</li>
+</ol>
+<p><strong>Why it matters:</strong> if your CL matches the solver's, your <strong>normals, areas, reference area, angle handling and
+repairs</strong> are all right. One number tests five things.</p>
+<h2 id='e01-5-two-ways-to-set-up-a-field-problem'>📘 5. Two ways to set up a field problem</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Way</th>
+<th>One row =</th>
+<th>Inputs</th>
+<th>Output</th>
+<th>Works when meshes differ?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A. Point by point</strong></td>
+<td>one point of one case</td>
+<td>where the point is (x/chord, span fraction, top or bottom) + wing shape + angle</td>
+<td>that point's Cp</td>
+<td>✅ Yes</td>
+</tr>
+<tr>
+<td><strong>B. Whole field (PCA)</strong></td>
+<td>one case</td>
+<td>wing shape + angle</td>
+<td>all 768 Cp values at once</td>
+<td>❌ Only with the same grid (true here)</td>
+</tr>
+</tbody>
+</table></div>
+<p><img alt="PCA" src="img/wing/b_pca.png" /></p>
+<p><strong>PCA in one line:</strong> every field ≈ average field + a few typical shapes × weights. The model only has to predict the
+weights, then the field is rebuilt.</p>
+<h2 id='e01-6-validation-vs-testing-and-how-to-score-a-field'>📘 6. Validation vs testing, and how to score a field</h2>
+<p><img alt="Split by wing" src="img/wing/group_split.png" /></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Data used</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Validation (Section 10)</strong></td>
+<td>GroupKFold over the <strong>19 training wings</strong></td>
+<td>Compare models fairly and <strong>choose</strong> one</td>
+</tr>
+<tr>
+<td><strong>Testing (Section 11)</strong></td>
+<td>The <strong>5 wings kept apart</strong> since Section 6</td>
+<td>One final, honest score for the chosen setup. Never used for choosing</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Score</th>
+<th>Simple meaning</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Cp RMSE</strong></td>
+<td>Typical point error</td>
+<td>Easy, but every point counts the same</td>
+</tr>
+<tr>
+<td><strong>Cp R²</strong></td>
+<td>Share of the field's ups and downs explained</td>
+<td>Can look good while lift is wrong</td>
+</tr>
+<tr>
+<td><strong>CL MAE</strong></td>
+<td>Average lift error, from integrating the predicted field</td>
+<td><strong>The number engineers use</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id='e01-checkpoints-what-each-step-should-show'>Checkpoints: what each step should show</h2>
+<p>The <strong>Check</strong> line of every task in Part B, in one table.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>What you should see</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2. Define Data Paths &amp; Extracting Data Files</td>
+<td>120 VTK files, 1 CSV, 120 rows, 24 wings; columns include <code>n_span = 16</code> and <code>n_chord = 48</code>.</td>
+</tr>
+<tr>
+<td>3. Reading in Files &amp; Data Quality Checks</td>
+<td><code>{2: 96, 4: 672}</code> quads per point · rows have one y: True · size ≈ [0.956, 5.096, 0.087] · convex 100%, warp 0, aspect median ≈ 8.1 · two files need attention: <strong>W03_a+4</strong> (6 NaN) and <strong>W05_a+7</strong> (Cp on cells).</td>
+</tr>
+<tr>
+<td>4. Extracting Features</td>
+<td>AR ≈ 3.2 to 16.1, taper ≈ 0.32 to 0.90, t_c ≈ 0.08 to 0.16.</td>
+</tr>
+<tr>
+<td>5. Additional EDA and Data Quality Checks</td>
+<td>no NaNs left · largest &#124;CL_mesh − CL_reported&#124; ≈ <strong>0.002</strong>.</td>
+</tr>
+<tr>
+<td>6. Separate the Training Wings from the Test Wings</td>
+<td>test wings W10, W11, W14, W20, W22; no wing in both sets.</td>
+</tr>
+<tr>
+<td>7. Load CSV, Clean and Check</td>
+<td>120 rows, no missing values, no duplicates (still worth checking and saying).</td>
+</tr>
+<tr>
+<td>8. Merge Training Data</td>
+<td>table of <strong>92,160 rows</strong> = 120 cases × 768 points.</td>
+</tr>
+<tr>
+<td>9. Correlation / EDA between Inputs and Target</td>
+<td>the angle (and <code>alpha_x_k</code>) dominates; suction on the top grows with angle.</td>
+</tr>
+<tr>
+<td>10. Model Training and Validation</td>
+<td>baseline CL MAE ≈ 0.30 · B (PCA) ≈ 0.014, the best · A (GBM) ≈ 0.045: with only ~15 wings per fold it struggles more.</td>
+</tr>
+<tr>
+<td>11. Model Testing</td>
+<td>baseline CL MAE ≈ 0.31 (but R² ≈ 0.65!) · A and B both ≈ 0.011–0.012 · errors concentrated at the nose.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id='e01-the-say-boxes-from-the-worked-solution-6'>The Say boxes from the worked solution (6)</h2><details><summary>Show all Say boxes</summary><div class='say'><div class='from'>S3. Reading in Files &amp; Data Quality Checks</div><p><strong>Say:</strong> "Legacy VTK, and every cell is a <strong>quad</strong> (type 9). VTK stores each point once plus the points of each cell,
+so there's nothing to weld: 768 points, 720 quads."</p></div><div class='say'><div class='from'>S3. Reading in Files &amp; Data Quality Checks</div><p><strong>Say:</strong> "Every inside point touches exactly <strong>4 quads</strong>, and the points lay out as a <strong>16 × 48 grid</strong>, so it's a
+<strong>structured quad surface mesh</strong>, even though the file format says unstructured. Metres, half model, normals pointing
+out (top faces up, bottom faces down). All quads are convex and flat; many are long and thin near the front and back
+edges, which is normal for a wing."</p></div><div class='say'><div class='from'>S5. Additional EDA and Data Quality Checks</div><p><strong>Say:</strong> "My lift matches the solver to about <strong>0.002</strong> on every case, including the two repaired ones. So my normals,
+areas, reference area and repairs are right. If it had failed, I'd suspect inward normals, the wrong reference area,
+degrees vs radians, or a millimetre file."</p></div><div class='say'><div class='from'>S9. Correlation / EDA between Inputs and Target</div><p><strong>Say:</strong> "The angle and the helper feature dominate the correlation with lift. As the angle grows, the suction on
+the top near the nose grows, and the pressure underneath rises, so the gap between the two curves (the lift) grows."</p></div><div class='say'><div class='from'>S10. Model Training and Validation</div><p><strong>Say:</strong> "Validated by wing, <strong>PCA + linear has the lowest lift error</strong> (about 0.014), about 3× better than the
+point-by-point GBM (about 0.045), and both beat the baseline (about 0.30). With only about 15 training wings per fold,
+the GBM struggles more; PCA only has to learn 6 weights, which is easier from small data. I choose by <strong>lift error</strong>,
+because that's what engineers use."</p></div><div class='say'><div class='from'>S11. Model Testing</div><p><strong>Say:</strong> "On the 5 locked test wings, the baseline's R² (about 0.65) looks respectable, but its lift is badly wrong
+(about 0.31), because the average field ignores the angle. That's why lift is my main score. Both real models land at a
+lift error of about 0.011. The GBM did <strong>better here than in validation</strong>: with only 5 test wings, scores move around a
+lot, so the validation over 19 wings is the steadier guide, and it's why I chose PCA + linear. Both models' errors sit at
+the <strong>nose</strong>, where Cp changes fastest. With more time: weight errors by
+cell area, add a nose-shape feature like √((1 − x)/x), and try a CNN on the 16 × 48 'image' with more wings."</p></div></details>
+<h2 id='e01-deployment-the-60-second-wrap-up-and-follow-up-questions'>Deployment, the 60-second wrap-up, and follow-up questions</h2>
+<p><strong>Deployment in 20 seconds:</strong> "This model returns a <strong>field</strong>. A FastAPI <code>/predict-field</code> endpoint takes the mesh and
+the angle, checks the cells are quads and the grid is 16 × 48 (model B needs it; otherwise fall back to model A or
+return a clear 422 error), and returns Cp for every point <strong>in the input order</strong>, plus CL and a model version. For
+millions of points, return a binary file or a link, and run it as a background job."</p>
+<p><strong>60-second wrap-up:</strong> "Quad surface meshes in legacy VTK: the format says unstructured, but every inside point has
+4 neighbours and the points form a <strong>16 × 48 structured grid</strong>. Convex, flat quads; normals outward; half model. Cp is
+point data except one case on cells, which I converted, and one with 6 missing values, which I filled. I <strong>validated
+the mesh maths by turning Cp into lift</strong>, matching the solver to about 0.002. I kept 5 wings locked away, compared a
+baseline, a point-by-point GBM and a PCA model with GroupKFold over the other 19, chose by lift error, and confirmed
+on the locked wings: lift error about 0.01, with the errors at the nose."</p>
+<hr />
+<p><strong>Follow-up questions (≈20-second answers)</strong></p>
+<ol>
+<li><em>Structured vs unstructured?</em> Structured: neighbours follow from (row, column), and the data looks like an image.
+   Unstructured: neighbours are stored, any shape fits.</li>
+<li><em>The file said <code>UNSTRUCTURED_GRID</code>. Why structured?</em> That's the storage format. The connections (4 around every
+   inside point, a clean row × column layout) make it structured.</li>
+<li><em>What can go wrong with quads but not triangles?</em> Warped (not flat) or concave quads. Splitting into 2 triangles is the fallback.</li>
+<li><em>Why PCA for fields?</em> Similar wings' fields vary in a few ways, so 6 numbers capture almost everything: easy to learn from small data, smooth outputs.</li>
+<li><em>Why validation AND a test set?</em> Validation chooses; the test set, untouched until the end, gives an honest final score for that choice.</li>
+</ol>
+<h1 id='e02-exercise-02-2d-c-free-form-triangle-wings-of-different-sizes-predict-the-pressure-field-and-lift'>Exercise 02 · 2D-C · Free-form triangle wings of DIFFERENT sizes → predict the pressure field and lift</h1>
+<p class='lead'>&quot;Each VTK file is one wing at one angle of attack: a surface of free-form triangles with the pressure coefficient Cp stored at every point. Every wing has a different mesh, from about 300 to 2500 points, so point numbers mean nothing across wings.&quot;</p>
+<h2 id='e02-the-brief-the-questions-to-ask-and-the-plan'>The brief, the questions to ask, and the plan</h2>
+<p><strong>Data:</strong> <code>data/tri_field/</code> (24 wings × 4 angles = 96 VTK files, <code>cases.csv</code>, <code>new_wing.vtk</code>). <strong>Libraries:</strong> numpy,
+pandas, matplotlib, scikit-learn, scipy, meshio. <strong>Time box:</strong> about 75–90 minutes for Part B.</p>
+<h3 id='e02-the-brief-as-the-interviewer-would-say-it'>The brief (as the interviewer would say it)</h3>
+<blockquote>
+<p><em>"These wing surface meshes come from an automatic mesher, so every wing has a different mesh, with Cp at every
+point. Predict the pressure on <code>new_wing.vtk</code> at 5°, and its lift."</em></p>
+</blockquote>
+<p><strong>Clarifying questions:</strong> Is the output Cp at every point of the new wing's <strong>own</strong> mesh, plus lift? Is accuracy judged
+per point or on lift? Could new meshes be much finer than these?</p>
+<p><strong>Assumptions to state (and check):</strong> point number k means nothing across wings · the 4 files of one wing share one
+mesh · new design = unseen wing · the wings have straight front and back edges · <strong>lift error is the main score</strong>.</p>
+<p><strong>My plan (12 steps):</strong> import → list files → read one, identify, check all → feature functions → review QA and
+repair → keep 5 test wings and the new wing apart → clean cases → merge into a point table with area weights → EDA →
+validate (GroupKFold) → test on the 5 unseen wings, then predict the new wing → save.</p>
+<h2 id='e02-1-what-changes-when-every-wing-has-a-different-mesh'>📘 1. What changes when every wing has a different mesh?</h2>
+<p><img alt="Point numbers" src="img/wing/c_point_numbers.png" /></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Simple meaning</th>
+<th>What we do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Different lengths</strong></td>
+<td>322 points on one wing, 2480 on another: they can't be stacked as equal rows</td>
+<td>Make <strong>one row per point</strong>, not one row per wing</td>
+</tr>
+<tr>
+<td><strong>Point k ≠ same place</strong></td>
+<td>The same number lands in different spots</td>
+<td>Describe each point by <strong>where it is</strong>: x/chord, span fraction, top or bottom, which way the skin faces</td>
+</tr>
+<tr>
+<td><strong>Crowded spots dominate</strong></td>
+<td>Meshers pack points at the nose, so plain averages over-count it</td>
+<td><strong>Weight each point by the patch of skin it stands for</strong></td>
+</tr>
+<tr>
+<td><strong>Fine wings dominate</strong></td>
+<td>A 2480-point wing would count 8× more than a 322-point wing</td>
+<td><strong>Rescale weights so each case sums to 1</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><img alt="Weights" src="img/wing/c_weights.png" /></p>
+<h2 id='e02-2-two-problems-the-qa-will-find-and-how-to-fix-them'>📘 2. Two problems the QA will find, and how to fix them</h2>
+<p><img alt="Open seam" src="img/wing/c_seam.png" /></p>
+<p><strong>Open seam (the zip isn't closed):</strong> the skin meets itself at the back edge. If the points along that seam are stored
+<strong>twice</strong>, the triangles on the two sides aren't neighbours, so the mesh is one sheet with one border, not a tube.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Seam closed</th>
+<th>Seam open</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Euler = 2 − openings</td>
+<td><strong>0</strong> (root + tip)</td>
+<td><strong>1</strong> (one long border)</td>
+</tr>
+<tr>
+<td>Open edges</td>
+<td>root + tip loops</td>
+<td>root + tip + both sides of the seam</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Fix:</strong> merge points in the same place (<strong>weld</strong>), then check again.</p>
+<p><img alt="Normals" src="img/wing/check5_normals.png" /></p>
+<p><strong>Inward normals:</strong> every triangle lists its corners in the opposite turning order, so <strong>lift comes out with the wrong
+sign</strong>. <strong>Check:</strong> each triangle should face <strong>away from the middle of its own slice</strong> of the wing. <strong>Fix:</strong> reverse
+the corner order of every triangle.</p>
+<p><strong>Order of steps:</strong> repair <strong>before</strong> computing anything that uses normals (top/bottom labels, forces, point features).</p>
+<h2 id='e02-3-describing-points-without-point-numbers'>📘 3. Describing points without point numbers</h2>
+<p><img alt="Coordinates" src="img/wing/c_coords.png" /></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Simple meaning</th>
+<th>How it's computed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>xc</code></td>
+<td>0 = front edge, 1 = back edge</td>
+<td>(x − front edge) ÷ width, <strong>at that point's y</strong></td>
+</tr>
+<tr>
+<td><code>eta</code></td>
+<td>0 = root, 1 = tip</td>
+<td>y ÷ semi-span</td>
+</tr>
+<tr>
+<td><code>upper</code></td>
+<td>top (1) or bottom (0)</td>
+<td>sign of the point normal's z-part</td>
+</tr>
+<tr>
+<td><code>nx</code>, <code>nz</code></td>
+<td>which way the skin faces</td>
+<td>the point normal</td>
+</tr>
+<tr>
+<td><code>area</code></td>
+<td>the patch of skin the point stands for</td>
+<td>⅓ of each triangle touching it</td>
+</tr>
+</tbody>
+</table></div>
+<p><img alt="Point area" src="img/wing/c_point_area.png" /></p>
+<p><strong>Front and back edges:</strong> the root and tip are mesh borders, so they always have points. Their smallest x is the front
+edge and their largest x the back edge. For straight edges, draw a straight line between root and tip. <strong>Check:</strong>
+every <code>xc</code> lands in [0, 1].</p>
+<h2 id='e02-4-three-ways-to-model-a-field-on-meshes-of-different-sizes'>📘 4. Three ways to model a field on meshes of different sizes</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Way</th>
+<th>Idea</th>
+<th>Good</th>
+<th>Watch out</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A. Point-wise</strong></td>
+<td>One row per point: "where am I" + shape + angle → Cp</td>
+<td>Works on <strong>any</strong> mesh</td>
+<td>Each point predicted alone</td>
+</tr>
+<tr>
+<td><strong>B. Common grid</strong></td>
+<td><strong>Resample</strong> every wing onto the same spots, then PCA (like exercise 01)</td>
+<td>Smooth, few numbers per case</td>
+<td>Resampling loses detail: <strong>measure it</strong></td>
+</tr>
+<tr>
+<td><strong>C. Graph / point-cloud nets</strong></td>
+<td>A neural net reads the mesh directly</td>
+<td>Learns shapes we didn't hand-make</td>
+<td>Needs far more data: talk about it</td>
+</tr>
+</tbody>
+</table></div>
+<p><img alt="Common grid" src="img/wing/c_grid.png" /></p>
+<p><strong>The "floor" of model B:</strong> send the <em>true</em> Cp to the grid and back, and compare with the original. That's the best
+B could ever do on this grid.</p>
+<h2 id='e02-5-scoring-a-field-fairly-on-different-meshes'>📘 5. Scoring a field fairly on different meshes</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Score</th>
+<th>Simple meaning</th>
+<th>Why use it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Plain RMSE</strong></td>
+<td>every point counted the same</td>
+<td>Over-counts the crowded nose; <strong>depends on the mesher</strong></td>
+</tr>
+<tr>
+<td><strong>Area-weighted RMSE</strong></td>
+<td>each point counted by its skin area</td>
+<td>Error <strong>over the surface</strong>, the same on any mesh</td>
+</tr>
+<tr>
+<td><strong>CL MAE</strong></td>
+<td>lift from each wing's own mesh vs the solver</td>
+<td><strong>The number engineers use</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Validation vs testing:</strong> validation (GroupKFold over the 19 training wings) <strong>chooses</strong>; the 5 locked test wings give
+one final, honest score.</p>
+<h2 id='e02-checkpoints-what-each-step-should-show'>Checkpoints: what each step should show</h2>
+<p>The <strong>Check</strong> line of every task in Part B, in one table.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>What you should see</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2. Define Data Paths &amp; Extracting Data Files</td>
+<td>96 case files, 24 wings, angles [−2, 2, 6, 10], and the new wing file.</td>
+</tr>
+<tr>
+<td>3. Reading in Files &amp; Data Quality Checks</td>
+<td>triangles per point vary from 2 to about 13 · all wings share one mesh per angle · <strong>U04: Euler = 1</strong>, <strong>U11: facing out ≈ 0</strong>.</td>
+</tr>
+<tr>
+<td>4. Extracting Features</td>
+<td>AR ≈ 3.6 to 13.8.</td>
+</tr>
+<tr>
+<td>5. Additional EDA and Data Quality Checks</td>
+<td>U04: 26 points welded, Euler 0 after · U11: flipped · largest lift difference ≈ <strong>0.002</strong> · U11 unflipped ≈ −0.59 vs +0.59.</td>
+</tr>
+<tr>
+<td>6. Separate the Training Wings, the Test Wings and the New Wing</td>
+<td>test wings U03, U13, U14, U18, U20.</td>
+</tr>
+<tr>
+<td>7. Load CSV, Clean and Check</td>
+<td>96 rows (24 × 4), no missing values, no duplicates.</td>
+</tr>
+<tr>
+<td>8. Merge Training Data</td>
+<td>about 111,000 rows · xc from about −0.003 to 1.0 · each case's weights sum to 1.</td>
+</tr>
+<tr>
+<td>10. Model Training and Validation</td>
+<td>baseline ≈ 0.26 / 0.29 · A ≈ 0.056 / 0.039 · <strong>B ≈ 0.067 / 0.014, best on lift</strong> (area-weighted RMSE / CL MAE).</td>
+</tr>
+<tr>
+<td>11. Model Testing (test wings, then the new wing)</td>
+<td>A ≈ 0.051 / 0.018, B ≈ 0.055 / 0.011, floor ≈ 0.047 / 0.007 (area-weighted RMSE / CL MAE) · new wing inside the range · CL ≈ 0.51.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id='e02-the-say-boxes-from-the-worked-solution-6'>The Say boxes from the worked solution (6)</h2><details><summary>Show all Say boxes</summary><div class='say'><div class='from'>S3. Reading in Files &amp; Data Quality Checks</div><p><strong>Say:</strong> "Triangle surface mesh, points shared (VTK), open at root and tip, half model, metres. Triangles per point
+vary from 2 to about 13: a <strong>free-form</strong> mesh, not a grid. And the wings really have different sizes."</p></div><div class='say'><div class='from'>S5. Additional EDA and Data Quality Checks</div><p><strong>Say:</strong> "U04 had an <strong>open seam</strong>: 26 duplicate points, now welded, Euler back to 0. U11 faced <strong>inwards</strong> and is now
+flipped. My lift then matches the solver on all 96 cases; without the flip, U11's lift has the opposite sign."</p></div><div class='say'><div class='from'>S8. Merge Training Data</div><p><strong>Say:</strong> "About 111,000 rows. <code>xc</code> stays in [0, 1] apart from a tiny −0.003, where a root's front-most point sits a
+hair behind the true nose: small enough to ignore, but worth noticing. Each case's weights sum to 1."</p></div><div class='say'><div class='from'>S10. Model Training and Validation</div><p><strong>Say:</strong> "Validated by wing, A (point-wise) has the lower <strong>point</strong> error, but B (common grid + PCA) has about <strong>3×
+lower lift error</strong> (0.014 vs 0.039). B rebuilds a smooth, whole field, so its small errors cancel when added up into
+lift; A predicts each point alone, and its errors don't cancel as well. I choose by lift, so <strong>B</strong>."</p></div><div class='say'><div class='from'>S11. Model Testing (test wings, then the new wing)</div><p><strong>Say:</strong> "The locked wings agree with validation: B is best on lift (about 0.011), A is slightly better point by point.
+The <strong>floor</strong> (true Cp sent to the grid and back) is 0.047 / 0.007, and B's point error (0.055) sits close to it, so
+most of B's point error comes from <strong>resampling</strong>, not from the model. A finer grid near the nose is where to improve B."</p></div><div class='say'><div class='from'>S11. Model Testing (test wings, then the new wing)</div><p><strong>Say:</strong> "The new wing is clean and inside the training range. Both models give <strong>CL ≈ 0.51 at 5°</strong>, and the answer
+is a full Cp field on the new wing's own points. My error bar from the unseen wings is about ±0.01 to ±0.02."</p>
+<p><strong>Self-check (after practising):</strong> the true lift is about <strong>0.53</strong> (<code>data/_answer_key_new_wing.csv</code>). Both models are
+about 0.02 low, a little more than the error bar suggested. With so few test wings, error bars are rough, so I'd say
+"about ±0.02". And two models agreeing doesn't prove they're right: they learned from the same data.</p></div></details>
+<h2 id='e02-deployment-the-60-second-wrap-up-and-follow-up-questions'>Deployment, the 60-second wrap-up, and follow-up questions</h2>
+<p><strong>Deployment in 20 seconds:</strong> "The input is a mesh file of any size, not a fixed-length list. A FastAPI endpoint runs
+<strong>the same <code>repair</code>, QA and feature code</strong> as training (one shared module), flags anything outside the training range,
+and returns Cp for every input point in the same order, plus CL, the repairs made and a model version. Model A suits
+this best because it needs no fixed grid. Big meshes go to a background job that returns a file or a link."</p>
+<p><strong>60-second wrap-up:</strong> "Free-form triangle surface meshes of different sizes, with Cp on the points. QA on every wing
+found an <strong>open seam</strong> on U04 (Euler 1) and <strong>inward normals</strong> on U11; one repair step fixed both, and integrating Cp
+back to lift matched the solver on all 96 cases. Because point numbers mean nothing across meshes, I described points
+by x/chord, span fraction, side and normal, weighted by skin area per case. I validated a point-wise model and a
+common-grid PCA model by wing, checked on 5 locked wings, and predicted CL ≈ 0.51 for the new wing at 5°."</p>
+<hr />
+<p><strong>Follow-up questions (≈20-second answers)</strong></p>
+<ol>
+<li><em>Meshes with different numbers of points?</em> Describe points by where they are, or resample onto a common grid, or use a model that reads meshes directly (graph / point-cloud networks).</li>
+<li><em>Why area weights?</em> Meshers crowd points where the shape curves; plain averages over-count those spots and depend on the mesher.</li>
+<li><em>Euler = 1 on a wing?</em> One sheet with one border instead of a tube: usually an unwelded seam. Weld and re-check.</li>
+<li><em>Normal at a point?</em> Add up the surrounding triangles' area vectors, then scale to length 1.</li>
+<li><em>Point-wise or grid model in production?</em> Point-wise if meshes vary a lot or are huge (no resampling); grid if wings are similar and smooth outputs matter, after measuring the round-trip loss.</li>
+</ol>
+<h1 id='e03-exercise-03-mixed-cells-quads-triangles-predict-lift-with-an-error-bar-and-know-when-not-to-trust-it'>Exercise 03 · Mixed cells (quads + triangles) → predict lift with an error bar, and know when not to trust it</h1>
+<p class='lead'>&quot;Each VTK file is one wing&#x27;s surface made of TWO cell types in one file: quads over most of the wing, triangles next to the tip and a fan of triangles that closes the tip. The table gives the lift coefficient CL for each wing at 5 angles. There are two new designs: one looks like the training wings, one does not.&quot;</p>
+<h2 id='e03-the-brief-the-questions-to-ask-and-the-plan'>The brief, the questions to ask, and the plan</h2>
+<p><strong>Data:</strong> <code>data/mixed/</code> (30 wings <code>M00.vtk</code>…<code>M29.vtk</code>, <code>cases.csv</code> with 150 rows, <code>new_wing_A.vtk</code>, <code>new_wing_B.vtk</code>).
+<strong>Libraries:</strong> numpy, pandas, matplotlib, scikit-learn, meshio. <strong>Time box:</strong> about 60–75 minutes for Part B.</p>
+<h3 id='e03-the-brief-as-the-interviewer-would-say-it'>The brief (as the interviewer would say it)</h3>
+<blockquote>
+<p><em>"Our mesher mixes cell types. Here are 30 wings with their lift at 5 angles. Predict the lift of these two new designs
+at 4°, and tell us how sure you are."</em></p>
+</blockquote>
+<p><strong>Clarifying questions:</strong> Is "how sure" a range (e.g. 90% interval) or a yes/no "trust it"? Is a wrong answer worse than
+"I don't know"? Is the lift in the table noisy (repeated runs, solver tolerance)?</p>
+<p><strong>Assumptions to state (and check):</strong> one row per wing per angle · the files hold geometry only (no pressure) · new
+design = unseen wing · lift varies smoothly with angle in this range (no stall).</p>
+<p><strong>My plan (12 steps):</strong> import → list files → read one file, find the cell blocks, check them together → check all files
+→ geometry features → repair → keep 6 test wings apart → clean the table → merge → EDA → validate models <strong>and</strong> their
+error bars → test, then the two new wings with a range check → save.</p>
+<h2 id='e03-1-what-a-mixed-mesh-is-and-why-it-matters'>📘 1. What a "mixed" mesh is, and why it matters</h2>
+<p><img alt="Mixed cells" src="img/wing/d_mixed_cells.png" /></p>
+<p><strong>The big picture:</strong> real meshers <strong>mix</strong> cell types: quads where the surface is smooth and regular, triangles where
+the shape gets awkward (tips, junctions, sharp corners). In 3D the same happens with hexahedra, wedges and tetrahedra.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>What changes</th>
+<th>Single cell type</th>
+<th>Mixed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>How meshio returns cells</td>
+<td>one block</td>
+<td><strong>one block per type</strong>: <code>cells_dict["quad"]</code>, <code>cells_dict["triangle"]</code></td>
+</tr>
+<tr>
+<td>Edge counting</td>
+<td>3 (or 4) edges per cell</td>
+<td>loop over <strong>each block</strong> with its own corner count</td>
+</tr>
+<tr>
+<td>Area vector</td>
+<td>one formula</td>
+<td>quad: ½ (diagonal 1 × diagonal 2) · triangle: ½ (b − a) × (c − a)</td>
+</tr>
+<tr>
+<td>The mistake people make</td>
+<td>–</td>
+<td><strong>reading only the first block</strong> and silently dropping the rest</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Say:</strong> "First I list the cell blocks and their counts. Then every check loops over all blocks, because the edge
+between a quad and a triangle is still a shared edge."</p>
+<h2 id='e03-2-closed-tip-open-root-what-euler-should-say'>📘 2. Closed tip, open root: what Euler should say</h2>
+<p><img alt="Euler" src="img/wing/check2_euler.png" /></p>
+<p><strong>Euler number</strong> = V − E + F = <strong>2 − (number of openings)</strong> for one connected skin. Count <strong>every</strong> cell as a face.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Surface</th>
+<th>Openings</th>
+<th>Euler</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Closed body (full wing with capped tip, no symmetry cut)</td>
+<td>0</td>
+<td>2</td>
+</tr>
+<tr>
+<td><strong>Half wing, tip capped, root open (this exercise)</strong></td>
+<td><strong>1</strong></td>
+<td><strong>1</strong></td>
+</tr>
+<tr>
+<td>Half wing, root and tip open (exercises 01, 02)</td>
+<td>2</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Duplicate cells</strong> (the same cell listed twice) break this: F goes up, and each of its edges is now used <strong>3 times</strong>.
+<strong>Check:</strong> sort each cell's corner numbers and look for repeats. <strong>Fix:</strong> keep the first copy.</p>
+<h2 id='e03-3-a-neat-normals-check-the-volume-inside-the-skin'>📘 3. A neat normals check: the volume inside the skin</h2>
+<p>For a closed surface with outward normals, <strong>volume = Σ (z of the cell centre) × (z-part of its area vector)</strong>. This is
+the "divergence theorem" in one line: add up "height × floor area" over the skin.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Result</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Volume &gt; 0</strong></td>
+<td>normals point <strong>out</strong> ✅</td>
+</tr>
+<tr>
+<td>Volume &lt; 0</td>
+<td>normals point <strong>in</strong>: flip every cell</td>
+</tr>
+<tr>
+<td>Volume ≈ 0</td>
+<td>the cells disagree with each other: some flipped, some not</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Why it still works with the root open:</strong> the missing root face is flat at y = 0, so its normal has <strong>no z-part</strong> and
+would add nothing. A neat thing to say out loud.</p>
+<h2 id='e03-4-an-error-bar-from-your-own-validation-errors-conformal'>📘 4. An error bar from your own validation errors (conformal)</h2>
+<p><img alt="Conformal" src="img/wing/d_conformal.png" /></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Way to get "how sure"</th>
+<th>Idea</th>
+<th>Good</th>
+<th>Watch out</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Conformal interval</strong></td>
+<td>90th percentile of the <strong>out-of-fold</strong> errors → prediction ± q</td>
+<td>Works with any model, simple, honest</td>
+<td>Same width everywhere; no promise outside the range</td>
+</tr>
+<tr>
+<td><strong>Gaussian process (GP)</strong></td>
+<td>Gives a mean <strong>and</strong> a spread for each prediction</td>
+<td>Spread <strong>grows away from the data</strong></td>
+<td>Slow for big data; the spread is only as good as its settings</td>
+</tr>
+<tr>
+<td><strong>Ensemble spread</strong></td>
+<td>Train several models, look at how much they disagree</td>
+<td>Easy</td>
+<td>Models can agree and all be wrong</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Coverage check:</strong> on the locked test wings, count how many true values land inside their interval. A 90% interval
+should catch about 9 in 10. <strong>An error bar you haven't checked is just a guess.</strong></p>
+<h2 id='e03-5-outside-the-training-range-extrapolation'>📘 5. "Outside the training range" (extrapolation)</h2>
+<p><img alt="Extrapolation" src="img/wing/m_extrapolate.png" /></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>What happens outside the range</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Trees (random forest, GBM)</strong></td>
+<td>Go <strong>flat</strong>: they repeat the nearest leaf's value</td>
+</tr>
+<tr>
+<td><strong>Linear with a physics-shaped feature</strong></td>
+<td>Keeps the shape: often the safest guess, still a guess</td>
+</tr>
+<tr>
+<td><strong>GP</strong></td>
+<td>Drifts back toward the average <strong>but its spread grows</strong>, which is a useful warning</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The rule I follow:</strong> check every input against the training range <strong>before</strong> predicting. Inside → prediction with
+an error bar. Outside → prediction <strong>plus a flag</strong> ("outside the range; treat as a rough estimate; run a simulation").</p>
+<h2 id='e03-checkpoints-what-each-step-should-show'>Checkpoints: what each step should show</h2>
+<p>The <strong>Check</strong> line of every task in Part B, in one table.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>What you should see</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2. Define Data Paths &amp; Extracting Data Files</td>
+<td>30 wing files, 2 new wings, 150 rows, 5 angles [−2, 1, 4, 7, 10].</td>
+</tr>
+<tr>
+<td>3. Reading in Files &amp; Data Quality Checks</td>
+<td>M00: 672 quads + 144 triangles, open edges 48 (the root loop), Euler <strong>1</strong>, volume &gt; 0 · <strong>M17</strong>: 6 duplicate cells, 22 edges used 3+ times, Euler 7.</td>
+</tr>
+<tr>
+<td>4. Extracting Features</td>
+<td>AR ≈ 3.2 to 17.9, taper ≈ 0.31 to 0.98.</td>
+</tr>
+<tr>
+<td>5. Additional EDA and Data Quality Checks</td>
+<td>M17 after the fix: Euler 1, no edges used 3 times.</td>
+</tr>
+<tr>
+<td>6. Separate the Training Wings from the Test Wings</td>
+<td>24 training wings, 6 test wings, no overlap.</td>
+</tr>
+<tr>
+<td>7. Load CSV, Clean and Check</td>
+<td>150 rows, clean · slopes ≈ 0.06–0.09 per degree · every line fits with R² ≥ 0.998.</td>
+</tr>
+<tr>
+<td>10. Model Training and Validation (and the error bar)</td>
+<td>GP ≈ 0.008 RMSE (best) · linear + helper ≈ 0.018 · linear without the helper ≈ 0.043 · random forest ≈ 0.049 · q ≈ ±0.014.</td>
+</tr>
+<tr>
+<td>11. Model Testing, then the two new wings</td>
+<td>conformal coverage 30 of 30 · GP's own 90% interval 27 of 30 · <strong>B's AR ≈ 19.4 is outside the training range (max ≈ 16.3 on the 24 training wings)</strong> · the GP spread for B is wider than for A.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id='e03-the-say-boxes-from-the-worked-solution-8'>The Say boxes from the worked solution (8)</h2><details><summary>Show all Say boxes</summary><div class='say'><div class='from'>S3. Reading in Files &amp; Data Quality Checks</div><p><strong>Say:</strong> "Two cell types in one file: <strong>672 quads and 144 triangles</strong>. meshio gives them as two blocks, so every check
+from here on loops over both."</p></div><div class='say'><div class='from'>S3. Reading in Files &amp; Data Quality Checks</div><p><strong>Say:</strong> "48 open edges, one loop: the <strong>root</strong>. The tip is closed by the triangle fan, so Euler is <strong>2 − 1 = 1</strong>, as
+expected. The volume is positive, so the normals point out, for quads and triangles alike."</p></div><div class='say'><div class='from'>S5. Additional EDA and Data Quality Checks</div><p><strong>Say:</strong> "M17 listed <strong>6 quads twice</strong>: 22 edges were used 3 or more times and Euler was 7 instead of 1. After dropping the
+copies it's clean. The duplicates <strong>did change the area</strong>, so AR was slightly wrong (the shadow area counted those
+quads twice). In a pressure-to-force sum they would have double-counted the force on those cells too. Small here, but
+a silent bug."</p></div><div class='say'><div class='from'>S7. Load CSV, Clean and Check</div><p><strong>Say:</strong> "150 clean rows. Every wing's lift climbs in a near-perfect straight line with angle (R² of 0.998 or more), at
+about 0.06 to 0.09 per degree, so no stall and no mixed-up angles. The tiny scatter around the lines is the noise
+level, a floor no model can beat."</p></div><div class='say'><div class='from'>S10. Model Training and Validation (and the error bar)</div><p><strong>Say:</strong> "The <strong>GP wins</strong> (RMSE about 0.008), with <strong>linear + helper</strong> second (about 0.018). The helper matters a
+lot: without it the linear model is more than 2× worse (0.043), because the helper puts the physics (longer wings gain
+lift faster) into one column. The random forest is weakest of the real models with only 24 wings. My 90% error bar
+from the GP's out-of-fold errors is about <strong>± 0.014</strong> in CL."</p></div><div class='say'><div class='from'>S11. Model Testing, then the two new wings</div><p><strong>Say:</strong> "On the 6 locked wings the order holds: GP best (RMSE about 0.006), then linear + helper. My ± q interval
+caught <strong>all 30</strong>, so it's on the safe (slightly wide) side. The GP's own 90% interval is narrower (about ± 0.009) and
+caught 27 of 30, exactly 90%. Both pass. With only 30 test points coverage is a rough number: one miss moves it by about 3%."</p></div><div class='say'><div class='from'>S11. Model Testing, then the two new wings</div><p><strong>Say:</strong> "Inside the range, the GP and linear + helper agree closely, while the forest moves in <strong>steps</strong> (trees cut
+the inputs into boxes). Beyond the longest training wing (shaded), the <strong>random forest goes flat</strong>: trees can only
+repeat values they've seen. Linear + helper keeps climbing in the physical shape AR/(AR+2). The GP <strong>bends back down</strong>
+toward its average, which is physically wrong. Three models, three stories, and no data out there to decide: that's
+why I check the range before trusting any prediction."</p></div><div class='say'><div class='from'>S11. Model Testing, then the two new wings</div><p><strong>Say:</strong> "<strong>new_wing_A</strong> is inside the range on every feature (all within half a spread of the middle): I report the
+GP's <strong>0.47 ± 0.014</strong>. <strong>new_wing_B</strong> has an AR of about 19.4, nearly 3 spreads out and <strong>outside the training range</strong>
+(max about 16.3). The GP's own spread grows by about half (± 0.0085 → ± 0.013), its way of saying 'less sure', and the
+models now disagree by about 0.03. I'd still give a number, the GP's 0.55 with linear + helper's 0.57 alongside, but
+<strong>flagged</strong>: 'outside the range, rough estimate, please simulate this one and add it to training'."</p>
+<p><strong>Self-check (after practising):</strong> run the next cell only after you've written down your own answers.</p></div></details>
+<h2 id='e03-deployment-the-60-second-wrap-up-and-follow-up-questions'>Deployment, the 60-second wrap-up, and follow-up questions</h2>
+<p><strong>Deployment in 20 seconds:</strong> "The API returns three things: <strong>the prediction, the interval (± q), and an
+<code>outside_range</code> flag</strong> with the features that caused it, all read from the model card, so the ranges and q travel with
+the model version. In monitoring I log the flag rate: if many requests are outside the range, the design space has
+moved and it's time to simulate new wings and retrain. When simulation results arrive later, I re-check coverage: if
+it drops below about 90%, q needs updating."</p>
+<p><strong>60-second wrap-up:</strong> "Mixed quad and triangle surface meshes: meshio returns one block per type, so every check loops
+over both. Root open, tip capped, Euler 1 as expected, and a positive enclosed volume confirms outward normals. M17 had 6
+duplicate quads, which also skewed its area; I removed them. Lift climbs in straight lines with angle, so the data is
+sane. Validated by wing, the <strong>GP</strong> won (RMSE about 0.008) ahead of linear + helper, and I built a 90% conformal
+interval from its out-of-fold errors (± 0.014), which held on the locked wings. New wing A is inside the range: 0.47 ±
+0.014. New wing B is <strong>outside</strong> on AR: I still give a number, but flagged, because trees go flat and the GP gets
+unsure out there; the physics-shaped linear model is the one I'd lean on beyond the data."</p>
+<hr />
+<p><strong>Follow-up questions (≈20-second answers)</strong></p>
+<ol>
+<li><em>How does meshio handle mixed cells?</em> One block per cell type (<code>cells_dict</code>); point data is shared, cell data comes as one array per block.</li>
+<li><em>Why is Euler 1 here and 0 in exercise 01?</em> Here the tip is capped: one opening (the root) instead of two.</li>
+<li><em>How else could you check normals on a closed surface?</em> The enclosed volume: positive means outward.</li>
+<li><em>Conformal vs GP uncertainty?</em> Conformal: a simple, checked error bar of fixed width. GP: varies with the input and grows away from the data, but needs its coverage checked too.</li>
+<li><em>A new design is outside the range: what do you do?</em> Predict, flag it with the reason, suggest a simulation, and add that wing to the next training round.</li>
+<li><em>Why did the random forest fail on B?</em> Trees can only return values seen in training leaves, so beyond the longest training wing the prediction goes flat.</li>
+</ol>
+<h1 id='e04-exercise-04-volume-mesh-of-the-air-around-a-wing-section-predict-the-section-lift-cl'>Exercise 04 · VOLUME mesh of the air around a wing section → predict the section lift Cl</h1>
+<p class='lead'>&quot;Each VTU file is a 3D mesh of the AIR around a short, straight slice of wing (chord 1, span 0.2): thin bricks (hexahedra) hugging the wing&#x27;s skin, then wedges filling the space out to a round far-field boundary. The pressure coefficient Cp is stored once per CELL, as finite-volume solvers do. The table gives the section lift Cl for 16 aerofoils at 4 angles, and there is one new aerofoil to predict.&quot;</p>
+<h2 id='e04-the-brief-the-questions-to-ask-and-the-plan'>The brief, the questions to ask, and the plan</h2>
+<p><strong>Data:</strong> <code>data/volume/</code> (64 files <code>A00_a-2.vtu</code>…<code>A15_a+10.vtu</code>, <code>cases.csv</code>, <code>new_airfoil.vtu</code>). <strong>Libraries:</strong>
+numpy, pandas, matplotlib, scikit-learn, meshio. <strong>Time box:</strong> about 75 minutes for Part B.</p>
+<h3 id='e04-the-brief-as-the-interviewer-would-say-it'>The brief (as the interviewer would say it)</h3>
+<blockquote>
+<p><em>"These are volume meshes from our CFD runs on aerofoil sections, with Cp in every cell. Build a model for the section
+lift and predict it for <code>new_airfoil.vtu</code> at 4°."</em></p>
+</blockquote>
+<p><strong>Clarifying questions:</strong> Is Cl per unit span, based on the chord? Is Cp stored on the cells or the points? Which
+boundary is the wing (is there a label, or do I find it)? Is the slice "2.5D" (same shape across the span)?</p>
+<p><strong>Assumptions to state (and check):</strong> chord = 1 and span = 0.2 (I'll measure both) · Cp is cell data · the wall is the
+boundary that's neither the flat sides nor the far field · new design = unseen aerofoil.</p>
+<p><strong>My plan (12 steps):</strong> import → list files → read one: cell types, volumes, faces, boundaries → QA all files →
+aerofoil shape features from the wall → repair + <strong>lift check from the wall cells</strong> → keep 4 aerofoils apart →
+clean the table → merge → EDA → validate → test, then the new aerofoil → save.</p>
+<h2 id='e04-1-surface-mesh-vs-volume-mesh'>📘 1. Surface mesh vs volume mesh</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Surface mesh (exercises 01–03)</th>
+<th><strong>Volume mesh (this exercise)</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What it covers</td>
+<td>the wing's <strong>skin</strong></td>
+<td>the <strong>air</strong> around the wing</td>
+</tr>
+<tr>
+<td>Cells</td>
+<td>2D: triangles, quads</td>
+<td><strong>3D: tetrahedra, hexahedra, wedges, pyramids</strong></td>
+</tr>
+<tr>
+<td>"Size" of a cell</td>
+<td>area</td>
+<td><strong>volume</strong></td>
+</tr>
+<tr>
+<td>Where the wing is</td>
+<td>the whole mesh</td>
+<td>a <strong>hole</strong> in the mesh: its border is the wall</td>
+</tr>
+<tr>
+<td>Typical file</td>
+<td>STL, VTK, OBJ</td>
+<td><strong>VTU (XML VTK)</strong>, CGNS, OpenFOAM folders</td>
+</tr>
+<tr>
+<td>Typical size</td>
+<td>thousands to millions of cells</td>
+<td><strong>millions to billions</strong>: usually you keep only what you need</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Say:</strong> "The wing isn't in this mesh; it's the hole in it. The wing's skin is the set of faces that border that hole."</p>
+<h2 id='e04-2-the-3d-cells'>📘 2. The 3D cells</h2>
+<p><img alt="3D cells" src="img/wing/e_cells.png" /></p>
+<p><strong>Volume check (like "normals out" for surfaces):</strong> with the corners in the right order, every cell's volume is
+<strong>positive</strong>. A negative volume means the corners are listed in the wrong order (the cell is "inside out"). Solvers
+reject these, and anything you compute from them (averages weighted by volume, gradients) goes wrong.
+<strong>Fix:</strong> reorder the corners (for a hexahedron, swap the bottom and top in reverse order: <code>[3, 2, 1, 0, 7, 6, 5, 4]</code>).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Cell</th>
+<th>Split into tetrahedra (corner numbers)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hexahedron</td>
+<td>(0,1,3,4) (1,2,3,6) (1,3,4,6) (3,4,6,7) (1,4,5,6)</td>
+</tr>
+<tr>
+<td>Wedge</td>
+<td>(0,1,2,3) (1,2,3,4) (2,3,4,5)</td>
+</tr>
+<tr>
+<td>Tetrahedron volume</td>
+<td>⅙ × (b − a) · ((c − a) × (d − a))</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id='e04-3-faces-and-boundaries-the-3d-version-of-edges-used-once'>📘 3. Faces and boundaries: the 3D version of "edges used once"</h2>
+<p><img alt="Slice" src="img/wing/e_slice.png" /></p>
+<p>In a surface mesh you counted <strong>edges</strong>: used twice = inside, once = border. In a volume mesh you count <strong>faces</strong>:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Face shared by…</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>2 cells</strong></td>
+<td>inside the air</td>
+</tr>
+<tr>
+<td><strong>1 cell</strong></td>
+<td>on a boundary (wall, far field, side, inlet, outlet…)</td>
+</tr>
+<tr>
+<td>3+ cells</td>
+<td>broken mesh</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Identify a face</strong> by its <strong>sorted</strong> corner numbers, so the two cells that share it agree on its name.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Face list for each cell type</th>
+<th>Faces</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hexahedron</td>
+<td>(0,3,2,1) (4,5,6,7) (0,1,5,4) (1,2,6,5) (2,3,7,6) (3,0,4,7)</td>
+</tr>
+<tr>
+<td>Wedge</td>
+<td>(0,1,2) (3,4,5) (0,1,4,3) (1,2,5,4) (2,0,3,5)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Real files usually name the boundaries</strong> ("wall", "inlet", "farfield"…) in tags or separate patches. Here they
+aren't named, so I find them by position, which is a good skill to show anyway.</p>
+<h2 id='e04-4-getting-the-lift-back-from-the-cells-next-to-the-wall'>📘 4. Getting the lift back from the cells next to the wall</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>What I do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Find the <strong>wall faces</strong> (1 cell, not a side, not the far field)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Take <strong>the Cp of the cell that owns each wall face</strong> (the nearest value to the wall)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Area vector of the face, pointing <strong>out of the cell, into the wing</strong></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Force = Σ Cp × area vector (pressure pushes from the air into the wing)</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Cl</strong> = force · (−sin α, 0, cos α) ÷ (chord × span)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Expect a tiny gap:</strong> the cell's value sits at the cell <strong>centre</strong>, a hair away from the wall, so Cl from the cells
+comes out very slightly low (about 0.4% here). Saying <em>why</em> a check is a little off is as useful as the check.</p>
+<p><strong>Point vs cell data in 3D:</strong> point → cell = average the cell's corners; cell → point = average the cells around the
+point (better: weight by cell volume).</p>
+<h2 id='e04-5-what-to-model-and-what-to-keep'>📘 5. What to model, and what to keep</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Choice</th>
+<th>Here</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inputs</td>
+<td>angle + aerofoil shape (thickness, camber), measured from the <strong>wall</strong></td>
+<td>the shape is what designers change</td>
+</tr>
+<tr>
+<td>Helper feature</td>
+<td>(α in radians + 2 × camber) × cos α</td>
+<td>thin-aerofoil theory: lift ≈ 2π(α + 2·camber); only the cos α share of the push is lift</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>section Cl (one number per case)</td>
+<td>what was asked; a field model would use the wall Cp</td>
+</tr>
+<tr>
+<td>Validation</td>
+<td>GroupKFold <strong>by aerofoil</strong></td>
+<td>the same aerofoil appears at 4 angles</td>
+</tr>
+<tr>
+<td>What to store</td>
+<td>the <strong>wall table</strong> (x, z, Cp per wall face), not the whole volume</td>
+<td>160 rows instead of 5440 cells: extract once, train fast</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id='e04-checkpoints-what-each-step-should-show'>Checkpoints: what each step should show</h2>
+<p>The <strong>Check</strong> line of every task in Part B, in one table.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>What you should see</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2. Define Data Paths &amp; Extracting Data Files</td>
+<td>64 case files, 16 aerofoils, angles [−2, 2, 6, 10].</td>
+</tr>
+<tr>
+<td>3. Reading in Files &amp; Data Quality Checks</td>
+<td>5040 points · 960 hexahedra + 4480 wedges · faces: 11,200 shared by 2, 5,760 by 1 · boundaries: sides 5440, far field 160, <strong>wall 160</strong> · <strong>A09: 5 negative volumes</strong> · <strong>A06_a+6: Cp on the points</strong>.</td>
+</tr>
+<tr>
+<td>4. Extracting Features</td>
+<td>chord = 1.0 · t_c ≈ 0.08 to 0.16 · camber ≈ 0.00 to 0.05.</td>
+</tr>
+<tr>
+<td>5. Additional EDA and Data Quality Checks</td>
+<td>no negative volumes left · Cl from the mesh ≈ <strong>0.4% below</strong> the table on average, largest gap ≈ 0.005.</td>
+</tr>
+<tr>
+<td>7. Load CSV, Clean and Check</td>
+<td>64 rows (16 × 4), no gaps, no duplicates.</td>
+</tr>
+<tr>
+<td>10. Model Training and Validation</td>
+<td>linear (angle + shape) ≈ 0.012 with an <strong>arch</strong> in its errors by angle · linear + helper ≈ 0.0015, the best, flat.</td>
+</tr>
+<tr>
+<td>11. Model Testing, then the new aerofoil</td>
+<td>linear + helper test RMSE ≈ 0.0014 · new aerofoil t_c ≈ 0.12, camber ≈ 0.03 (inside the range) · Cl(4°) ≈ 0.55.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id='e04-the-say-boxes-from-the-worked-solution-9'>The Say boxes from the worked solution (9)</h2><details><summary>Show all Say boxes</summary><div class='say'><div class='from'>S3. Reading in Files &amp; Data Quality Checks</div><p><strong>Say:</strong> "XML VTK with two 3D cell blocks: <strong>960 hexahedra and 4480 wedges</strong>. Cp is <strong>cell data</strong>, one array per block.
+The domain is about 12 × 0.2 × 12: a thin slab of air, 12 chords across, around a slice of wing 0.2 deep."</p></div><div class='say'><div class='from'>S3. Reading in Files &amp; Data Quality Checks</div><p><strong>Say:</strong> "All volumes positive. The cells range from tiny bricks at the wall to big wedges far away (a size ratio of
+about a million to one), and the total matches a disc of radius 6 times the span, so the mesh fills the space."</p></div><div class='say'><div class='from'>S3. Reading in Files &amp; Data Quality Checks</div><p><strong>Say:</strong> "11,200 faces are shared by two cells (inside the air) and 5,760 by one (boundaries). By position: 5,440 on
+the two flat sides, 160 on the far field, and <strong>160 on the wall</strong>: 80 around the aerofoil × 2 cells across the span.
+The wall runs from x = 0 to 1, so the chord is 1, as assumed."</p></div><div class='say'><div class='from'>S4. Extracting Features</div><p><strong>Say:</strong> "Chord 1 for every aerofoil, thickness 8 to 16% of the chord, camber up to about 5%. These come from the
+<strong>wall</strong> I found by counting faces: the shape of the hole in the air."</p></div><div class='say'><div class='from'>S5. Additional EDA and Data Quality Checks</div><p><strong>Say:</strong> "A09 had 5 inside-out bricks; reordering their corners fixed all 4 of its files. A06 at 6° stored Cp on the
+points; I averaged to the cells. Then lift from the wall cells matches the table on all 64 cases to within about
+<strong>0.005</strong>, about <strong>0.4% low</strong> on average, which I expect: each cell's Cp sits at its centre, a hair off the wall, where
+the pressure has started to fade. It confirms I've found the right faces, the right normals and the right reference area."</p></div><div class='say'><div class='from'>S9. Correlation / EDA between Inputs and Target</div><p><strong>Say:</strong> "Angle dominates; camber adds lift at every angle (the colours stack). On the wall, the gap between the top
+and bottom pressure grows with angle, which is the lift."</p></div><div class='say'><div class='from'>S10. Model Training and Validation</div><p><strong>Say:</strong> "With the shape features, a plain straight line is already good (about 0.012), but its errors make an <strong>arch</strong>
+with angle: too high at the ends, too low in the middle. The real lift curve bends a little because only the cos α
+share of the push counts as lift. The <strong>helper</strong> carries that bend and camber's 'extra angle', and the error drops about
+8× to about 0.0015, with no pattern left. Angle alone is far worse (camber matters), and the forest, with only 12
+aerofoils, can't beat a model with the right shape built in."</p></div><div class='say'><div class='from'>S11. Model Testing, then the new aerofoil</div><p><strong>Say:</strong> "The locked aerofoils confirm it: linear + helper has an RMSE of about 0.0014. One honest warning: the
+helper, the angle and the camber columns <strong>overlap</strong>, so the single coefficients pull against each other and shouldn't
+be read one by one. Their <strong>combined</strong> effect is what makes sense: about 0.09 Cl per degree near 0°, a little under the
+textbook 0.11, which is the right ballpark for a thick, real aerofoil."</p></div><div class='say'><div class='from'>S11. Model Testing, then the new aerofoil</div><p><strong>Say:</strong> "The new mesh is clean, its wall has the expected 160 faces, and its shape (12% thick, 3% camber) is inside
+the training range. Predicted <strong>Cl ≈ 0.55 at 4°</strong>, with a typical error of about 0.001 to 0.002."</p>
+<p><strong>Self-check (after practising):</strong> the true value is in <code>data/_answer_key_volume_new.csv</code> (Cl ≈ 0.552 at 4°).</p></div></details>
+<h2 id='e04-deployment-the-60-second-wrap-up-and-follow-up-questions'>Deployment, the 60-second wrap-up, and follow-up questions</h2>
+<p><strong>Deployment in 20 seconds:</strong> "Volume meshes are huge, so the service shouldn't load the whole volume for every
+request. <strong>Extract once</strong>: find the wall faces, compute the shape features and keep the wall table, as a
+preprocessing job next to the solver. The API then takes either the wall surface or just the shape numbers, checks the
+range, and returns Cl with a model version. Store the extracted tables (Parquet) so retraining doesn't re-read gigabytes."</p>
+<p><strong>60-second wrap-up:</strong> "Volume meshes of the air around aerofoil slices: hexahedra in 6 thin layers at the wall,
+wedges out to a far field 6 chords away, Cp on the cells. I checked cell volumes (A09 had 5 inside-out bricks, fixed
+by reordering corners), counted faces to find the boundaries (sides, far field, and 160 wall faces), and converted one
+case from point to cell data. Integrating the wall cells' Cp matched the table to about 0.4%, the small gap
+explained by cell centres sitting just off the wall. Shape features from the wall plus angle in a linear model left
+an arch in the errors by angle; a thin-aerofoil helper removed it (RMSE about 0.0015 on unseen aerofoils), and the new
+aerofoil comes out at Cl ≈ 0.55 at 4°."</p>
+<hr />
+<p><strong>Follow-up questions (≈20-second answers)</strong></p>
+<ol>
+<li><em>How do you find the wing in a volume mesh?</em> Faces used by only one cell are boundaries; the wall is the boundary that isn't a side, inlet/outlet or far field (or read the boundary tags if the file has them).</li>
+<li><em>Why hexahedra at the wall?</em> Thin, stretched bricks follow the surface and capture the steep change in flow near the wall with few cells.</li>
+<li><em>What's a negative cell volume?</em> The corners are listed in an order that turns the cell inside out. Solvers reject it; fix the order.</li>
+<li><em>Cell data to point data in 3D?</em> Average the cells around each point, ideally weighted by cell volume.</li>
+<li><em>A billion-cell mesh?</em> Don't load it all: extract the surface or a few slices in a preprocessing job (in parallel, by partition), store those, and train on them.</li>
+</ol>
+<h1 id='e05-exercise-05-a-big-mesh-1-million-points-2-million-triangles-make-every-step-fast-and-prove-its-still-right'>Exercise 05 · A BIG mesh (1 million points, 2 million triangles) → make every step fast, and prove it&#x27;s still right</h1>
+<p class='lead'>&quot;One finely meshed half wing, the size of real CFD surface output: about 1.0 million points and 2.0 million triangles, with Cp at every point, at 4° angle of attack. The info table gives the solver&#x27;s lift coefficient to check against.&quot;</p>
+<h2 id='e05-the-brief-the-questions-to-ask-and-the-plan'>The brief, the questions to ask, and the plan</h2>
+<p><strong>This one is a speed drill</strong>, so its sections follow <strong>measure → speed up → check it's still right</strong>, not the full
+12-step pipeline. The checks you already know (edges, Euler, normals, lift) come back, at 1000× the size.</p>
+<p><strong>Data:</strong> <code>data/big/big_wing.npz</code> (arrays <code>points</code>, <code>triangles</code>, <code>cp</code>) and <code>data/big/info.csv</code>. <strong>Libraries:</strong> numpy,
+pandas, matplotlib, scipy, scikit-learn. <strong>Time box:</strong> about 60 minutes for Part B. Timings depend on your machine:
+compare the <strong>ratios</strong>, not the seconds.</p>
+<h3 id='e05-the-brief-as-the-interviewer-would-say-it'>The brief (as the interviewer would say it)</h3>
+<blockquote>
+<p><em>"Real surface meshes are millions of cells, and we have thousands of them. Here's one. Run your usual checks and the
+lift calculation, and show me the code would scale."</em></p>
+</blockquote>
+<p><strong>Clarifying questions:</strong> How many meshes like this, and how often (one-off study or a nightly pipeline)? How much
+memory does the machine have? Is a small sample OK for training, or must every point be used?</p>
+<p><strong>My plan:</strong> load and size it up → time the slow way on a small piece, then the fast way on everything → edges and
+Euler with one-number keys → point normals and areas with <code>bincount</code> → lift check (float32 vs float64, in chunks) →
+spot hidden structure → sample points for ML with area weights → fast nearest-point lookups → save.</p>
+<h2 id='e05-1-how-big-is-big-count-the-bytes'>📘 1. How big is "big"? Count the bytes</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Thing</th>
+<th>Rows × columns</th>
+<th>Type</th>
+<th>Bytes each</th>
+<th>Size</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>points</td>
+<td>1,000,000 × 3</td>
+<td>float32</td>
+<td>4</td>
+<td><strong>12 MB</strong></td>
+</tr>
+<tr>
+<td>the same in float64</td>
+<td>1,000,000 × 3</td>
+<td>float64</td>
+<td>8</td>
+<td>24 MB</td>
+</tr>
+<tr>
+<td>triangles</td>
+<td>1,995,000 × 3</td>
+<td>int32</td>
+<td>4</td>
+<td>24 MB</td>
+</tr>
+<tr>
+<td>one area vector per triangle</td>
+<td>1,995,000 × 3</td>
+<td>float64</td>
+<td>8</td>
+<td>48 MB</td>
+</tr>
+<tr>
+<td>all edges as Python tuples</td>
+<td>5,985,000</td>
+<td>objects</td>
+<td>~100+</td>
+<td><strong>600+ MB, and slow</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The rule:</strong> size = rows × columns × bytes. Do it in your head <strong>before</strong> running anything, then choose: all at once,
+in chunks, or a sample. <strong>Say:</strong> "One wing is fine in memory. A thousand wings is 40+ GB, so the pipeline must stream
+them one at a time and keep only the small results."</p>
+<h2 id='e05-2-vectorising-one-instruction-for-the-whole-column'>📘 2. Vectorising: one instruction for the whole column</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Python loop</th>
+<th>numpy (vectorised)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>How it works</td>
+<td>Python handles <strong>one triangle at a time</strong></td>
+<td>numpy hands the <strong>whole array</strong> to fast compiled code</td>
+</tr>
+<tr>
+<td>Analogy</td>
+<td>a cashier scanning items one by one</td>
+<td>a scale that weighs the whole basket</td>
+</tr>
+<tr>
+<td>Speed for 2 million triangles</td>
+<td>many seconds to minutes</td>
+<td>a fraction of a second</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>How to show it in an interview:</strong> time the loop on a <strong>small slice</strong> (say 20,000), multiply up to estimate the full
+run, then time the vectorised version on <strong>everything</strong>, and check both give the same numbers on the slice.
+<strong>Your loop-style code is still the right way to explain an idea</strong>; at this size you switch to arrays for the heavy lifting.</p>
+<h2 id='e05-3-counting-fast-edges-and-valence'>📘 3. Counting fast: edges and valence</h2>
+<p><img alt="Edge keys" src="img/wing/f_edge_key.png" /></p>
+<h2 id='e05-4-float32-vs-float64-and-chunks'>📘 4. float32 vs float64, and chunks</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>float32</th>
+<th>float64</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Digits you can trust</td>
+<td>about 7</td>
+<td>about 16</td>
+</tr>
+<tr>
+<td>Memory</td>
+<td>half</td>
+<td>double</td>
+</tr>
+<tr>
+<td>Good for</td>
+<td><strong>storing</strong> coordinates and fields</td>
+<td><strong>adding up</strong> millions of numbers (forces, areas)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The habit:</strong> store in float32 if you must, <strong>compute sums in float64</strong> (<code>.astype(np.float64)</code>), and <strong>compare</strong> the
+two once to show whether it matters.</p>
+<p><strong>Chunks:</strong> if a step needs a temporary array that's too big, do it in slices (e.g. 250,000 triangles at a time) and
+add up the partial results. Same answer, a fraction of the memory. It's also how you'd split work across machines.</p>
+<h2 id='e05-5-sampling-points-for-ml-weight-by-area'>📘 5. Sampling points for ML: weight by area</h2>
+<p><img alt="Weights" src="img/wing/c_weights.png" /></p>
+<p>100 wings × 1 million points = 100 million training rows: too many to train on comfortably, and mostly repetitive.</p>
+<p>Two good ideas pull in <strong>opposite</strong> directions:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Sample</th>
+<th>Argument for it</th>
+<th>Risk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Uniform</strong> (every point equally likely)</td>
+<td>copies the mesher's crowding, and meshers crowd points <strong>where the field changes fastest</strong> (the nose): more training examples where learning is hard</td>
+<td>over-represents small areas; plain averages get skewed</td>
+</tr>
+<tr>
+<td><strong>Area-weighted</strong> (chance ∝ point area)</td>
+<td>each <strong>patch of skin</strong> equally likely: matches how lift and area-weighted error are <strong>measured</strong></td>
+<td><strong>starves the hard spots</strong>: few points at the nose, where errors are biggest</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The rule:</strong> sample <strong>for learning</strong>, score <strong>for the engineer</strong> (area-weighted error and lift, on all points), and
+<strong>test both</strong> rather than assume. A common compromise is a mix (e.g. half and half).</p>
+<h2 id='e05-6-nearest-point-lookups-kd-tree'>📘 6. Nearest-point lookups: KD-tree</h2>
+<p><img alt="KD-tree" src="img/wing/f_kdtree.png" /></p>
+<p><strong>Where you need it:</strong> moving a field from one mesh to another, matching sensor/pressure-tap positions to the mesh,
+welding with a tolerance, finding neighbours for graph models. <code>scipy.spatial.cKDTree(points)</code> builds once;
+<code>.query(targets, k=3)</code> returns distances and point numbers of the 3 nearest.</p>
+<h2 id='e05-checkpoints-what-each-step-should-show'>Checkpoints: what each step should show</h2>
+<p>The <strong>Check</strong> line of every task in Part B, in one table.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>What you should see</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2. Define Data Paths &amp; Load the Data</td>
+<td>points (1,000,000, 3) float32 12 MB · triangles (1,995,000, 3) int32 24 MB · cp float32 4 MB · CL 0.45838 at 4°.</td>
+</tr>
+<tr>
+<td>3. Data Quality Checks, the fast way</td>
+<td>vectorised nearly 100× faster than the loop · keys about 50× faster than tuples · borders 5,000 edges (root + tip, 2,500 each), none used 3+ times, Euler 0 · every point touches 6 triangles except the root and tip rows (3) · no duplicate points · normals out.</td>
+</tr>
+<tr>
+<td>4. Point Normals and Point Areas</td>
+<td>same results (<code>np.allclose</code>) · bincount faster (by how much depends on your numpy version) · point areas add up to the total area.</td>
+</tr>
+<tr>
+<td>5. The Lift Check: float32 vs float64, all at once vs in chunks</td>
+<td>float64 and chunked both give <strong>0.45838</strong> · float32 is off by about 0.00005 (visible in the 5th decimal).</td>
+</tr>
+<tr>
+<td>6. Is it secretly structured?</td>
+<td>400 span positions × 2,500 points each → a 400 × 2,500 grid.</td>
+</tr>
+<tr>
+<td>7. Sampling Points for ML</td>
+<td>the uniform sample piles up at x/chord ≈ 0 and 1 · on this wing the <strong>uniform</strong> sample wins on every score, even the area-weighted one (≈ 0.005 vs ≈ 0.011). Can you explain why?</td>
+</tr>
+<tr>
+<td>8. Nearest-Point Lookups</td>
+<td>the tree is about 1000× faster · typical interpolation error ≈ 0.001–0.01.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id='e05-the-say-boxes-from-the-worked-solution-8'>The Say boxes from the worked solution (8)</h2><details><summary>Show all Say boxes</summary><div class='say'><div class='from'>S2. Define Data Paths &amp; Load the Data</div><p><strong>Say:</strong> "1 million points and 2 million triangles: about 40 MB stored compactly (float32 and int32). Fine for one wing.
+The danger isn't the input, it's the <strong>temporary</strong> arrays and Python objects I might create along the way."</p></div><div class='say'><div class='from'>S3. Data Quality Checks, the fast way</div><p><strong>Say:</strong> "The same edge counts, but the one-number keys are far faster than tuples, and they don't fill memory with
+millions of Python objects. The mesh is clean: 5,000 border edges (the root and tip loops, 2,500 each), none broken,
+Euler 0 = two openings, exactly as for the open half wings in exercises 01 and 02."</p></div><div class='say'><div class='from'>S3. Data Quality Checks, the fast way</div><p><strong>Say:</strong> "Every inside point touches exactly 6 triangles, and the root and tip rows touch 3: a very regular mesh, a
+hint I'll follow up in Section 6. Metres, half model, no duplicate points, normals out."</p></div><div class='say'><div class='from'>S4. Point Normals and Point Areas</div><p><strong>Say:</strong> "<code>np.add.at</code> is the safe, readable way to add into repeated positions; <code>np.bincount</code> with weights does the
+same job faster (here about 1.6×; on older numpy versions add.at is many times slower). Same numbers, and the point
+areas add up to the total skin area, as they should. Note what I <strong>didn't</strong> do: <code>pn[triangles[:, k]] += ...</code> silently
+drops repeats, because each point appears in several triangles."</p></div><div class='say'><div class='from'>S5. The Lift Check: float32 vs float64, all at once vs in chunks</div><p><strong>Say:</strong> "float64 and chunks both match the solver's 0.45838 exactly. Pure float32 is off by about 0.00005: small,
+but visible, and it comes from doing the cross products in float32 (subtracting nearby coordinates loses digits). So I
+store in float32 and <strong>compute in float64</strong>. Chunks give the same answer with each temporary array 8× smaller, and the
+same loop would let me split the work across processes or machines."</p></div><div class='say'><div class='from'>S6. Is it secretly structured?</div><p><strong>Say:</strong> "It's stored as triangles, but it's really a <strong>400 × 2,500 structured grid</strong> (every span position has exactly
+2,500 points, in order). That's worth knowing: I could reshape fields into images (exercise 01), and per-slice work
+like chords or sectional lift becomes a simple reshape instead of a search."</p></div><div class='say'><div class='from'>S7. Sampling Points for ML</div><p><strong>Say:</strong> "The uniform sample copies the mesher's crowding: a big pile of points at the nose and the back edge. The
+area-weighted sample covers the skin evenly. I expected area weighting to win on the area-weighted score, but <strong>uniform
+wins on every score</strong>, about 2× lower error, and its lift is closer to the solver too. Why: the mesher crowds points
+exactly where Cp changes fastest, so the uniform sample gives the model many more examples at the nose; the
+area-weighted sample starves the nose, and the nose errors leak into every score. (I re-ran with another random seed:
+same result.) <strong>Lesson:</strong> sample for learning, score for the engineer, and test the choice instead of assuming it.
+Training on 5% of the points took under a second; predicting all million took a second or two.
+(Honest note: this model learns <strong>one</strong> wing at <strong>one</strong> angle, so it's a sampling experiment, not a design model. With
+many wings, the same per-case sampling is how I'd build the training table.)"</p></div><div class='say'><div class='from'>S8. Nearest-Point Lookups</div><p><strong>Say:</strong> "Brute force would take minutes for 10,000 taps; the KD-tree builds in a fraction of a second and answers all of
+them in a blink (about 1000× faster overall), with the same neighbours. Interpolating from the 3 nearest points is accurate almost everywhere; the worst
+cases are where Cp changes fastest (the nose), as always."</p></div></details>
+<h2 id='e05-deployment-the-60-second-wrap-up-and-follow-up-questions'>Deployment, the 60-second wrap-up, and follow-up questions</h2>
+<p><strong>Deployment in 20 seconds:</strong> "For thousands of meshes like this, a <strong>batch pipeline</strong> processes one mesh per worker:
+load → checks (vectorised) → features → sample (the scheme I validated) → write a small Parquet file. The model trains on the
+samples. At serving time, a request with a million-point mesh is a <strong>background job</strong> (FastAPI returns a job id;
+results go to object storage), predictions run in chunks, and the API returns a link plus summary numbers like CL."</p>
+<p><strong>60-second wrap-up:</strong> "A 1M-point, 2M-triangle wing. I sized it first (40 MB stored; the risk is temporary arrays and
+Python objects). I timed loops on small slices and replaced them with numpy: areas nearly 100× faster, edges with
+one-number keys and np.unique, valence and point sums with bincount. The checks all passed (Euler 0, no duplicates,
+normals out) and lift matched the solver in float64, float32 and in chunks. The mesh turned out to be a hidden
+400 × 2,500 grid. For ML I tested two samples: uniform beat area-weighted even on the area-weighted score, because the
+mesher crowds points where the field is hard, so I'd test that choice on every new dataset. For lookups, a KD-tree."</p>
+<hr />
+<p><strong>Follow-up questions (≈20-second answers)</strong></p>
+<ol>
+<li><em>Your pipeline is slow. What do you do first?</em> Measure: time each step on a slice and find the one that dominates; don't guess.</li>
+<li><em>When is a Python loop OK?</em> Small inputs, one-off steps, or explaining an idea. For millions of items, vectorise, or use numba/Cython for loops that can't be vectorised.</li>
+<li><em>It doesn't fit in memory?</em> Chunks, memory-mapped files (np.load(mmap_mode="r")), or a format you can read in pieces (Parquet, HDF5, Zarr); keep only the small results.</li>
+<li><em>Why int64 for edge keys?</em> lo × N + hi can reach N² = 10¹², far beyond int32's 2 × 10⁹.</li>
+<li><em>float32 or float64?</em> Store in float32 to halve memory; add up in float64.</li>
+<li><em>Many meshes?</em> One mesh per worker in parallel (multiprocessing, Ray, Spark, or a cloud batch job); results to a shared store.</li>
+</ol>
+<h1 id='e06-exercise-06-fastapi-drill-turn-the-2d-a-wing-model-into-a-tested-web-service'>Exercise 06 · FastAPI drill → turn the 2D-A wing model into a tested web service</h1>
+<p class='lead'>&quot;The STL files in data/tri are 36 wing surfaces (one is in millimetres), and cases.csv gives each wing&#x27;s lift at 5 angles (one value missing, one row repeated). Train the lift model once, then serve it: upload a wing&#x27;s STL and an angle, get back CL, with checks, warnings and a model version.&quot;</p>
+<h2 id='e06-the-brief-the-questions-to-ask-and-the-plan'>The brief, the questions to ask, and the plan</h2>
+<p><strong>This one is a build drill</strong>, so its sections follow <strong>shared code → train → serve → test → package → monitor</strong>.
+The ML is the model you already built in 2D-A (linear + helper); the point is the service around it.</p>
+<p><strong>Data:</strong> <code>data/tri/</code> (36 STL files, <code>cases.csv</code>, <code>new_wing.stl</code>). <strong>Libraries:</strong> numpy, pandas, scikit-learn,
+numpy-stl, joblib, <strong>fastapi, python-multipart, httpx, uvicorn, pytest</strong>. <strong>Time box:</strong> about 45–60 minutes for Part B.
+In Part B, write your files into a folder <code>my_service/</code>; the worked solutions in Part C use <code>wing_service/</code>, so
+running them never overwrites your work.</p>
+<h3 id='e06-the-brief-as-the-interviewer-would-say-it'>The brief (as the interviewer would say it)</h3>
+<blockquote>
+<p><em>"Engineers want to upload a wing and get its lift without running CFD. Wrap your model in an API. What would you
+check, what would you return, and how do you know it works?"</em></p>
+</blockquote>
+<p><strong>Clarifying questions:</strong> Who calls it (a person in a web page, or another program)? One wing at a time or batches?
+How fast must it answer? What should happen for a wing unlike anything in training: refuse, or answer with a warning?</p>
+<p><strong>My plan:</strong> one shared module for reading/checking/describing a wing → train and save the model <strong>with a model card</strong>
+→ <code>app.py</code> with <code>/health</code>, <code>/model-info</code>, <code>/predict</code> → test it in the notebook (good and bad inputs) → a pytest file →
+run it for real with uvicorn → requirements and Dockerfile → logging and monitoring.</p>
+<h2 id='e06-1-what-an-api-is-in-one-picture'>📘 1. What an API is, in one picture</h2>
+<p><strong>The big picture:</strong> an API is a <strong>waiter</strong>. The client (a web page, a script, another service) doesn't go into the
+kitchen (your Python code and model); it hands an order to the waiter in an agreed format and gets a plate back.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Endpoint</th>
+<th>Method</th>
+<th>What it's for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/health</code></td>
+<td>GET</td>
+<td>"Are you alive, and is the model loaded?" (used by load balancers and Kubernetes)</td>
+</tr>
+<tr>
+<td><code>/model-info</code></td>
+<td>GET</td>
+<td>Which model, which version, which inputs, which training range</td>
+</tr>
+<tr>
+<td><code>/predict</code></td>
+<td>POST</td>
+<td>The real work: upload a wing + angle → CL</td>
+</tr>
+<tr>
+<td><code>/docs</code></td>
+<td>GET</td>
+<td>FastAPI writes interactive documentation <strong>for free</strong> from your code</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id='e06-2-the-requests-journey'>📘 2. The request's journey</h2>
+<p><img alt="Service" src="img/wing/g_service.png" /></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>FastAPI piece</th>
+<th>What it does</th>
+<th>In this service</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>UploadFile = File(...)</code></td>
+<td>receives a file in a form upload</td>
+<td>the STL</td>
+</tr>
+<tr>
+<td><code>Form(..., ge=-5, le=15)</code></td>
+<td>a form field <strong>with validation</strong></td>
+<td>the angle: outside −5..15 → automatic 422</td>
+</tr>
+<tr>
+<td><code>response_model=Prediction</code></td>
+<td>a Pydantic class describing the answer</td>
+<td>the JSON shape is fixed and documented</td>
+</tr>
+<tr>
+<td><code>HTTPException(422, "...")</code></td>
+<td>stop with a clear error</td>
+<td>unreadable or broken mesh</td>
+</tr>
+<tr>
+<td><code>lifespan</code></td>
+<td>code that runs once at start-up</td>
+<td><strong>load the model once</strong>, not per request</td>
+</tr>
+<tr>
+<td><code>TestClient</code></td>
+<td>calls the app in-process, no server needed</td>
+<td>the tests in this notebook</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id='e06-3-status-codes-worth-knowing'>📘 3. Status codes worth knowing</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Meaning</th>
+<th>When this service returns it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>200</strong></td>
+<td>OK</td>
+<td>a prediction (maybe with warnings or an <code>outside_range</code> flag)</td>
+</tr>
+<tr>
+<td><strong>413</strong></td>
+<td>too large</td>
+<td>file bigger than the limit</td>
+</tr>
+<tr>
+<td><strong>422</strong></td>
+<td>the input is wrong</td>
+<td>angle out of range, not an STL, empty or broken mesh</td>
+</tr>
+<tr>
+<td><strong>500</strong></td>
+<td>the server broke</td>
+<td>a bug: should never be the answer to a bad input</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Say:</strong> "Bad input is the client's problem and gets a <strong>422 with a clear message</strong>; a 500 means <em>my</em> code failed.
+Odd but usable input (millimetres, a wing outside the training range) gets a <strong>200 with warnings</strong>, because refusing
+would be unhelpful and silently answering would be dangerous."</p>
+<h2 id='e06-4-one-shared-module-tests-docker-monitoring'>📘 4. One shared module, tests, Docker, monitoring</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>What I do</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Shared module</strong></td>
+<td><code>wing_features.py</code> does reading, welding, checks, unit fix and features; training <strong>and</strong> the API import it</td>
+<td>no training-serving skew</td>
+</tr>
+<tr>
+<td><strong>Model card</strong></td>
+<td>a JSON file saved next to the model: version, features, training ranges, validation error</td>
+<td>the API reads ranges from it; versions travel together</td>
+</tr>
+<tr>
+<td><strong>Tests</strong></td>
+<td>good wing → 200; bad angle → 422; garbage file → 422; mm wing → 200 + warning</td>
+<td>proves the behaviour, and guards it when the code changes</td>
+</tr>
+<tr>
+<td><strong>requirements.txt + Dockerfile</strong></td>
+<td>pinned libraries; an image that runs <code>uvicorn app:app</code></td>
+<td>"works on my machine" → works anywhere</td>
+</tr>
+<tr>
+<td><strong>Monitoring</strong></td>
+<td>one log line per request: id, latency, CL, flags</td>
+<td>spot slow requests, errors, and <strong>drift</strong> (many <code>outside_range</code> flags = the designs have moved)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id='e06-checkpoints-what-each-step-should-show'>Checkpoints: what each step should show</h2>
+<p>The <strong>Check</strong> line of every task in Part B, in one table.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>What you should see</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2. The Shared Module: <code>my_service/wing_features.py</code></td>
+<td>describing <code>W00.stl</code> gives AR ≈ 11.2 and no warnings; <code>W07.stl</code> gives the same kind of numbers plus a "millimetres" warning; <code>b"hello"</code> raises <code>MeshError</code>.</td>
+</tr>
+<tr>
+<td>3. Train and Save the Model (with a model card)</td>
+<td>179 rows after cleaning · CV RMSE ≈ 0.016 · <code>model_card.json</code> written.</td>
+</tr>
+<tr>
+<td>5. Test it in the Notebook (TestClient)</td>
+<td>new wing CL ≈ 0.58 at 5° · every status code as listed.</td>
+</tr>
+<tr>
+<td>6. A pytest File</td>
+<td>all tests pass.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id='e06-the-say-boxes-from-the-worked-solution-4'>The Say boxes from the worked solution (4)</h2><details><summary>Show all Say boxes</summary><div class='say'><div class='from'>S2. The Shared Module: `wing_service/wing_features.py`</div><p><strong>Say:</strong> "The module reads a normal wing cleanly, <strong>converts</strong> the millimetre wing with a warning (so it gets the same
+features as if it had been in metres), and turns garbage into a clear <code>MeshError</code>, which the API will turn into a 422.
+Note the trap: numpy-stl read the garbage as zero triangles <strong>without failing</strong>, so I check the count myself."</p></div><div class='say'><div class='from'>S5. Test it in the Notebook (TestClient)</div><p><strong>Say:</strong> "The good request returns <strong>CL ≈ 0.58 at 5°</strong> with the features and a model version. A bad angle is stopped
+by FastAPI's own validation (422 with a field-level message), garbage and wrong file types get my clear 422s, the
+millimetre wing is <strong>converted with a warning</strong> and gives a normal answer, and 14° is accepted but flagged
+<code>outside_range</code>, because training only went up to 10°. Look at that number: CL ≈ 1.31, still climbing in a straight
+line, where a real wing may well have stalled. That's exactly why the flag is there. No input produced a 500."</p></div><div class='say'><div class='from'>S8. Package it: requirements.txt and Dockerfile</div><p><strong>Say:</strong> "Everything the service needs is in one folder: the shared module, the app, the model <strong>and its card</strong>, tests,
+requirements and a Dockerfile. (I can't run Docker in this notebook, so I tested with uvicorn directly; the image runs
+the same command.) The model file is baked into the image here; with frequent retraining I'd load it from a model
+registry or object storage by version instead."</p></div><div class='say'><div class='from'>S9. Monitoring</div><p><strong>Say:</strong> "From the logs I can watch three things: <strong>latency</strong> (milliseconds per wing here), <strong>warnings</strong> (e.g. how often
+people upload millimetre files: maybe the upload page should ask for units), and <strong>outside_range</strong> flags. In this
+little run, 20% of requests came in above the training angles: if that keeps up, the design space has moved, and the
+fix is to <strong>simulate those cases and retrain</strong>, then bump the model version. When real simulation results come back
+for predicted wings, I'd also track the actual error over time."</p>
+<p><strong>60-second wrap-up:</strong> "I put everything that touches a mesh into one module, used by both training and the API, so
+features can't drift apart. I trained the linear + helper model (CV RMSE about 0.016) and saved it with a model card
+holding the version, features and training ranges. The FastAPI app loads both once, validates the upload and the angle,
+turns unusable files into 422s, converts millimetres with a warning, flags inputs outside the training range, and
+returns CL with a request id and model version. Tests cover the good path and every failure; it runs under uvicorn and
+in Docker, and each request writes one log line for monitoring latency, warnings and drift."</p>
+<hr />
+<p><strong>Follow-up questions (≈20-second answers)</strong></p>
+<ol>
+<li><em>Why <code>async def</code> for /predict?</em> Reading the upload is I/O. If the model were slow (big meshes, a neural net), I'd move the heavy work to a thread pool or a background job so the server stays responsive.</li>
+<li><em>How would you handle a 5-million-cell mesh?</em> Accept it, return a job id straight away (202), process in a background worker (Celery/RQ/cloud queue), store the result, and let the client poll <code>/jobs/{id}</code> or get a callback.</li>
+<li><em>How do you deploy a new model version safely?</em> New version in the registry → canary or shadow traffic → compare errors and latency → switch; keep the old one for rollback. The version is in every response and log line.</li>
+<li><em>GPU model?</em> Same API; the model sits behind it on a GPU worker (or a model server like Triton/TorchServe); batch requests for throughput.</li>
+<li><em>Security?</em> Size limits, type checks, authentication (API keys/OAuth), rate limits, and never trust file contents (we parse, never execute).</li>
+</ol></div></details>
+<h1 id='e07-exercise-07-cold-start-60-minute-mock-unfamiliar-format'>Exercise 07 · Cold-start 60-minute mock (unfamiliar format)</h1>
+<p class='lead'>&quot;A folder of wing surface geometries in a format you haven&#x27;t seen, pressure files per simulation run, and a table of runs. Two geometries have no lift value: predict them. You have 60 minutes. Think out loud.&quot;</p>
+<h2 id='e07-the-rules-read-these-then-start-a-timer'>The rules (read these, then start a timer)</h2>
+<ol>
+<li><strong>60 minutes, one go.</strong> Don't open Part C or the <code>generators/</code> folder until the timer ends. No answer keys.</li>
+<li><strong>Talk the whole time</strong>, as if the interviewer is listening: what you're checking, why, what you found, what's next.</li>
+<li><strong>Nothing about the data is promised.</strong> Units, numbering, storage: check everything before you use it.</li>
+<li><strong>A working, honest answer at minute 55 beats a perfect one at minute 70.</strong> Keep a simple model ready early.</li>
+<li>When the timer ends: run Part C, compare, and fill in the scorecard at the bottom.</li>
+</ol>
+<p><strong>Data:</strong> <code>data/mock/</code> (that's all you're told). <strong>Libraries:</strong> whatever you like from numpy, pandas, matplotlib,
+scipy, scikit-learn.</p>
+<h3 id='e07-the-brief-exactly-as-youd-hear-it'>The brief (exactly as you'd hear it)</h3>
+<blockquote>
+<p><em>"This is data from one of our wing studies. Have a look, tell us what you see, and give us your best prediction of
+lift for the runs that don't have one. Explain how confident you are."</em></p>
+</blockquote>
+<h2 id='e07-a-60-minute-plan-glance-at-it-then-go'>A 60-minute plan (glance at it, then go)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Minutes</th>
+<th>Goal</th>
+<th>Say out loud</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–5</td>
+<td>Read the brief, list the folders, ask clarifying questions, state assumptions</td>
+<td>"Before I code, here's what I think the task is and what I'll check."</td>
+</tr>
+<tr>
+<td>5–15</td>
+<td>Open every kind of file; <strong>identify</strong> what each array is</td>
+<td>"This array has N rows: is that the points or the cells?"</td>
+</tr>
+<tr>
+<td>15–25</td>
+<td>QA every file; find and fix problems</td>
+<td>"One good file proves nothing about the others."</td>
+</tr>
+<tr>
+<td>25–35</td>
+<td>A <strong>physics check</strong> that proves you read the data right</td>
+<td>"If I can rebuild the known lift, my reading is right."</td>
+</tr>
+<tr>
+<td>35–50</td>
+<td>Features → baseline → 2–3 models, validated by geometry</td>
+<td>"Baseline first, then something better, split by wing."</td>
+</tr>
+<tr>
+<td>50–55</td>
+<td>Predict the missing runs, with a range check and an error bar</td>
+<td>"Inside the range? Then here's the number ± error."</td>
+</tr>
+<tr>
+<td>55–60</td>
+<td>60-second wrap-up: what, how, how good, what next</td>
+<td>"If I had another hour, I'd…"</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Checklist you can tick in your head:</strong> units · numbering (0 or 1?) · what's on points vs cells · missing / repeated
+values · one physics check · split by geometry · baseline · range check · error bar · wrap-up.</p>
+<h2 id='e07-worked-solution-talking-points-open-only-after-your-timed-attempt'>Worked-solution talking points</h2><details><summary>Worked-solution talking points: open only after your timed attempt</summary><h4>S0 · 0–5 min · Brief</h4>
+<p>⚡ <strong>Say this:</strong> "I'll take a few minutes to understand the data before coding. My questions would be: is CL based on
+the half wing's planform area? Are the pressures absolute or gauge, and in which units? Is each geometry one wing at
+several angles? My assumptions until I check: one row per run, geometry shared across runs, and 'new design' means
+a geometry the model has never seen, so I'll validate <strong>by geometry</strong>."</p>
+<h4>S1 · Import Libraries</h4>
+<h4>S2 · 5–15 min · Look around and identify</h4>
+<p>⚡ <strong>Say this:</strong> "First I list the folders and open one of each kind of file."</p>
+<p>🧠 <strong>Why:</strong> <code>xyz</code> is (1348, 3): <strong>points</strong>. <code>tri</code> is (2590, 3) of integers: <strong>triangles</strong>, and its <strong>smallest value is
+1, not 0</strong>, so the numbering starts at 1 (Fortran/MATLAB style); with numpy indexing that would silently use the wrong
+corners. The pressure array has one value per <strong>point</strong> and values around <strong>101,000</strong>: absolute pressure in <strong>Pa</strong>,
+not Cp. The runs table gives p∞ and q∞, so Cp = (p − p∞) / q∞.</p>
+<p>➡️ <strong>Next:</strong> load everything with the 1 → 0 fix, then QA every geometry and every pressure file.</p>
+<h4>S3 · 15–25 min · QA every file, fix what's wrong</h4>
+<p>⚡ <strong>Say this:</strong> "One good file proves nothing about the others, so I check every geometry and every pressure file."</p>
+<p>🧠 <strong>Why:</strong> every geometry: no broken edges, Euler 0 (open at root and tip), no duplicate points, top faces pointing up
+(normals out), spans of a few metres starting at y = 0 (metres, half model). Point counts vary from about 400 to about
+2000: <strong>different meshes per geometry</strong>, like exercise 02. G21 and G22 (the new ones) look as healthy as the rest.</p>
+<p>🧠 <strong>Why:</strong> 79 files match the points; <strong>R037 has one value per triangle</strong> (cell data); the 4 runs without CL have no
+pressure file (they're the ones to predict). All values sit around atmospheric pressure, so: absolute Pa.</p>
+<p>➡️ <strong>Next:</strong> convert to Cp, keeping R037 as triangle values, and prove the reading with the lift check.</p>
+<h4>S4 · 25–35 min · Physics check</h4>
+<p>⚡ <strong>Say this:</strong> "If I can rebuild the known lift from the pressure, then the numbering fix, the units, the normals and
+the reference area are all right."</p>
+<p>🧠 <strong>Why:</strong> the rebuilt lift matches the table on every run (gaps of a few thousandths, consistent with small noise in
+the pressures), <strong>including R037</strong> with its triangle values. Without the 1-based fix, the lift is nonsense (the
+triangles join the wrong points), so this one check validates every reading decision at once.</p>
+<p>➡️ <strong>Next:</strong> shape features per geometry, then models.</p>
+<h4>S5 · 35–50 min · Features and models</h4>
+<p>⚡ <strong>Say this:</strong> "Shape features from each geometry, the helper feature that worked before, a baseline, and a few
+models, validated by geometry with GroupKFold. With only 20 geometries and an hour, I'll use cross-validation as my
+honest score; the two new geometries are the real test."</p>
+<p>🧠 <strong>Why:</strong> the same story as 2D-A: the baseline is useless, shape helps, and the helper (longer wings gain lift
+faster) makes a straight line very good. The forest can't match it with only 20 geometries.</p>
+<p>➡️ <strong>Next:</strong> range check, then predict the 4 missing runs with an error bar from the out-of-fold errors.</p>
+<h4>S6 · 50–55 min · Predict the missing runs</h4>
+<p>⚡ <strong>Say this:</strong> "Range check first, then the predictions, with an error bar from my own validation errors."</p>
+<p>🧠 <strong>Why:</strong> G21 is inside the training range. <strong>G22 is outside on aspect ratio</strong>: about 4.45, below the smallest
+training value of about 4.79 (a short, stubby wing). Not far out, so I'd still give a number, <strong>with a flag</strong>:
+"outside the range on AR, treat the ± as optimistic". The linear + helper model follows the physical shape
+AR/(AR+2) there, which is the safest kind of model to extrapolate a little. Both angles (4° and 8°) sit <strong>between</strong>
+training angles (0, 3, 6, 9). The ± comes from errors on geometries the model never saw.</p>
+<p>➡️ <strong>Next:</strong> the wrap-up, then (after the mock) the answer key.</p>
+<h4>S7 · 55–60 min · Wrap-up</h4>
+<p>⚡ <strong>Say this (60 seconds):</strong> "The data is 22 wing surface meshes in NumPy files and 84 runs. Three things needed care:
+the <strong>triangle numbers start at 1</strong>, the pressure is <strong>absolute, in pascals</strong>, which I turned into Cp with each run's
+p∞ and q∞, and <strong>one run stores pressure per triangle</strong> instead of per point. All meshes passed QA: no broken edges,
+open at root and tip, normals out, metres. Rebuilding lift from the pressures matched the table on every run, which
+proves the reading. Shape features plus a helper for the aspect-ratio effect in a linear model gave a cross-validated
+error of about 0.01. One new geometry is inside the training range; the other is a little below it on aspect ratio,
+so I flag that one. Both are at angles between the training angles. Predictions about ± 0.02, with the flag on G22. Next I'd predict the whole Cp field point-wise, as I did in exercise 02,
+and wrap the model in an API with the same reading code."</p>
+<h4>Self-check against the answer key (only now)</h4>
+<p><strong>What the key shows:</strong> all four predictions land inside the ± 0.02 band, including the flagged G22 (the physics-shaped model extrapolated
+well a little beyond the range, as exercise 03 also showed). All four
+errors are <strong>positive</strong> (about +0.01): a small, consistent bias. With more time I'd look at the out-of-fold errors by
+AR and angle for a pattern, the way exercise 04 found its arch.</p>
+<h4>Your scorecard (be honest; this is what the interviewers assess)</h4>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Area</th>
+<th>What "good" looked like here</th>
+<th>Me (1–5)</th>
+<th>Note to self</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Problem solving</strong></td>
+<td>Spotted 1-based numbering, Pa vs Cp, and the per-triangle run <strong>before</strong> they caused damage</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Communication &amp; structure</strong></td>
+<td>Talked continuously; clear plan; numbered steps; said what each check proved</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Technical breadth</strong></td>
+<td>Mesh QA, point vs cell data, a physics check, grouped validation, an error bar, an API mention</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Judgement</strong></td>
+<td>Validated by geometry; baseline first; range check; honest ±; didn't over-engineer</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Adaptability</strong></td>
+<td>Handled a format you'd never seen without panic; changed plan when something surprised you</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Time</strong></td>
+<td>A full answer by minute 55</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The three things to practise again before the real interview:</strong>
+1.
+2.
+3.</p></details>
+<h1 id='e08-exercise-08-quick-fire-questions-30-spoken-8-code'>Exercise 08 · Quick-fire questions (30 spoken + 8 code)</h1>
+<p class='lead'>&quot;Thirty short questions the interviewers could ask between coding steps (10 on meshes, 10 on ML, 10 on MLOps and FastAPI), plus eight small coding tasks with automatic checks. The model answers are at the bottom.&quot;</p>
+<h2 id='e08-how-to-use-these-questions'>How to use these questions</h2>
+<p><strong>Tip:</strong> do one block of 10 per sitting, timed. Questions you hesitate on are the ones to repeat the next day.</p>
+<h2 id='e08-how-to-answer-a-quick-fire'>How to answer a quick-fire</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>What</th>
+<th>Example ("Why GroupKFold?")</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. One-line answer</strong></td>
+<td>The point, first</td>
+<td>"Because the same wing appears at several angles."</td>
+</tr>
+<tr>
+<td><strong>2. Why it matters</strong></td>
+<td>One sentence of reasoning</td>
+<td>"Random folds would grade the model on wings it has seen, so scores look too good."</td>
+</tr>
+<tr>
+<td><strong>3. Proof from my work</strong></td>
+<td>Something you actually did</td>
+<td>"In my wing notebooks I group by wing_id, so validation matches 'a new design'."</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Keep it to about 20–30 seconds</strong>, then stop and let them ask more. If you don't know: say what you'd check and how.</p>
+<h2 id='e08-meshes'>Meshes</h2><details><summary>Q1. What's the difference between a surface mesh and a volume mesh, and which comes out of a wing CFD run?</summary><p>A surface mesh covers the <strong>skin</strong> with 2D cells (triangles, quads); a volume mesh fills the <strong>air</strong> with 3D cells (tetrahedra, hexahedra, wedges, pyramids). The solver runs on the volume; for most ML on wing loads you extract the <strong>wall surface</strong> (the faces bordering the hole where the wing is), because that's where lift and pressure live and it's 100× smaller.</p></details><details><summary>Q2. Point data vs cell data: how do you tell which you have, and how do you convert?</summary><p>Compare the array length with the number of points and the number of cells. <strong>Point → cell</strong>: average the cell's corners. <strong>Cell → point</strong>: average the cells touching the point, ideally weighted by area (surface) or volume. Forces are summed per cell, so cell values are natural for integration; point values for plotting and point-wise models.</p></details><details><summary>Q3. Structured vs unstructured mesh?</summary><p>Structured: points in rows and columns, neighbours follow from (i, j); the field is like an <strong>image</strong>. Unstructured: connections stored per cell, any shape fits, neighbours vary. Watch out: a VTK <code>UNSTRUCTURED_GRID</code> can still hold a structured mesh, so test the connectivity (4 quads around every inside point, a clean rows × columns layout).</p></details><details><summary>Q4. What does the Euler number tell you on a half wing?</summary><p>V − E + F = 2 − (number of openings) for one connected skin. Half wing open at root and tip → <strong>0</strong>; tip capped → <strong>1</strong>. Anything else means a problem: an unwelded seam (one sheet instead of a tube), duplicate cells, or extra pieces.</p></details><details><summary>Q5. How do you check that the normals point outwards?</summary><p>For a closed (or symmetry-cut) surface, the enclosed volume Σ z_centre × A_z must be <strong>positive</strong>. On an open wing, check each face points away from the middle of its own slice, or that the top faces point up. The real proof is the <strong>lift check</strong>: inward normals flip the sign of lift.</p></details><details><summary>Q6. What is a non-manifold edge and why does it matter?</summary><p>An edge shared by <strong>3 or more</strong> faces. A surface edge should be shared by 2 (inside) or 1 (border). It means overlapping or duplicate cells, or bodies glued wrongly; normals, areas, forces and graph neighbours all become ambiguous. Find them by counting edge uses.</p></details><details><summary>Q7. How do you get lift from a surface pressure field?</summary><p>For each cell: force = −Cp × area vector (area vector = outward normal × area). Add them up, take the component along (−sin α, 0, cos α), and divide by the reference (planform) area. It's my standard <strong>validation</strong>: matching the solver's CL checks normals, areas, units, angle handling and repairs in one number.</p></details><details><summary>Q8. Every wing has a different number of points. How do you build a training set?</summary><p>Three options: <strong>point-wise</strong> rows (where the point is + shape + angle → Cp), which works on any mesh; <strong>resample</strong> every wing onto a common grid and use PCA, measuring the round-trip loss; or a model that reads meshes directly (graph networks, point clouds, neural operators). Weight points by area so crowded spots don't dominate.</p></details><details><summary>Q9. How do you find the wing in a volume mesh?</summary><p>Count faces: shared by 2 cells = interior, by 1 = boundary. Then sort the boundary faces: flat symmetry/side planes, the far field (far away), inlet/outlet, and <strong>the rest is the wall</strong>. Real files usually carry boundary names or tags: read those first.</p></details><details><summary>Q10. What can go wrong with STL files specifically?</summary><p>STL stores <strong>each triangle separately</strong> (a 'soup'), so points aren't shared: <strong>weld</strong> first, or edges and Euler are meaningless. No units (millimetres vs metres), stored normals may disagree with the corner order, and there's no field data at all.</p></details>
+<h2 id='e08-machine-learning'>Machine learning</h2><details><summary>Q11. Why GroupKFold instead of KFold for this data?</summary><p>The same wing appears at several angles. Random folds put the same wing in train and validation, so the model is graded on wings it has already seen: optimistic scores. <strong>Group by wing</strong> so validation matches the real question: a new design.</p></details><details><summary>Q12. Your test R² is 0.99 but the engineers say the model is useless. What could be going on?</summary><p>R² rewards getting the big variation (mostly the angle) right; engineers care about <strong>integrated quantities</strong> (CL) and the <strong>hard regions</strong> (the nose). Also check for leakage (random split), a metric weighted by crowded points, or a test set that's easier than real use. Ask them which number they make decisions with, and score that.</p></details><details><summary>Q13. GBM or a linear model with physics features: how do you choose?</summary><p>Validate both <strong>by group</strong> and choose by the metric that matters. With little data, a linear model with the right physics feature often wins and <strong>extrapolates sensibly</strong>; trees go flat outside the training range. With lots of data and complex effects, boosted trees or neural nets win inside the range.</p></details><details><summary>Q14. What is PCA (POD) doing in field prediction?</summary><p>Every field ≈ the average field + a few typical shapes × weights. The model predicts <strong>a handful of weights</strong> instead of thousands of values, which is easy to learn from small data and gives smooth fields. It needs all fields on the <strong>same grid</strong>.</p></details><details><summary>Q15. How do you give an uncertainty estimate?</summary><p>Simple and honest: a <strong>conformal</strong> interval from out-of-fold errors (90th percentile → ± q), checked for coverage on held-out data. Alternatives: Gaussian processes (spread grows away from data), ensembles (disagreement). Always <strong>check coverage</strong>, and say the promise doesn't hold outside the training range.</p></details><details><summary>Q16. A new design is outside the training range. What do you do?</summary><p>Detect it (range checks or a distance score), still return a prediction <strong>with a flag</strong> and the reason, prefer a model that extrapolates sensibly, and recommend a simulation for that design, which then joins the training set.</p></details><details><summary>Q17. What is data leakage? Give an example from this domain.</summary><p>Information in training that won't exist at prediction time. Examples: the same wing in train and test; computing features (scalers, PCA, target-derived features) on all data before splitting; using the solver's CL to build an input for predicting CL.</p></details><details><summary>Q18. Which metric would you use for a predicted pressure field?</summary><p>An <strong>area-weighted</strong> RMSE (mesh-independent), plus the <strong>integrated quantities</strong> (CL, maybe moment), plus a look at <strong>where</strong> the errors are (maps by region, e.g. the nose). Plain point RMSE depends on how the mesher placed the points.</p></details><details><summary>Q19. When would you use a graph neural network or a neural operator?</summary><p>When there's lots of data (hundreds to thousands of simulations), meshes vary, and you want whole fields on arbitrary geometry. They learn shape effects you'd struggle to hand-engineer. With tens of cases, hand-made features + simple models are the better start.</p></details><details><summary>Q20. You have 30 simulations and budget for 10 more. How do you choose them?</summary><p>Active learning: run where the model is <strong>most uncertain</strong> (GP spread, ensemble disagreement) or where the design space is <strong>emptiest</strong>, weighted by what the engineers care about. Re-fit after each batch. Space-filling designs (Latin hypercube) are a good start.</p></details>
+<h2 id='e08-mlops-and-fastapi'>MLOps and FastAPI</h2><details><summary>Q21. What is training-serving skew and how do you avoid it?</summary><p>Features computed differently in training and in production (a different weld tolerance, a forgotten unit fix). The model gets inputs it never saw and answers confidently wrong. Fix: <strong>one shared module</strong> for reading, checks and features, used by both, with tests.</p></details><details><summary>Q22. How would you serve a model whose input is a mesh file?</summary><p>FastAPI endpoint with <code>UploadFile</code> + validated form fields; run the shared reading/check/feature code; range check; return prediction, warnings, flags and model version. Big meshes: return a job id and process in a background worker.</p></details><details><summary>Q23. What goes in a model card, and how do you version models?</summary><p>Version, training data snapshot, features and their order, target, validation method and score, training ranges, known limits. Store model + card together (a registry such as MLflow, or object storage by version); put the version in every response and log line.</p></details><details><summary>Q24. 422 vs 500?</summary><p><strong>422</strong>: the input is wrong (bad angle, not a mesh), the client's problem, with a clear message. <strong>500</strong>: my code failed. A bad input should never cause a 500; odd-but-usable input gets a 200 with warnings.</p></details><details><summary>Q25. How do you test an ML API?</summary><p>Unit tests for the shared module (known mesh → known features and lift), API tests with <code>TestClient</code> for the good path and every failure (bad file, bad angle, huge file), a regression test that a reference input still gives the same prediction, and a load test.</p></details><details><summary>Q26. How do you monitor a model in production?</summary><p>Log per request: id, version, latency, prediction, warnings, out-of-range flags. Watch input drift (feature distributions, flag rate) and, when simulation results arrive later, the actual error. Alert on thresholds; retrain when drift or error grows.</p></details><details><summary>Q27. Someone uploads a 10-million-cell mesh. Design for that.</summary><p>Size limits and streaming upload to object storage; return <strong>202 + job id</strong>; a worker processes it in chunks (vectorised, float32 storage, float64 sums), writes results to storage; the client polls <code>/jobs/{id}</code>. Scale workers horizontally; GPUs if the model needs them.</p></details><details><summary>Q28. How do you make training reproducible?</summary><p>Version the code (git), the data (snapshot or hashes), and the environment (pinned requirements / Docker image); fix random seeds; log parameters and metrics (MLflow or similar); save the model with its card. Anyone can rebuild the same model from a commit and a data version.</p></details><details><summary>Q29. Why Docker, and what goes into the image?</summary><p>So it runs the same everywhere. The image holds a slim Python base, pinned requirements, the app and shared module, and either the model file or code to fetch it by version; the command starts uvicorn. Health check for the orchestrator.</p></details><details><summary>Q30. New simulations arrive every week. What's your retraining strategy?</summary><p>A pipeline: validate new data with the same QA, add it to the versioned dataset, retrain, evaluate on a <strong>fixed benchmark</strong> plus the new data, compare with the current model, and promote only if better (canary first). Keep the old version for rollback.</p></details>
+<h2 id='e08-code-quick-fires-task-then-a-solution'>Code quick-fires (task, then a solution)</h2><p><strong>C1 · Edge use counts.</strong> Write <code>edge_use_counts(T)</code> returning a dict {uses: number of edges}, e.g. {1: 4, 2: 1}.</p><details><summary>Solution</summary><pre><code># Say: &quot;Edge use counts: here&#x27;s my version.&quot;
+def edge_use_counts(T):
+    edge_lst = []
+    for tri in T:
+        a, b, c = tri
+        for first, second in [(a, b), (b, c), (c, a)]:
+            edge_lst.append((min(first, second), max(first, second)))
+    counts = pd.Series(edge_lst).value_counts()
+    return counts.value_counts().sort_index().to_dict()</code></pre></details><p><strong>C2 · Euler number.</strong> Write <code>euler(n_points, T)</code> = V − E + F.</p><details><summary>Solution</summary><pre><code># Say: &quot;Euler number: here&#x27;s my version.&quot;
+def euler(n_points, T):
+    edges = set()
+    for tri in T:
+        a, b, c = tri
+        for first, second in [(a, b), (b, c), (c, a)]:
+            edges.add((min(first, second), max(first, second)))
+    return n_points - len(edges) + len(T)</code></pre></details><p><strong>C3 · Area vectors.</strong> Write <code>area_vectors(P, T)</code> returning one vector per triangle (direction = normal, length = area).</p><details><summary>Solution</summary><pre><code># Say: &quot;Area vectors: here&#x27;s my version.&quot;
+def area_vectors(P, T):
+    return 0.5 * np.cross(P[T[:, 1]] - P[T[:, 0]], P[T[:, 2]] - P[T[:, 0]])</code></pre></details><p><strong>C4 · Point ↔ cell data.</strong> Write <code>point_to_cell(T, values)</code> and <code>cell_to_point(T, values, n_points)</code> (plain average of the touching cells).</p><details><summary>Solution</summary><pre><code># Say: &quot;Point ↔ cell data: here&#x27;s my version.&quot;
+def point_to_cell(T, values):
+    return values[T].mean(axis=1)
+
+def cell_to_point(T, values, n_points):
+    total = np.zeros(n_points)
+    count = np.zeros(n_points)
+    for t in range(len(T)):
+        for point_number in T[t]:
+            total[point_number] += values[t]
+            count[point_number] += 1
+    return total / count</code></pre></details><p><strong>C5 · Lift coefficient.</strong> Write <code>lift_coefficient(P, T, cp_points, alpha_deg)</code>; the check uses a real 2D-C wing (U00 at 6°).</p><details><summary>Solution</summary><pre><code># Say: &quot;Lift coefficient: here&#x27;s my version.&quot;
+def lift_coefficient(P, T, cp_points, alpha_deg):
+    av = area_vectors(P, T)
+    force = -(cp_points[T].mean(axis=1)[:, None] * av).sum(axis=0)
+    s_ref = 0.5 * np.abs(av[:, 2]).sum()
+    a = np.deg2rad(alpha_deg)
+    return np.dot(force, np.array([-np.sin(a), 0.0, np.cos(a)])) / s_ref</code></pre></details><p><strong>C6 · Weld a triangle soup.</strong> Write <code>weld(tri_xyz)</code> turning an (n, 3, 3) soup into shared points P and triangles T.</p><details><summary>Solution</summary><pre><code># Say: &quot;Weld a triangle soup: here&#x27;s my version.&quot;
+def weld(tri_xyz, decimals=9):
+    flat = tri_xyz.reshape(-1, 3)
+    P, new_number = np.unique(np.round(flat, decimals), axis=0, return_inverse=True)
+    return P, new_number.reshape(-1, 3)</code></pre></details><p><strong>C7 · Validation by group.</strong> Write <code>grouped_cv_rmse(df, features, target, group)</code> with GroupKFold(5) and LinearRegression.</p><details><summary>Solution</summary><pre><code># Say: &quot;Validation by group: here&#x27;s my version.&quot;
+from sklearn.model_selection import GroupKFold
+from sklearn.linear_model import LinearRegression
+
+def grouped_cv_rmse(df, features, target, group):
+    predictions = np.zeros(len(df))
+    for fit_idx, val_idx in GroupKFold(n_splits=5).split(df, groups=df[group]):
+        model = LinearRegression().fit(df.iloc[fit_idx][features], df.iloc[fit_idx][target])
+        predictions[val_idx] = model.predict(df.iloc[val_idx][features])
+    return float(np.sqrt(np.mean((predictions - df[target].values) ** 2)))</code></pre></details><p><strong>C8 · A tiny FastAPI endpoint.</strong> Write <code>app_demo</code> with <code>POST /double</code> taking a JSON body <code>{"alpha_deg": float}</code> limited to −5..15 and returning <code>{"twice": 2 × alpha}</code>.</p><details><summary>Solution</summary><pre><code># Say: &quot;A tiny FastAPI endpoint: here&#x27;s my version.&quot;
+from fastapi import FastAPI
+from pydantic import BaseModel, Field
+
+class AngleIn(BaseModel):
+    alpha_deg: float = Field(..., ge=-5, le=15)
+
+app_demo = FastAPI()
+
+@app_demo.post(&quot;/double&quot;)
+def double(body: AngleIn):
+    return {&quot;twice&quot;: 2 * body.alpha_deg}</code></pre></details>
+<p><strong>Practise plan:</strong> one block of 10 questions per day, timed, out loud. Mark each one ✅ (smooth), 🟡 (hesitant)
+or ❌ (stuck), and repeat the 🟡 and ❌ ones the next day. The code quick-fires should each take under 5 minutes.</p></main></div><script>
+const links = Array.from(document.querySelectorAll('aside a'));
+const box = document.getElementById('filter');
+box.addEventListener('input', () => {
+  const t = box.value.trim().toLowerCase();
+  links.forEach(a => { a.style.display = (!t || a.textContent.toLowerCase().includes(t)) ? '' : 'none'; });
+});
+document.getElementById('menu').addEventListener('click', () => {
+  document.querySelector('aside').classList.toggle('open');
+});
+links.forEach(a => a.addEventListener('click', () => document.querySelector('aside').classList.remove('open')));
+</script><a href="/" style="position:fixed;right:12px;bottom:12px;z-index:9;padding:6px 12px;border-radius:999px;background:#1f6fd0;color:#fff;font:14px system-ui,sans-serif;text-decoration:none;box-shadow:0 1px 4px rgba(0,0,0,.3)">Home</a></body></html>

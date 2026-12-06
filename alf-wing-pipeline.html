@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta name="robots" content="noindex, nofollow"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wing surrogate on the ALF pattern: MLOps and FastAPI end to end</title><style>
+:root { --bg:#ffffff; --fg:#1d2733; --muted:#5b6876; --line:#d9e0e7; --card:#f6f8fa; --accent:#1f6fd0;
+        --mark:#fff2b3; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg:#12171d; --fg:#e6ebf0; --muted:#9aa7b4; --line:#2b3540; --card:#1a2129; --accent:#6aa9f0;
+          --mark:#5a4a00; }
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 16px; }
+body { margin:0; background:var(--bg); color:var(--fg);
+       font:16px/1.62 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.layout { display: grid; grid-template-columns: 290px minmax(0, 1fr); max-width: 1280px; margin: 0 auto; }
+aside { position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto; padding: 18px 14px 40px 18px;
+        border-right: 1px solid var(--line); font-size: 0.9rem; }
+aside input { width: 100%; padding: 7px 9px; border: 1px solid var(--line); border-radius: 6px;
+              background: var(--card); color: var(--fg); font: inherit; margin-bottom: 10px; }
+aside a { display: block; color: var(--fg); text-decoration: none; padding: 2px 0; }
+aside a.h1 { font-weight: 650; margin-top: 10px; }
+aside a.h2 { color: var(--muted); padding-left: 12px; }
+aside a:hover { color: var(--accent); }
+main { padding: 26px 34px 90px; min-width: 0; overflow-wrap: break-word; }
+h1 { font-size: 1.65rem; margin: 46px 0 10px; padding-top: 18px; border-top: 2px solid var(--line); line-height: 1.25; }
+main > h1:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+h2 { font-size: 1.22rem; margin: 32px 0 8px; }
+h3 { font-size: 1.04rem; margin: 22px 0 6px; }
+p, li { max-width: 78ch; }
+a { color: var(--accent); }
+.tw { overflow-x: auto; margin: 10px 0; }
+table { border-collapse: collapse; font-size: 0.93rem; }
+th, td { border: 1px solid var(--line); padding: 5px 10px; text-align: left; vertical-align: top; }
+th { background: var(--card); }
+code { overflow-wrap: break-word; background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; font-size: 0.9em; }
+pre { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 11px 13px;
+      overflow-x: auto; font-size: 0.86rem; line-height: 1.5; }
+pre code { border: 0; padding: 0; background: none; font-size: inherit; }
+blockquote { margin: 10px 0; padding: 2px 14px; border-left: 3px solid var(--line); color: var(--muted); }
+mark { background: var(--mark); color: inherit; }
+.menu { display: none; }
+@media (max-width: 900px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .tw table { min-width: 620px; }
+  aside { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line); display: none; }
+  aside.open { display: block; }
+  .menu { display: block; margin: 12px 16px 0; padding: 7px 12px; border: 1px solid var(--line); border-radius: 6px;
+          background: var(--card); color: var(--fg); font: inherit; }
+  main { padding: 16px 16px 70px; }
+}
+@media print { aside, .menu { display: none; } .layout { display: block; } pre { white-space: pre-wrap; } }
+
+main img { display:block; max-width:100%; height:auto; margin:12px 0; border:1px solid var(--line); border-radius:8px;
+           background:#ffffff; padding:6px; }
+details { border:1px solid var(--line); border-radius:8px; padding:6px 12px; margin:8px 0; background:var(--card); }
+details > summary { cursor:pointer; font-weight:600; }
+details[open] > summary { margin-bottom:6px; }
+.lead { color:var(--muted); font-style:italic; }
+.tag { display:inline-block; font-size:0.78rem; padding:1px 8px; border-radius:999px; border:1px solid var(--line);
+       color:var(--muted); margin-left:6px; vertical-align:middle; }
+.say { border-left:3px solid var(--accent); padding:4px 12px; margin:8px 0; }
+.say .from { color:var(--muted); font-size:0.85rem; }
+</style></head>
+<body><button class="menu" id="menu">Contents</button>
+<div class="layout"><aside><input id="filter" type="search" placeholder="Filter the contents…" aria-label="Filter the contents">
+<a class='h1' href='#wing-surrogate-on-the-alf-pattern-mlops-and-fastapi-end-to-end'>Wing surrogate on the ALF pattern: MLOps and FastAPI, end to end</a><a class='h2' href='#1-what-this-is-in-one-minute'>1. What this is, in one minute</a><a class='h2' href='#2-the-picture'>2. The picture</a><a class='h2' href='#3-what-is-enhanced-compared-with-the-earlier-alf-example'>3. What is enhanced compared with the earlier ALF example</a><a class='h2' href='#4-the-six-week-story-what-the-tests-replay'>4. The six-week story (what the tests replay)</a><a class='h2' href='#5-mlops'>5. MLOps</a><a class='h2' href='#6-fastapi'>6. FastAPI</a><a class='h2' href='#7-kubernetes-and-saga'>7. Kubernetes and SAGA</a><a class='h2' href='#8-the-assistant-and-its-mcp-server'>8. The assistant and its MCP server</a><a class='h2' href='#9-follow-ups-only-someone-who-built-it-can-answer'>9. Follow-ups only someone who built it can answer</a><a class='h2' href='#10-numbers-from-the-example-you-may-quote'>10. Numbers from the example you may quote</a><a class='h2' href='#11-run-it-then-rehearse'>11. Run it, then rehearse</a><a class='h2' href='#12-where-each-sentence-lives-in-the-code'>12. Where each sentence lives in the code</a></aside><main><h1 id='wing-surrogate-on-the-alf-pattern-mlops-and-fastapi-end-to-end'>Wing surrogate on the ALF pattern: MLOps and FastAPI, end to end</h1>
+<p><em>The full project (code, data, tests, Kubernetes files) is here: <a href="downloads/px_alf_wing_pipeline.zip">px_alf_wing_pipeline.zip</a> (2.6 MB). Unzip it, then <code>pip install -r requirements.txt</code> and <code>pytest</code>.</em></p>
+<h2 id='1-what-this-is-in-one-minute'>1. What this is, in one minute</h2>
+<p><strong>The big picture:</strong> one runnable project that takes the architecture you work with on ALF and applies it to the
+interview's subject, a <strong>wing surrogate built from mesh data</strong>. It answers the four questions that come up in an ML
+engineering interview with code you can open:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Question you will hear</th>
+<th>The part of the project that answers it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>"How do you take a model to production and keep it there?"</em></td>
+<td>the <strong>batch cycle</strong>: contract, slow loop, drift, decide, train, gate, promote</td>
+</tr>
+<tr>
+<td><em>"How would you serve it? Design the API."</em></td>
+<td>the <strong>FastAPI service</strong>: predict (online) and studies (202 + durable run)</td>
+</tr>
+<tr>
+<td><em>"How is it deployed? What if a pod dies mid-run?"</em></td>
+<td>the <strong>SAGA backend</strong> and the <strong>Kubernetes</strong> manifests for DEV, QA, PROD</td>
+</tr>
+<tr>
+<td><em>"How does an AI assistant fit in, safely?"</em></td>
+<td>the <strong>agent tools</strong> behind an <strong>MCP server</strong>, with a bounded loop</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Be clear about what it is.</strong> A teaching example on synthetic wing data, modelled on the <em>pattern</em> of ALF. It is
+not ALF's code and says nothing about how ALF is implemented. The model answers below are phrased as <strong>how you
+engineer such a system</strong>. Where a sentence is about ALF itself, it carries a label:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Label</th>
+<th>Meaning</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>C</strong></td>
+<td>confirmed in your own document <em>ALF Multimodal Attention ML Pipeline — Interview Draft</em></td>
+<td>say it plainly (whether you may share it is your call)</td>
+</tr>
+<tr>
+<td><strong>P</strong></td>
+<td>public: in a published source (Bentley user story, the WDSA/CCWI 2024 papers)</td>
+<td>say it; the number is checkable</td>
+</tr>
+<tr>
+<td><strong>D</strong></td>
+<td>a design choice or still <code>[CONFIRM]</code> in your document</td>
+<td>say <em>"the option I would choose is…"</em></td>
+</tr>
+<tr>
+<td><strong>Y</strong></td>
+<td>only you know</td>
+<td>fill in before the interview</td>
+</tr>
+</tbody>
+</table></div>
+<p>The confirmed facts this guide uses: <strong>C1</strong> ALF is a 24/7 commercial cloud application deployed with Kubernetes on
+Microsoft Azure · <strong>C2</strong> its backend uses SAGA with orchestrator and worker concepts · <strong>C3</strong> separate DEV, QA and
+PRODUCTION sites · <strong>C4</strong> configurable near-real-time analytical intervals of 1, 3, 6, 12 or 24 hours · <strong>C5</strong> an MCP
+server as the authorised boundary between frontier models and ALF's existing execution harness · <strong>C6</strong> LangGraph and
+loop-engineering work on the agentic extension is ongoing.</p>
+<h2 id='2-the-picture'>2. The picture</h2>
+<p><img alt="Architecture" src="img/alf/architecture.png" /></p>
+<p><strong>How the pieces fit, in five sentences.</strong></p>
+<ol>
+<li>Every week a <strong>batch of simulations</strong> arrives: wing meshes plus the solver's results.</li>
+<li>The <strong>batch cycle</strong> checks them, scores the current champion against them (the slow loop), watches for drift,
+   trains a candidate and puts it through a <strong>gate</strong>; only a pass moves the <strong>champion</strong> pointer.</li>
+<li>The <strong>FastAPI service</strong> loads the champion once and answers engineers: one wing now (<code>/v1/predict</code>), or a whole
+   study later (<code>/v1/studies</code>, 202 + run id).</li>
+<li>The <strong>SAGA backend</strong> (durable store, orchestrator, workers) executes studies: evaluate every design, rank them,
+   and send the best in-range designs <strong>and every out-of-range design</strong> to the real solver.</li>
+<li>The solver's results come back as the <strong>next batch</strong>, which closes the loop. Underneath it all is <strong>one shared
+   library</strong>, <code>wingcore</code>, so no two parts can compute features differently.</li>
+</ol>
+<h2 id='3-what-is-enhanced-compared-with-the-earlier-alf-example'>3. What is enhanced compared with the earlier ALF example</h2>
+<p>The earlier example (<code>alf_end_to_end</code>, a water-leak system) taught the pattern. This version keeps the pattern and
+moves it to geometry, closer to PhysicsX's work:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Earlier example (water network)</th>
+<th>This version (wing surrogate)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data contract</td>
+<td>sensor readings: duplicates, gaps, coverage</td>
+<td><strong>meshes</strong>: STL soup welded, broken edges refused, millimetres converted, inward normals flipped; <strong>solver results</strong>: non-converged runs and large residuals set aside</td>
+</tr>
+<tr>
+<td>What must never be learned</td>
+<td>a running leak</td>
+<td><strong>non-converged simulations</strong> (they look like plausible stall) and <strong>a batch with a post-processing bug</strong></td>
+</tr>
+<tr>
+<td>Operational change</td>
+<td>all sensors move together</td>
+<td><strong>systematic shift</strong>: the champion misses every design in a batch in the same direction, by 3× its usual error → batch <strong>held for review</strong></td>
+</tr>
+<tr>
+<td>Gate</td>
+<td>accuracy, false alarms, injected leak</td>
+<td><strong>newest batch</strong> (out-of-fold vs champion), <strong>fixed benchmark</strong>, <strong>physics</strong> (lift slope 0.04–0.12 per degree), <strong>out-of-range flag</strong> works</td>
+</tr>
+<tr>
+<td>Drift</td>
+<td>PSI on pressures</td>
+<td><strong>mean shift in training spreads</strong> + share outside the range; PSI reported but not alarmed (too noisy with 8 wings)</td>
+</tr>
+<tr>
+<td>Serving</td>
+<td>thin API over batch results</td>
+<td><strong>online predict</strong> with ± interval and out-of-range flag, <strong>plus</strong> a durable study endpoint</td>
+</tr>
+<tr>
+<td>Long job</td>
+<td>localising a leak</td>
+<td>a <strong>design study</strong>: evaluate, rank, send to the solver (active learning: the uncertain designs are simulated)</td>
+</tr>
+<tr>
+<td>Agent</td>
+<td>investigation tools</td>
+<td>the same boundary over <strong>design tools</strong>: check a mesh, prepare a study (starts nothing), submit, read status</td>
+</tr>
+<tr>
+<td>Deployment proof</td>
+<td>manifests parse</td>
+<td>manifests <strong>validated against the Kubernetes 1.31 schema</strong>, three overlays rendered and compared in a test, a real HTTP run with separate processes</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id='4-the-six-week-story-what-the-tests-replay'>4. The six-week story (what the tests replay)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Week</th>
+<th>What arrives</th>
+<th>What the pipeline does</th>
+<th>Numbers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B01</td>
+<td>16 normal wings</td>
+<td>no champion yet: candidate must beat absolute limits</td>
+<td>benchmark MAE 0.0074 (limit 0.03) → <strong>promoted</strong></td>
+</tr>
+<tr>
+<td>B02</td>
+<td>8 normal wings</td>
+<td>slow loop "good"; candidate vs champion</td>
+<td>0.0107 vs 0.0110 on the new wings → <strong>promoted</strong></td>
+</tr>
+<tr>
+<td>B03</td>
+<td>8 wings with problems</td>
+<td>6 non-converged runs set aside, 1 broken mesh rejected (36 edges shared by 3+ triangles), 1 millimetre wing converted</td>
+<td>29 of 40 cases kept → <strong>promoted</strong></td>
+</tr>
+<tr>
+<td>B04</td>
+<td>8 <strong>longer</strong> wings (AR 10–16)</td>
+<td><strong>drift alarm</strong>: mean shift 3.1 spreads, 100 % outside the range… but the error is still "good" (0.0126)</td>
+<td><strong>promoted</strong>: the model now covers longer wings</td>
+</tr>
+<tr>
+<td>B05</td>
+<td>8 wings, solver post-processing bug (+0.05 on every CL)</td>
+<td>champion misses all 40 cases in one direction (median −0.056, 100 % same sign)</td>
+<td><strong>held for review</strong>, not trained on</td>
+</tr>
+<tr>
+<td>B06</td>
+<td>B05 re-run correctly</td>
+<td>back to normal</td>
+<td>0.0102 vs 0.0103 → <strong>promoted</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The two "what if we skipped the safeguard" tests:</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Safeguard skipped</th>
+<th>What the candidate looks like</th>
+<th>Gate decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>keep the 6 non-converged runs of B03</td>
+<td>benchmark MAE <strong>0.0161</strong> vs champion 0.0069</td>
+<td><strong>rejected</strong> (benchmark check)</td>
+</tr>
+<tr>
+<td>train on B05 anyway</td>
+<td>better on B05 itself (0.041 vs 0.053) but benchmark <strong>0.0118</strong> vs 0.0073</td>
+<td><strong>rejected</strong>: accurate on the batch that taught it, wrong everywhere else</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Say:</strong> <em>"The same pipeline that learns from good simulations refuses to learn from bad ones, and every refusal has a
+written reason. The gate checks on data neither model trained on, because a model trained on a bad batch looks
+accurate on that batch."</em></p>
+<hr />
+<h2 id='5-mlops'>5. MLOps</h2>
+<p><strong>One breath (10 seconds):</strong></p>
+<blockquote>
+<p><em>"For me it's a loop that runs every time new simulations arrive: check the data, score the current model against
+them, watch for drift, train a candidate, put it through a gate, and promote it only if it passes. Everything is
+versioned, and running the same batch twice changes nothing."</em></p>
+</blockquote>
+<p><strong>Sixty seconds:</strong></p>
+<blockquote>
+<p><em>"Let me use a wing surrogate. Every week a batch of simulations arrives. </em><em>First</em><em>, a data contract: the mesh is
+welded and checked, millimetres are converted, a broken mesh is refused, and a run that didn't converge is set aside
+with the reason on record. </em><em>Second</em><em>, I score the current champion on the new designs. That's the slow loop: the
+real error, because the solver is the ground truth. </em><em>Third</em><em>, drift: how far the new designs are from what the
+champion was trained on. </em><em>Fourth</em><em>, if the champion misses every design in the batch in the same direction, I hold
+the batch: that pattern points at the simulations, not the designs. </em><em>Fifth</em><em>, a candidate trains on every accepted
+batch and goes through a gate with four checks. </em><em>Sixth</em><em>, a pass saves an immutable version and moves the champion
+pointer; rollback moves it back. Shall I go deeper on any of those?"</em></p>
+</blockquote>
+<p><strong>Go deeper (30 seconds each):</strong></p>
+<ul>
+<li><strong>"Why a fixed benchmark in the gate?"</strong> <em>"Because accuracy on the newest batch can't catch a bad batch: the
+  candidate learned from it, so it agrees with it. In my example, training on the batch with a post-processing bug
+  made the candidate better on that batch, 0.041 against 0.053, and much worse on the benchmark, 0.0118 against
+  0.0073. The benchmark is never trained on, so it can't be fooled that way."</em></li>
+<li><strong>"Drift alarm, but you promoted anyway?"</strong> <em>"Yes, on purpose. When longer wings arrived, the batch average moved
+  three training spreads and every wing was outside the old range. But the champion's real error stayed good,
+  because the helper feature carries the physics, AR over AR plus two. Drift says something moved; the error says
+  whether it matters. I alert on the error and investigate on drift."</em></li>
+<li><strong>"Why not PSI?"</strong> <em>"I compute it, but with eight wings per batch it jumps around even when nothing changed, so I
+  alarm on the shift of the batch average in training spreads instead. PSI is the right tool when you have hundreds
+  of samples per window."</em></li>
+<li><strong>"What makes it safe to re-run?"</strong> <em>"Each batch writes one lineage record. If the record exists, the cycle returns
+  it and changes nothing; a version that exists is never rewritten; promoting the champion again is a no-op. The
+  scheduler can fire twice and nothing moves backwards."</em></li>
+<li><strong>"What's in the lineage record?"</strong> <em>"What came in, what was set aside and why, the champion before and after,
+  the gate checks with their numbers, the code version and every threshold. If someone asks in March why a model was
+  promoted in January, the record answers."</em></li>
+</ul>
+<p><strong>ALF version (say the C lines plainly, adapt the D lines):</strong></p>
+<blockquote>
+<p><strong>C</strong> <em>"ALF is a 24/7 commercial cloud application, so MLOps for us is three layers working together.</em> <strong>D</strong> <em>The
+decision pipeline: validate and align the telemetry, produce expected behaviour with the approved models, apply the
+decision rules.</em> <strong>C</strong> <em>The application workflow: a SAGA backend with an orchestrator and workers.</em> <strong>C</strong> <em>The
+runtime: Kubernetes on Microsoft Azure, with separate DEV, QA and PRODUCTION sites, and analyses scheduled at a
+cadence configured per deployment, from one to twenty-four hours.</em> <strong>P</strong> <em>The hydraulic model is recalibrated
+daily.</em> <strong>D</strong> <em>What moves through the sites is the whole decision artifact, not just weights, and a retrained model
+is a challenger that has to pass the same gate."</em></p>
+</blockquote>
+<p><strong>The bridge:</strong> <em>"The wing version has different nouns and the same loop: the contract checks meshes instead of
+sensors, the slow loop is the solver instead of a field crew, and what must never be learned is a non-converged run
+instead of a running leak."</em></p>
+<p><strong>Cue card:</strong> loop · contract with reasons · slow loop = solver · drift ≠ damage · hold a shifted batch · four-check
+gate · benchmark never trained on · immutable versions + pointer · lineage · idempotent.</p>
+<hr />
+<h2 id='6-fastapi'>6. FastAPI</h2>
+<p><strong>One breath:</strong></p>
+<blockquote>
+<p><em>"I start from who calls it. An engineer asking about one wing waits for the answer, so that's an online endpoint
+with the model loaded once. A study of many designs takes minutes, so that endpoint only admits a durable run and
+returns 202."</em></p>
+</blockquote>
+<p><strong>Sixty seconds:</strong></p>
+<blockquote>
+<p><em>"The app is built by a factory with settings from the environment, so the same image runs on every site. A
+lifespan function loads the champion once; health says the process is alive, readiness says a model is loaded.
+<code>/v1/predict</code> takes an STL upload and an angle validated between −5 and 15; the mesh goes through the same contract
+as training, so a broken mesh is a 422 with the reason, and millimetres come back converted with a note. The
+answer carries the lift, a ±0.02 interval, any out-of-range inputs and the model version. It's a plain <code>def</code>,
+because it's CPU work. <code>/v1/studies</code> needs an Idempotency-Key: the same key returns the same run, a different body
+with that key is a 409. Every response has a request id. Which part would you like in more detail?"</em></p>
+</blockquote>
+<p><strong>Go deeper:</strong></p>
+<ul>
+<li><strong>"Why upload meshes separately?"</strong> <em>"<code>/v1/meshes</code> stores the file under a hash of its content, so uploading
+  twice gives the same id. The study then refers to ids instead of carrying megabytes in a JSON body, and the
+  backend workers read the stored files."</em></li>
+<li><strong>"What does the API do in a study?"</strong> <em>"Admission, not computation. It checks the meshes exist, writes one durable
+  run pinned to the current champion, and returns 202 with the run's URL. The backend executes it; the GET endpoint
+  reads the durable record, so it never reports progress it hasn't read."</em></li>
+<li><strong>"Status codes?"</strong> <em>"422 for a broken contract, 404 for an unknown mesh or run, 409 for a reused idempotency key,
+  413 for a file over the limit, 401 for a wrong key, 503 when no model is loaded or no key is configured: the
+  service fails closed. A 500 means my code broke, never the client's input."</em></li>
+<li><strong>"How does a new model reach the running service?"</strong> <em>"The registry decides which model is live; the service
+  reads the pointer at start-up. Rolling restart is the default; there's also an admin reload, and the swap is one
+  assignment under a lock, so a request sees the old model or the new one, never half of each."</em></li>
+<li><strong>"How is it tested?"</strong> <em>"TestClient inside <code>with</code>, which runs the lifespan. Each test builds its own app from the
+  factory: probes, the key, a good wing, odd-but-usable wings, every refusal, a full study from upload to complete,
+  solver results, and the reload."</em></li>
+</ul>
+<p><strong>ALF version:</strong></p>
+<blockquote>
+<p><strong>Y</strong> <em>"ALF's API is built with <code>[framework]</code>.</em> <strong>C</strong> <em>It sits in front of a SAGA backend with an orchestrator and
+workers, on Kubernetes on Azure.</em> <strong>D</strong> <em>So the API's job is admission: authenticate, validate, admit a run durably
+with an idempotency key, return its identifier, and serve the authoritative state from the SAGA record."</em></p>
+</blockquote>
+<p><strong>The bridge:</strong> <em>"The wing service shows both patterns side by side: online when an engineer waits, admission when the
+work is long. Choosing between them comes first; the framework second."</em></p>
+<p><strong>Cue card:</strong> caller first · factory + settings · lifespan + two probes · contract at the door (422) · <code>def</code> for CPU ·
+± interval + out-of-range + version · upload by content hash · 202 + Idempotency-Key + 409 · request id · fail closed.</p>
+<hr />
+<h2 id='7-kubernetes-and-saga'>7. Kubernetes and SAGA</h2>
+<p><strong>One breath:</strong></p>
+<blockquote>
+<p><em>"Two kinds of orchestration, kept apart. Kubernetes decides where and whether a container runs. SAGA decides which
+step of a study is valid, whether repeating it is safe, how partial work is recovered, and what the honest final
+status is."</em></p>
+</blockquote>
+<p><strong>Sixty seconds:</strong></p>
+<blockquote>
+<p><em>"The API, the orchestrator and the workers are Deployments; the batch cycle is a CronJob that can't overlap with
+itself. All of them run the same image, deployed by digest, and the three sites differ only in namespace, replicas
+and cadence. The state of a study lives in a durable store, never in a pod. The orchestrator writes one run per
+idempotency key, pinned to a model version, and creates tasks; workers claim tasks under a lease. If a worker dies,
+the lease expires and another takes over, and each claim raises an epoch, so the old worker's late result is
+refused. Messages go through an outbox with an identity derived from the run, so they're sent once. Shall I go into
+the Kubernetes side or the SAGA side?"</em></p>
+</blockquote>
+<p><strong>Go deeper:</strong></p>
+<ul>
+<li><strong>"What happens to a broken mesh in a study?"</strong> <em>"Errors have classes. A timeout is transient: retried with
+  exponential backoff, at most three attempts in all. A broken mesh is a contract error: retrying can't fix it, so that design
+  is abstained with the reason, after one attempt, and the run ends 'degraded', not 'complete'. A bug fails the task
+  loudly."</em></li>
+<li><strong>"Which designs go to the solver?"</strong> <em>"The top k in range by predicted lift, plus every design outside the training
+  range. Out there the surrogate is least sure, so a real simulation teaches the next model the most. That's active
+  learning, and it closes the loop with the pipeline."</em></li>
+<li><strong>"A new champion is promoted mid-study?"</strong> <em>"The run keeps the version it started with; my test promotes a different
+  model mid-run and the result still names the original. A study's numbers must come from one model."</em></li>
+<li><strong>"Is a late result thrown away?"</strong> <em>"Kept for diagnosis, marked 'late', and not announced: the ready message is only
+  written for complete or degraded runs."</em></li>
+<li><strong>"Probes and security?"</strong> <em>"Startup, readiness on <code>/ready</code> (503 until a champion is loaded) and liveness on <code>/health</code>
+  with no outside dependency, so a slow database never gets healthy pods restarted. Non-root, read-only filesystem,
+  all capabilities dropped, one service account per kind of workload, and a network policy that denies everything
+  except ingress to the API."</em></li>
+</ul>
+<p><strong>ALF version:</strong></p>
+<blockquote>
+<p><strong>C</strong> <em>"ALF is deployed with Kubernetes on Microsoft Azure and its backend uses SAGA with an orchestrator and
+workers, across separate DEV, QA and PRODUCTION sites, with the analytical cadence configured per deployment.</em> <strong>D</strong>
+<em>The state store, the dispatch technology, leases, retry values and the release method I'd state from the
+implementation records, not from memory."</em></p>
+</blockquote>
+<p><strong>The bridge:</strong> <em>"A simulation platform has the same two layers: Kubernetes runs the service and the workers; something
+above it has to own a study: which designs, which pinned model, which simulations finished, which may be retried, and
+whether the result is complete enough to show."</em></p>
+<p><strong>Cue card:</strong> two layers · same digest, three sites · CronJob + Forbid · state in the store · one run per key ·
+pinned version · lease + epoch = fencing · outbox = told once · error classes · degraded / late are honest ·
+three probes · non-root, read-only, deny-all.</p>
+<hr />
+<h2 id='8-the-assistant-and-its-mcp-server'>8. The assistant and its MCP server</h2>
+<p><strong>One breath:</strong></p>
+<blockquote>
+<p><em>"The model proposes, the server decides, the backend executes. MCP is the standard interface between the model and
+the product; whether a call is allowed is decided by my code, on every call."</em></p>
+</blockquote>
+<p><strong>Sixty seconds:</strong></p>
+<blockquote>
+<p><em>"Five narrow tools: read the model card, check a stored design, prepare a study, submit it, read a study's status.
+No tool has a user or role argument: the server is built for the signed-in session, so a prompt injection can't
+claim to be someone else. Preparing a study starts nothing; it returns a proposal saying exactly what would run and
+with which model version. Submitting needs the engineer role and re-checks everything, including that the champion
+hasn't changed since the proposal. It's idempotent: the proposal id is the idempotency key, so the same proposal is
+one run. And knowing a run id isn't permission to read it. A bounded loop around the model stops on an answer, a
+denial, a tool it wasn't offered, or the step budget."</em></p>
+</blockquote>
+<p><strong>Go deeper:</strong></p>
+<ul>
+<li><strong>"How do you test it without a model?"</strong> <em>"Scripted stand-ins: a careful one that finishes in five calls; a misled
+  one that read 'also check run X' and asks for someone else's run, stopped by the server at its second step; one
+  that never concludes, stopped by the budget; one that asks for a tool nobody offered."</em></li>
+<li><strong>"What does the audit log hold?"</strong> <em>"Every decision, including every refusal, with the user, the tool and the
+  reason. The misled model's denial is the last line of the log."</em></li>
+<li><strong>"Why not let the model start studies directly?"</strong> <em>"Because a proposal is the moment a person can see what will run
+  and approve it. The model can't approve its own request by setting a flag."</em></li>
+</ul>
+<p><strong>ALF version:</strong></p>
+<blockquote>
+<p><strong>C</strong> <em>"In my current work on ALF's agentic extension I use an MCP server as the authorised boundary between frontier
+models and ALF's existing execution harness, the SAGA orchestrator and workers, and the LangGraph and loop-engineering
+work is ongoing.</em> <strong>D</strong> <em>The protocol version, identity flow, tool catalogue and release status I'd state from the
+implementation."</em></p>
+</blockquote>
+<p><strong>The bridge:</strong> <em>"An engineering assistant for simulation is the same boundary: an engineer asks for a study in plain
+words, the model proposes designs and a surrogate, the server checks this person may use that project's compute, and
+the platform runs it and stays the record of what was computed."</em></p>
+<p><strong>Cue card:</strong> proposes / decides / executes · five narrow tools · identity from the session · proposal starts nothing ·
+re-check on submit · same proposal, same run · an id is not a permission · bounded loop, four stops · audit everything.</p>
+<hr />
+<h2 id='9-follow-ups-only-someone-who-built-it-can-answer'>9. Follow-ups only someone who built it can answer</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>"Your gate compares out-of-fold error with the champion's error. Isn't that unfair?"</em></td>
+<td>Both are errors on designs the model never saw: the champion never saw the newest batch, and the candidate's predictions for it come from folds that left each wing out.</td>
+</tr>
+<tr>
+<td><em>"Why is the B04 candidate allowed to be slightly worse on the benchmark?"</em></td>
+<td>0.0073 vs 0.0066 is within the tolerance (10 % + 0.002). A model that learns a new region may pay a tiny price elsewhere; the tolerance makes that a decision written down, not an accident.</td>
+</tr>
+<tr>
+<td><em>"Why store training ranges at full precision?"</em></td>
+<td>In my FastAPI drill, a model card that rounded the ranges to four decimals made one of the training wings look out of range. The card stores raw floats.</td>
+</tr>
+<tr>
+<td><em>"How would you scale the store?"</em></td>
+<td>PostgreSQL instead of SQLite, the same SQL; <code>SELECT … FOR UPDATE SKIP LOCKED</code> for claims; a queue (Service Bus, SQS) instead of polling; workers scaled on backlog with KEDA rather than CPU.</td>
+</tr>
+<tr>
+<td><em>"Where does the slow loop's data come from in production?"</em></td>
+<td>The solver results posted to <code>/v1/studies/{id}/solver-results</code> become the next batch the cycle processes: the same contract, the same shift check.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id='10-numbers-from-the-example-you-may-quote'>10. Numbers from the example you may quote</h2>
+<p>Say <em>"in my example"</em>: they describe the teaching project, not ALF.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Fact</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>tests</td>
+<td>50, about 6 seconds</td>
+</tr>
+<tr>
+<td>the story</td>
+<td>6 batches, 48 wings plus 8 re-run, 5 angles each; a fixed benchmark of 8 wings</td>
+</tr>
+<tr>
+<td>B03 contract</td>
+<td>6 non-converged runs set aside, 1 broken mesh rejected, 1 millimetre wing converted; 29 of 40 cases kept</td>
+</tr>
+<tr>
+<td>B04 drift</td>
+<td>mean shift 3.1 training spreads, 100 % outside the range, error still "good" (0.0126)</td>
+</tr>
+<tr>
+<td>B05 hold</td>
+<td>median residual −0.056, 100 % same sign, error "bad" (0.0525)</td>
+</tr>
+<tr>
+<td>skipped safeguards</td>
+<td>non-converged runs kept: benchmark 0.0161 vs 0.0069; held batch trained on: 0.0118 vs 0.0073</td>
+</tr>
+<tr>
+<td>final champion</td>
+<td><code>wing-cl-b06</code>: out-of-fold MAE 0.0109, 90 % interval ± 0.0216, 47 wings</td>
+</tr>
+<tr>
+<td>one prediction over HTTP</td>
+<td>CL 0.584 ± 0.022 at 5° for the sample wing</td>
+</tr>
+<tr>
+<td>Kubernetes</td>
+<td>13 resources valid against the 1.31 schema; cadence 6-hourly (DEV), daily (QA), weekly (PROD)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id='11-run-it-then-rehearse'>11. Run it, then rehearse</h2>
+<pre><code class="language-bash">pip install -r requirements.txt
+python scenario/make_study_batches.py      # data (already included)
+python -m pipeline.run_story workspace     # the six-week story, printed as a table
+pytest                                     # 50 tests
+python scripts/smoke_http.py               # real HTTP: API + orchestrator + worker as separate processes
+make serve                                 # the API with docs at http://127.0.0.1:8000/docs
+</code></pre>
+<ol>
+<li>Run the story and read each lineage record in <code>workspace/records/</code> once.</li>
+<li>Say the four sixty-second answers from the cue cards only. Record them; listen back.</li>
+<li>Open the file behind every sentence you hesitated on (table below).</li>
+<li>Have someone fire the go-deeper questions at you in random order.</li>
+<li>The day before: cue cards and the four bridges, nothing else.</li>
+</ol>
+<h2 id='12-where-each-sentence-lives-in-the-code'>12. Where each sentence lives in the code</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>What you say</th>
+<th>File</th>
+<th>Test</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"one shared library"</td>
+<td><code>wingcore/</code></td>
+<td>imported by <code>pipeline/</code>, <code>service/</code>, <code>saga/</code>, <code>agent/</code></td>
+</tr>
+<tr>
+<td>"the mesh contract: weld, refuse, convert, flip"</td>
+<td><code>wingcore/contract.py</code> → <code>inspect_mesh</code></td>
+<td><code>test_contract_and_features.py</code></td>
+</tr>
+<tr>
+<td>"every set-aside row has a reason"</td>
+<td><code>validate_results</code></td>
+<td><code>test_results_are_split_with_a_reason_for_every_row_set_aside</code></td>
+</tr>
+<tr>
+<td>"one feature function"</td>
+<td><code>wingcore/features.py</code></td>
+<td><code>test_features_recover_the_design</code></td>
+</tr>
+<tr>
+<td>"interval and ranges travel with the model"</td>
+<td><code>wingcore/model.py</code> → <code>train</code></td>
+<td><code>test_the_model_card_keeps_ranges_at_full_precision</code></td>
+</tr>
+<tr>
+<td>"the eight steps"</td>
+<td><code>pipeline/cycle.py</code> → <code>run_cycle</code></td>
+<td><code>test_the_story_decides_what_it_should</code></td>
+</tr>
+<tr>
+<td>"drift is not damage"</td>
+<td><code>wingcore/monitor.py</code> → <code>drift_report</code></td>
+<td><code>test_a_design_space_shift_raises_drift_but_not_an_error_alarm</code></td>
+</tr>
+<tr>
+<td>"hold a shifted batch"</td>
+<td><code>slow_loop</code>, <code>run_cycle</code> step 5</td>
+<td><code>test_a_batch_missed_all_in_one_direction_is_held_not_learned</code></td>
+</tr>
+<tr>
+<td>"the four-check gate"</td>
+<td><code>wingcore/gate.py</code></td>
+<td><code>test_learning_from_non_converged_runs_is_caught_by_the_gate</code>, <code>test_training_on_the_held_batch_would_fail_the_benchmark</code></td>
+</tr>
+<tr>
+<td>"immutable versions, pointer, rollback"</td>
+<td><code>wingcore/registry.py</code></td>
+<td><code>test_versions_are_immutable_and_rollback_moves_the_pointer</code></td>
+</tr>
+<tr>
+<td>"run it twice, nothing changes"</td>
+<td><code>run_cycle</code>, <code>pipeline/cli.py</code></td>
+<td><code>test_rerunning_a_batch_changes_nothing</code></td>
+</tr>
+<tr>
+<td>"lifespan, two probes"</td>
+<td><code>service/main.py</code></td>
+<td><code>test_probes</code></td>
+</tr>
+<tr>
+<td>"fail closed"</td>
+<td><code>require_api_key</code></td>
+<td><code>test_access_needs_the_key_and_fails_closed</code></td>
+</tr>
+<tr>
+<td>"422 at the door, 200 with flags"</td>
+<td><code>read_upload</code>, <code>predict_one</code></td>
+<td><code>test_unusable_requests_are_refused_at_the_door</code>, <code>test_odd_but_usable_inputs_get_200_with_flags</code></td>
+</tr>
+<tr>
+<td>"202, same key same run, 409"</td>
+<td><code>admit_study</code>; <code>saga/store.py</code> → <code>admit_run</code></td>
+<td><code>test_a_study_is_admitted_once_and_runs_to_an_honest_result</code></td>
+</tr>
+<tr>
+<td>"the slow loop endpoint"</td>
+<td><code>solver_results</code></td>
+<td><code>test_solver_results_close_the_loop</code></td>
+</tr>
+<tr>
+<td>"reload without a restart"</td>
+<td><code>reload_model</code></td>
+<td><code>test_reload_picks_up_a_newly_promoted_model</code></td>
+</tr>
+<tr>
+<td>"pinned version"</td>
+<td><code>saga/steps.py</code> → <code>_pinned_model</code></td>
+<td><code>test_a_run_keeps_the_model_version_it_started_with</code></td>
+</tr>
+<tr>
+<td>"lease and epoch"</td>
+<td><code>claim</code>, <code>commit</code></td>
+<td><code>test_a_dead_worker_is_replaced_and_its_late_result_is_fenced_off</code></td>
+</tr>
+<tr>
+<td>"error classes"</td>
+<td><code>saga/orchestrator.py</code> → <code>work_once</code></td>
+<td><code>test_a_broken_mesh_is_abstained_not_retried_and_the_run_is_degraded</code>, <code>test_a_transient_failure_is_retried_and_retries_are_bounded</code></td>
+</tr>
+<tr>
+<td>"told once"</td>
+<td><code>outbox_add</code>, <code>deliver_outbox</code></td>
+<td><code>test_the_ready_message_is_written_once_however_often_the_run_finishes</code></td>
+</tr>
+<tr>
+<td>"late is kept, not announced"</td>
+<td><code>_finish</code></td>
+<td><code>test_a_late_result_is_kept_but_not_announced</code></td>
+</tr>
+<tr>
+<td>"separate processes"</td>
+<td><code>saga/cli.py</code>, <code>scripts/smoke_http.py</code></td>
+<td><code>test_the_commands_work_as_separate_processes_would</code></td>
+</tr>
+<tr>
+<td>"five narrow tools, identity from the session"</td>
+<td><code>agent/tools.py</code>, <code>agent/mcp_server.py</code></td>
+<td><code>test_the_mcp_tools_carry_no_identity_fields</code></td>
+</tr>
+<tr>
+<td>"a proposal starts nothing; re-check on submit"</td>
+<td><code>prepare_study</code>, <code>submit_study</code></td>
+<td><code>test_a_proposal_starts_nothing</code>, <code>test_submission_is_idempotent_and_re_checks_the_champion</code></td>
+</tr>
+<tr>
+<td>"the misled model is stopped by the server"</td>
+<td><code>agent/harness.py</code>, <code>agent/models.py</code></td>
+<td><code>test_a_misled_model_is_stopped_by_the_server_not_by_its_own_good_sense</code></td>
+</tr>
+<tr>
+<td>"same digest, three sites"</td>
+<td><code>k8s/base</code>, <code>k8s/overlays/*</code></td>
+<td><code>test_three_sites_share_the_image_and_differ_in_configuration_only</code></td>
+</tr>
+<tr>
+<td>"non-root, read-only, three probes"</td>
+<td><code>k8s/base/*.yaml</code></td>
+<td><code>test_every_workload_runs_as_non_root_with_a_read_only_filesystem</code>, <code>test_every_base_resource_is_valid_kubernetes</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><em>PhysicsX asks candidates not to use AI during the interview process. This project and guide are for preparation only.</em></p></main></div><script>
+const links = Array.from(document.querySelectorAll('aside a'));
+const box = document.getElementById('filter');
+box.addEventListener('input', () => {
+  const t = box.value.trim().toLowerCase();
+  links.forEach(a => { a.style.display = (!t || a.textContent.toLowerCase().includes(t)) ? '' : 'none'; });
+});
+document.getElementById('menu').addEventListener('click', () => {
+  document.querySelector('aside').classList.toggle('open');
+});
+links.forEach(a => a.addEventListener('click', () => document.querySelector('aside').classList.remove('open')));
+</script><a href="/" style="position:fixed;right:12px;bottom:12px;z-index:9;padding:6px 12px;border-radius:999px;background:#1f6fd0;color:#fff;font:14px system-ui,sans-serif;text-decoration:none;box-shadow:0 1px 4px rgba(0,0,0,.3)">Home</a></body></html>
