@@ -166,6 +166,142 @@ def heading_ids(body_html, prefix, toc):
 
 
 # ----------------------------------------------------------------------------------------------------------
+def say_lines(cell):
+    """The full '# Say: ...' comment block at the top of a code cell (continuation lines included)."""
+    out, on = [], False
+    for line in cell.source.split("\n"):
+        t = line.strip()
+        if t.startswith("# Say"):
+            on = True
+            out.append(t.split(":", 1)[1].strip())
+        elif on and t.startswith("#") and not t.startswith("##"):
+            out.append(t.lstrip("#").strip())
+        else:
+            on = False
+    return " ".join(out).strip()
+
+
+def stream_text(cell):
+    return "".join(o.get("text", "") for o in cell.get("outputs", []) if o.output_type == "stream")
+
+
+def output_images(cell):
+    return [o["data"]["image/png"] for o in cell.get("outputs", []) if "data" in o and "image/png" in o.get("data", {})]
+
+
+def notebook00_section(path):
+    """Alvin's own 2D-A notebook: numbered sections, study-note cells with diagrams, Say lines in the code cells."""
+    nb = nbformat.read(path, as_version=4)
+    prefix = "e00"
+    title = "Exercise 00 · 2D-A · Triangle (STL) wings → predict lift CL (your own notebook)"
+    summary = nb.cells[0].source.strip().strip('"')
+    parts = []
+
+    # talk track: every numbered section with the Say lines of its code cells
+    rows, section, says, results = [], None, [], {}
+    for c in nb.cells:
+        first = c.source.strip().split("\n")[0] if c.source.strip() else ""
+        if c.cell_type == "markdown" and re.match(r"^\d+\. ", first):
+            if section:
+                rows.append((section, says))
+            section, says = first, []
+        elif c.cell_type == "code":
+            line = say_lines(c)
+            if line:
+                says.append(line)
+    rows.append((section, says))
+    md = ("## Your 11-step workflow, with what you say at each step\n\nThe numbered sections of the notebook and the "
+          "`# Say:` lines in their code cells: your talk track, in order.\n\n| Step | What you say |\n|---|---|\n")
+    for sec, ss in rows:
+        md += f"| {sec} | {' · '.join(chr(34) + x.strip(chr(34)) + chr(34) for x in ss) if ss else '—'} |\n"
+    parts.append(md)
+
+    # study notes: the detailed cells (big picture + V/E/F, then Checks 1-5 with their diagrams)
+    check = 0
+    detailed = [c for c in nb.cells if c.cell_type == "markdown" and "📘 Study notes: the 5 mesh checks" in c.source]
+    start = nb.cells.index(detailed[0]) if detailed else None
+    if start is not None:
+        parts.append(nb.cells[start].source.strip().lstrip("-").strip())
+        for c in nb.cells[start + 1:]:
+            if c.cell_type != "markdown" or not c.source.strip().startswith("### Check"):
+                break
+            check += 1
+            text = c.source.strip()
+            for name, data in (c.get("attachments") or {}).items():
+                if "image/png" in data:
+                    new = f"e00_check{check}.png"
+                    (IMG_DIR / new).write_bytes(base64.b64decode(data["image/png"]))
+                    text = text.replace(f"attachment:{name}", f"img/wing/{new}")
+            parts.append(text.replace("### Check", "## Check", 1))
+    for c in nb.cells:
+        if c.cell_type == "markdown" and c.source.strip().startswith("### Do the checks apply"):
+            parts.append(c.source.strip().replace("###", "##", 1))
+    short = [c for c in nb.cells if c.cell_type == "markdown" and c.source.strip().startswith("### Check 1")
+             and "Check 2" in c.source]
+    if short:
+        parts.append(("DETAILS", "The five checks on one page", "Show the one-page quick review", short[0].source.strip()))
+
+    # results, read from the notebook's own outputs
+    qa = cv = cleaning = new = worst = ""
+    corr_png = parity_png = None
+    for c in nb.cells:
+        if c.cell_type != "code":
+            continue
+        text = stream_text(c)
+        if "edge use counts" in text:
+            qa = text.strip()
+        if "RMSE" in text and "MAE" in text and "R2" in text:
+            cv = text.strip()
+        if "after removing duplicates" in text:
+            cleaning = text.strip()
+        if "predicted CL at 5 deg" in text:
+            new = text.strip()
+        if "average_miss" in text:
+            worst = text.strip()
+        if "times the median" in text:
+            results["units"] = text.strip()
+        imgs = output_images(c)
+        if imgs and "Correlation" in c.source:
+            corr_png = imgs[0]
+        elif imgs and "parity" in (say_lines(c) or "").lower():
+            parity_png = imgs[0]
+    md = "## Results in your notebook\n\n"
+    if qa:
+        md += "**Mesh checks on one wing:**\n\n```text\n" + qa + "\n```\n\n"
+    if results.get("units"):
+        md += "**The millimetre wing, caught by comparing spans:**\n\n```text\n" + results["units"] + "\n```\n\n"
+    if cleaning:
+        md += "**Cleaning the cases table:**\n\n```text\n" + cleaning + "\n```\n\n"
+    if corr_png:
+        (IMG_DIR / "e00_correlation.png").write_bytes(base64.b64decode(corr_png))
+        md += "**Correlation of each input with CL:**\n\n![Correlation with CL](img/wing/e00_correlation.png)\n\n"
+    if cv:
+        md += "**Grouped cross-validation (5 folds by wing):**\n\n```text\n" + cv + "\n```\n\n"
+    if parity_png:
+        (IMG_DIR / "e00_parity.png").write_bytes(base64.b64decode(parity_png))
+        md += "**Parity plot and errors against the inputs:**\n\n![Parity and errors](img/wing/e00_parity.png)\n\n"
+    if worst:
+        md += "**The hardest wings:**\n\n```text\n" + worst + "\n```\n\n"
+    if new:
+        md += "**The new wing:**\n\n```text\n" + new + "\n```\n"
+    parts.append(md)
+    parts.append(FIXES_00)
+    return title, summary, parts, prefix
+
+
+FIXES_00 = """## Two things to fix before the mock (found in review)
+
+| What the notebook shows | Why it happens | The fix | Result after the fix (reviewed copy) |
+|---|---|---|---|
+| "linear (no helper)" and "linear + helper" score **exactly the same** (RMSE 0.0411) | the helper column `alpha_x_k` is never created, so `FEATURES` and `FEATURES_NO_HELPER` are the same list | in Section 8, add `alpha_x_k = radians(alpha_deg) × AR / (AR + 2)` and put it in `FEATURES` only | linear + helper becomes the best model: **RMSE ≈ 0.016** (R² ≈ 0.998) |
+| `best = "random forest"` is typed by hand, although linear scored lower (0.0411 vs 0.0468) | the choice isn't read from the scores | `best = results_df.loc[results_df["RMSE"].idxmin(), "model"]` | the new wing comes out at **CL ≈ 0.580 at 5°** (true ≈ 0.595), instead of 0.520 |
+
+**Say:** *"Two models giving identical scores is a clue, not a coincidence: it usually means they received the same
+inputs. And I never type the winner by hand; I read it from the validation table, so the choice can't drift from the
+evidence."*
+"""
+
+
 def notebook_section(path, number):
     nb = nbformat.read(path, as_version=4)
     marks = split_parts(nb)
@@ -218,7 +354,7 @@ def notebook_section(path, number):
         for c in nb.cells[marks["C"] + 1:]:
             if c.cell_type == "markdown":
                 talking.append(c.source.strip())
-        parts.append(("DETAILS", "Worked-solution talking points: open only after your timed attempt", "\n\n".join(talking)))
+        parts.append(("DETAILS", "Worked-solution talking points", "Worked-solution talking points: open only after your timed attempt", "\n\n".join(talking)))
         return title, summary, parts, prefix
 
     # notebooks 01-06
@@ -256,12 +392,12 @@ def render_section(title, summary, parts, prefix, toc):
                 f"<div class='say'><div class='from'>{html.escape(sec)}</div>{md_to_html(text)}</div>" for sec, text in boxes)
             out.append(f"<h2 id='{hid}'>{html.escape(label)}</h2><details><summary>Show all Say boxes</summary>{inner}</details>")
         elif kind == "DETAILS":
-            _, label, text = p
+            _, heading, label, text = p
             hid = slug(label, prefix)
-            toc.append(("h2", hid, "Worked-solution talking points"))
+            toc.append(("h2", hid, heading))
             body = wrap_tables(md_to_html(text))
             body = re.sub(r"<h([23])>(.*?)</h\1>", r"<h4>\2</h4>", body)
-            out.append(f"<h2 id='{hid}'>Worked-solution talking points</h2><details><summary>{html.escape(label)}</summary>{body}</details>")
+            out.append(f"<h2 id='{hid}'>{html.escape(heading)}</h2><details><summary>{html.escape(label)}</summary>{body}</details>")
         elif kind == "RAW":
             _, label, qa = p
             hid = slug(label, prefix)
@@ -280,15 +416,16 @@ def render_section(title, summary, parts, prefix, toc):
     return "\n".join(out)
 
 
-INTRO = """# Wing mesh exercises: the study guides (01–08)
+INTRO = """# Wing mesh exercises: the study guides (00–08)
 
-*Built on 6 December 2026 from the eight exercise notebooks in `PhysicsX_Wing_Mesh_Exercises.zip`. Each section
-below is that notebook's study guide: the brief and plan, the 📘 notes with their diagrams, the checkpoint numbers
+*Built on 6 December 2026 from your own 2D-A notebook (00) and the eight exercise notebooks in
+`PhysicsX_Wing_Mesh_Exercises.zip` (01–08). Each section below is that notebook's study guide: the brief and plan, the 📘 notes with their diagrams, the checkpoint numbers
 for every task, the Say boxes from the worked solution, and the deployment answer, 60-second wrap-up and follow-up
 questions. The code itself stays in the notebooks.*
 
 | # | Notebook | Mesh or skill | What it trains |
 |---|---|---|---|
+| 00 | 2D-A triangles (your notebook) | Triangle surface from STL "soup", welded | The five mesh checks (edges, Euler, valence, bounding box, normals), shape features, the millimetre wing, cleaning and joining, grouped validation |
 | 01 | 2D-B quads | Quad surface, structured 16 × 48 grid, VTK | Structured vs unstructured, quad checks, point ↔ cell, lift check, point-wise GBM vs PCA field model |
 | 02 | 2D-C triangles | Free-form triangles, every wing a different size | Open seam (weld), inward normals (flip), mesh-independent point features, area weights, common grid and its floor |
 | 03 | Mixed cells | Quads + triangles in one file, capped tip | Cell blocks, Euler 1, duplicate cells, enclosed-volume normals check, GP, conformal intervals, out-of-range flag |
@@ -302,6 +439,7 @@ questions. The code itself stays in the notebooks.*
 
 | # | Lift check (mesh vs table) | Best validated model | Headline result |
 |---|---|---|---|
+| 00 | — (no pressure field in STL) | linear (CV RMSE 0.041 as is; ≈ 0.016 once the helper is added) | New wing CL 0.520 as is; ≈ 0.580 after the two fixes (true ≈ 0.595) |
 | 01 | ≈ 0.002 | PCA + linear (CV CL MAE ≈ 0.014) | Test CL MAE ≈ 0.011 for both models |
 | 02 | ≈ 0.002 (after weld + flip) | Common grid + PCA (CV CL MAE ≈ 0.014) | New wing CL ≈ 0.51 at 5° (true ≈ 0.53) |
 | 03 | — (geometry only) | GP (CV RMSE ≈ 0.008) | ± 0.014 interval held; wing B flagged outside the range |
@@ -377,17 +515,20 @@ def main():
     toc = []
     intro_html = wrap_tables(md_to_html(INTRO))
     intro_html = intro_html.replace("<h1>", "<h1 id='wing-mesh-exercises'>", 1)
-    toc.append(("h1", "wing-mesh-exercises", "Wing mesh exercises: the study guides (01–08)"))
+    toc.append(("h1", "wing-mesh-exercises", "Wing mesh exercises: the study guides (00–08)"))
     intro_html = heading_ids(intro_html.replace("<h1 id='wing-mesh-exercises'>", "<h1 id='wing-mesh-exercises'>"), "intro", toc)
     sections = [intro_html]
-    for path in sorted(NB_DIR.glob("0[1-8]_*.ipynb")):
+    for path in sorted(NB_DIR.glob("0[0-8]_*.ipynb")):
         number = path.name[:2]
-        title, summary, parts, prefix = notebook_section(path, number)
+        if number == "00":
+            title, summary, parts, prefix = notebook00_section(path)
+        else:
+            title, summary, parts, prefix = notebook_section(path, number)
         sections.append(render_section(title, summary, parts, prefix, toc))
     aside = "".join(f"<a class='{lvl}' href='#{hid}'>{html.escape(text)}</a>" for lvl, hid, text in toc)
     page = ("<!DOCTYPE html>\n<html lang=\"en\"><head><meta name=\"robots\" content=\"noindex, nofollow\"><meta charset=\"utf-8\">\n"
             "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n"
-            "<title>Wing mesh exercises: study guides 01–08</title><style>" + css + EXTRA_CSS + "</style></head>\n"
+            "<title>Wing mesh exercises: study guides 00–08</title><style>" + css + EXTRA_CSS + "</style></head>\n"
             "<body><button class=\"menu\" id=\"menu\">Contents</button>\n<div class=\"layout\"><aside>"
             "<input id=\"filter\" type=\"search\" placeholder=\"Filter the contents…\" aria-label=\"Filter the contents\">\n"
             + aside + "</aside><main>" + "\n".join(sections) + "</main></div>" + tail)

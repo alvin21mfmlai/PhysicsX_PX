@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta name="robots" content="noindex, nofollow"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wing mesh exercises: study guides 01–08</title><style>
+<title>Wing mesh exercises: study guides 00–08</title><style>
 :root { --bg:#ffffff; --fg:#1d2733; --muted:#5b6876; --line:#d9e0e7; --card:#f6f8fa; --accent:#1f6fd0;
         --mark:#fff2b3; }
 @media (prefers-color-scheme: dark) {
@@ -63,9 +63,9 @@ details[open] > summary { margin-bottom:6px; }
 </style></head>
 <body><button class="menu" id="menu">Contents</button>
 <div class="layout"><aside><input id="filter" type="search" placeholder="Filter the contents…" aria-label="Filter the contents">
-<a class='h1' href='#wing-mesh-exercises'>Wing mesh exercises: the study guides (01–08)</a><a class='h2' href='#intro-key-numbers-to-expect'>Key numbers to expect</a><a class='h2' href='#intro-five-findings-worth-telling-as-stories'>Five findings worth telling as stories</a><a class='h1' href='#e01-exercise-01-2d-b-quad-structured-wing-meshes-predict-the-pressure-field'>Exercise 01 · 2D-B · Quad (structured) wing meshes → predict the pressure field</a><a class='h2' href='#e01-the-brief-the-questions-to-ask-and-the-plan'>The brief, the questions to ask, and the plan</a><a class='h2' href='#e01-1-what-structured-means'>📘 1. What &quot;structured&quot; means</a><a class='h2' href='#e01-2-the-two-checks-only-quads-need'>📘 2. The two checks only quads need</a><a class='h2' href='#e01-3-point-data-and-cell-data'>📘 3. Point data and cell data</a><a class='h2' href='#e01-4-getting-lift-back-from-the-pressure-the-key-check'>📘 4. Getting lift back from the pressure (the key check)</a><a class='h2' href='#e01-5-two-ways-to-set-up-a-field-problem'>📘 5. Two ways to set up a field problem</a><a class='h2' href='#e01-6-validation-vs-testing-and-how-to-score-a-field'>📘 6. Validation vs testing, and how to score a field</a><a class='h2' href='#e01-checkpoints-what-each-step-should-show'>Checkpoints: what each step should show</a><a class='h2' href='#e01-the-say-boxes-from-the-worked-solution-6'>The Say boxes from the worked solution (6)</a><a class='h2' href='#e01-deployment-the-60-second-wrap-up-and-follow-up-questions'>Deployment, the 60-second wrap-up, and follow-up questions</a><a class='h1' href='#e02-exercise-02-2d-c-free-form-triangle-wings-of-different-sizes-predict-the-pressure-field-and-lift'>Exercise 02 · 2D-C · Free-form triangle wings of DIFFERENT sizes → predict the pressure field and lift</a><a class='h2' href='#e02-the-brief-the-questions-to-ask-and-the-plan'>The brief, the questions to ask, and the plan</a><a class='h2' href='#e02-1-what-changes-when-every-wing-has-a-different-mesh'>📘 1. What changes when every wing has a different mesh?</a><a class='h2' href='#e02-2-two-problems-the-qa-will-find-and-how-to-fix-them'>📘 2. Two problems the QA will find, and how to fix them</a><a class='h2' href='#e02-3-describing-points-without-point-numbers'>📘 3. Describing points without point numbers</a><a class='h2' href='#e02-4-three-ways-to-model-a-field-on-meshes-of-different-sizes'>📘 4. Three ways to model a field on meshes of different sizes</a><a class='h2' href='#e02-5-scoring-a-field-fairly-on-different-meshes'>📘 5. Scoring a field fairly on different meshes</a><a class='h2' href='#e02-checkpoints-what-each-step-should-show'>Checkpoints: what each step should show</a><a class='h2' href='#e02-the-say-boxes-from-the-worked-solution-6'>The Say boxes from the worked solution (6)</a><a class='h2' href='#e02-deployment-the-60-second-wrap-up-and-follow-up-questions'>Deployment, the 60-second wrap-up, and follow-up questions</a><a class='h1' href='#e03-exercise-03-mixed-cells-quads-triangles-predict-lift-with-an-error-bar-and-know-when-not-to-trust-it'>Exercise 03 · Mixed cells (quads + triangles) → predict lift with an error bar, and know when not to trust it</a><a class='h2' href='#e03-the-brief-the-questions-to-ask-and-the-plan'>The brief, the questions to ask, and the plan</a><a class='h2' href='#e03-1-what-a-mixed-mesh-is-and-why-it-matters'>📘 1. What a &quot;mixed&quot; mesh is, and why it matters</a><a class='h2' href='#e03-2-closed-tip-open-root-what-euler-should-say'>📘 2. Closed tip, open root: what Euler should say</a><a class='h2' href='#e03-3-a-neat-normals-check-the-volume-inside-the-skin'>📘 3. A neat normals check: the volume inside the skin</a><a class='h2' href='#e03-4-an-error-bar-from-your-own-validation-errors-conformal'>📘 4. An error bar from your own validation errors (conformal)</a><a class='h2' href='#e03-5-outside-the-training-range-extrapolation'>📘 5. &quot;Outside the training range&quot; (extrapolation)</a><a class='h2' href='#e03-checkpoints-what-each-step-should-show'>Checkpoints: what each step should show</a><a class='h2' href='#e03-the-say-boxes-from-the-worked-solution-8'>The Say boxes from the worked solution (8)</a><a class='h2' href='#e03-deployment-the-60-second-wrap-up-and-follow-up-questions'>Deployment, the 60-second wrap-up, and follow-up questions</a><a class='h1' href='#e04-exercise-04-volume-mesh-of-the-air-around-a-wing-section-predict-the-section-lift-cl'>Exercise 04 · VOLUME mesh of the air around a wing section → predict the section lift Cl</a><a class='h2' href='#e04-the-brief-the-questions-to-ask-and-the-plan'>The brief, the questions to ask, and the plan</a><a class='h2' href='#e04-1-surface-mesh-vs-volume-mesh'>📘 1. Surface mesh vs volume mesh</a><a class='h2' href='#e04-2-the-3d-cells'>📘 2. The 3D cells</a><a class='h2' href='#e04-3-faces-and-boundaries-the-3d-version-of-edges-used-once'>📘 3. Faces and boundaries: the 3D version of &quot;edges used once&quot;</a><a class='h2' href='#e04-4-getting-the-lift-back-from-the-cells-next-to-the-wall'>📘 4. Getting the lift back from the cells next to the wall</a><a class='h2' href='#e04-5-what-to-model-and-what-to-keep'>📘 5. What to model, and what to keep</a><a class='h2' href='#e04-checkpoints-what-each-step-should-show'>Checkpoints: what each step should show</a><a class='h2' href='#e04-the-say-boxes-from-the-worked-solution-9'>The Say boxes from the worked solution (9)</a><a class='h2' href='#e04-deployment-the-60-second-wrap-up-and-follow-up-questions'>Deployment, the 60-second wrap-up, and follow-up questions</a><a class='h1' href='#e05-exercise-05-a-big-mesh-1-million-points-2-million-triangles-make-every-step-fast-and-prove-its-still-right'>Exercise 05 · A BIG mesh (1 million points, 2 million triangles) → make every step fast, and prove it&#x27;s still right</a><a class='h2' href='#e05-the-brief-the-questions-to-ask-and-the-plan'>The brief, the questions to ask, and the plan</a><a class='h2' href='#e05-1-how-big-is-big-count-the-bytes'>📘 1. How big is &quot;big&quot;? Count the bytes</a><a class='h2' href='#e05-2-vectorising-one-instruction-for-the-whole-column'>📘 2. Vectorising: one instruction for the whole column</a><a class='h2' href='#e05-3-counting-fast-edges-and-valence'>📘 3. Counting fast: edges and valence</a><a class='h2' href='#e05-4-float32-vs-float64-and-chunks'>📘 4. float32 vs float64, and chunks</a><a class='h2' href='#e05-5-sampling-points-for-ml-weight-by-area'>📘 5. Sampling points for ML: weight by area</a><a class='h2' href='#e05-6-nearest-point-lookups-kd-tree'>📘 6. Nearest-point lookups: KD-tree</a><a class='h2' href='#e05-checkpoints-what-each-step-should-show'>Checkpoints: what each step should show</a><a class='h2' href='#e05-the-say-boxes-from-the-worked-solution-8'>The Say boxes from the worked solution (8)</a><a class='h2' href='#e05-deployment-the-60-second-wrap-up-and-follow-up-questions'>Deployment, the 60-second wrap-up, and follow-up questions</a><a class='h1' href='#e06-exercise-06-fastapi-drill-turn-the-2d-a-wing-model-into-a-tested-web-service'>Exercise 06 · FastAPI drill → turn the 2D-A wing model into a tested web service</a><a class='h2' href='#e06-the-brief-the-questions-to-ask-and-the-plan'>The brief, the questions to ask, and the plan</a><a class='h2' href='#e06-1-what-an-api-is-in-one-picture'>📘 1. What an API is, in one picture</a><a class='h2' href='#e06-2-the-requests-journey'>📘 2. The request&#x27;s journey</a><a class='h2' href='#e06-3-status-codes-worth-knowing'>📘 3. Status codes worth knowing</a><a class='h2' href='#e06-4-one-shared-module-tests-docker-monitoring'>📘 4. One shared module, tests, Docker, monitoring</a><a class='h2' href='#e06-checkpoints-what-each-step-should-show'>Checkpoints: what each step should show</a><a class='h2' href='#e06-the-say-boxes-from-the-worked-solution-4'>The Say boxes from the worked solution (4)</a><a class='h1' href='#e07-exercise-07-cold-start-60-minute-mock-unfamiliar-format'>Exercise 07 · Cold-start 60-minute mock (unfamiliar format)</a><a class='h2' href='#e07-the-rules-read-these-then-start-a-timer'>The rules (read these, then start a timer)</a><a class='h2' href='#e07-a-60-minute-plan-glance-at-it-then-go'>A 60-minute plan (glance at it, then go)</a><a class='h2' href='#e07-worked-solution-talking-points-open-only-after-your-timed-attempt'>Worked-solution talking points</a><a class='h1' href='#e08-exercise-08-quick-fire-questions-30-spoken-8-code'>Exercise 08 · Quick-fire questions (30 spoken + 8 code)</a><a class='h2' href='#e08-how-to-use-these-questions'>How to use these questions</a><a class='h2' href='#e08-how-to-answer-a-quick-fire'>How to answer a quick-fire</a><a class='h2' href='#e08-meshes'>Meshes</a><a class='h2' href='#e08-machine-learning'>Machine learning</a><a class='h2' href='#e08-mlops-and-fastapi'>MLOps and FastAPI</a><a class='h2' href='#e08-code-quick-fires-task-then-a-solution'>Code quick-fires (task, then a solution)</a></aside><main><h1 id='wing-mesh-exercises'>Wing mesh exercises: the study guides (01–08)</h1>
-<p><em>Built on 6 December 2026 from the eight exercise notebooks in <code>PhysicsX_Wing_Mesh_Exercises.zip</code>. Each section
-below is that notebook's study guide: the brief and plan, the 📘 notes with their diagrams, the checkpoint numbers
+<a class='h1' href='#wing-mesh-exercises'>Wing mesh exercises: the study guides (00–08)</a><a class='h2' href='#intro-key-numbers-to-expect'>Key numbers to expect</a><a class='h2' href='#intro-five-findings-worth-telling-as-stories'>Five findings worth telling as stories</a><a class='h1' href='#e00-exercise-00-2d-a-triangle-stl-wings-predict-lift-cl-your-own-notebook'>Exercise 00 · 2D-A · Triangle (STL) wings → predict lift CL (your own notebook)</a><a class='h2' href='#e00-your-11-step-workflow-with-what-you-say-at-each-step'>Your 11-step workflow, with what you say at each step</a><a class='h2' href='#e00-study-notes-the-5-mesh-checks-explained-simply'>📘 Study notes: the 5 mesh checks, explained simply</a><a class='h2' href='#e00-check-1-edges-is-the-skin-sewn-together-properly'>Check 1: Edges, &quot;is the skin sewn together properly?&quot;</a><a class='h2' href='#e00-check-2-euler-number-what-overall-shape-is-it'>Check 2: Euler number, &quot;what overall shape is it?&quot;</a><a class='h2' href='#e00-check-3-valence-how-regular-is-the-mesh'>Check 3: Valence, &quot;how regular is the mesh?&quot;</a><a class='h2' href='#e00-check-4-bounding-box-how-big-which-way-which-half'>Check 4: Bounding box, &quot;how big, which way, which half?&quot;</a><a class='h2' href='#e00-check-5-normals-is-each-triangle-facing-outwards'>Check 5: Normals, &quot;is each triangle facing outwards?&quot;</a><a class='h2' href='#e00-do-the-checks-apply-to-all-2d-triangle-structures'>Do the checks apply to all 2D triangle structures?</a><a class='h2' href='#e00-show-the-one-page-quick-review'>The five checks on one page</a><a class='h2' href='#e00-results-in-your-notebook'>Results in your notebook</a><a class='h2' href='#e00-two-things-to-fix-before-the-mock-found-in-review'>Two things to fix before the mock (found in review)</a><a class='h1' href='#e01-exercise-01-2d-b-quad-structured-wing-meshes-predict-the-pressure-field'>Exercise 01 · 2D-B · Quad (structured) wing meshes → predict the pressure field</a><a class='h2' href='#e01-the-brief-the-questions-to-ask-and-the-plan'>The brief, the questions to ask, and the plan</a><a class='h2' href='#e01-1-what-structured-means'>📘 1. What &quot;structured&quot; means</a><a class='h2' href='#e01-2-the-two-checks-only-quads-need'>📘 2. The two checks only quads need</a><a class='h2' href='#e01-3-point-data-and-cell-data'>📘 3. Point data and cell data</a><a class='h2' href='#e01-4-getting-lift-back-from-the-pressure-the-key-check'>📘 4. Getting lift back from the pressure (the key check)</a><a class='h2' href='#e01-5-two-ways-to-set-up-a-field-problem'>📘 5. Two ways to set up a field problem</a><a class='h2' href='#e01-6-validation-vs-testing-and-how-to-score-a-field'>📘 6. Validation vs testing, and how to score a field</a><a class='h2' href='#e01-checkpoints-what-each-step-should-show'>Checkpoints: what each step should show</a><a class='h2' href='#e01-the-say-boxes-from-the-worked-solution-6'>The Say boxes from the worked solution (6)</a><a class='h2' href='#e01-deployment-the-60-second-wrap-up-and-follow-up-questions'>Deployment, the 60-second wrap-up, and follow-up questions</a><a class='h1' href='#e02-exercise-02-2d-c-free-form-triangle-wings-of-different-sizes-predict-the-pressure-field-and-lift'>Exercise 02 · 2D-C · Free-form triangle wings of DIFFERENT sizes → predict the pressure field and lift</a><a class='h2' href='#e02-the-brief-the-questions-to-ask-and-the-plan'>The brief, the questions to ask, and the plan</a><a class='h2' href='#e02-1-what-changes-when-every-wing-has-a-different-mesh'>📘 1. What changes when every wing has a different mesh?</a><a class='h2' href='#e02-2-two-problems-the-qa-will-find-and-how-to-fix-them'>📘 2. Two problems the QA will find, and how to fix them</a><a class='h2' href='#e02-3-describing-points-without-point-numbers'>📘 3. Describing points without point numbers</a><a class='h2' href='#e02-4-three-ways-to-model-a-field-on-meshes-of-different-sizes'>📘 4. Three ways to model a field on meshes of different sizes</a><a class='h2' href='#e02-5-scoring-a-field-fairly-on-different-meshes'>📘 5. Scoring a field fairly on different meshes</a><a class='h2' href='#e02-checkpoints-what-each-step-should-show'>Checkpoints: what each step should show</a><a class='h2' href='#e02-the-say-boxes-from-the-worked-solution-6'>The Say boxes from the worked solution (6)</a><a class='h2' href='#e02-deployment-the-60-second-wrap-up-and-follow-up-questions'>Deployment, the 60-second wrap-up, and follow-up questions</a><a class='h1' href='#e03-exercise-03-mixed-cells-quads-triangles-predict-lift-with-an-error-bar-and-know-when-not-to-trust-it'>Exercise 03 · Mixed cells (quads + triangles) → predict lift with an error bar, and know when not to trust it</a><a class='h2' href='#e03-the-brief-the-questions-to-ask-and-the-plan'>The brief, the questions to ask, and the plan</a><a class='h2' href='#e03-1-what-a-mixed-mesh-is-and-why-it-matters'>📘 1. What a &quot;mixed&quot; mesh is, and why it matters</a><a class='h2' href='#e03-2-closed-tip-open-root-what-euler-should-say'>📘 2. Closed tip, open root: what Euler should say</a><a class='h2' href='#e03-3-a-neat-normals-check-the-volume-inside-the-skin'>📘 3. A neat normals check: the volume inside the skin</a><a class='h2' href='#e03-4-an-error-bar-from-your-own-validation-errors-conformal'>📘 4. An error bar from your own validation errors (conformal)</a><a class='h2' href='#e03-5-outside-the-training-range-extrapolation'>📘 5. &quot;Outside the training range&quot; (extrapolation)</a><a class='h2' href='#e03-checkpoints-what-each-step-should-show'>Checkpoints: what each step should show</a><a class='h2' href='#e03-the-say-boxes-from-the-worked-solution-8'>The Say boxes from the worked solution (8)</a><a class='h2' href='#e03-deployment-the-60-second-wrap-up-and-follow-up-questions'>Deployment, the 60-second wrap-up, and follow-up questions</a><a class='h1' href='#e04-exercise-04-volume-mesh-of-the-air-around-a-wing-section-predict-the-section-lift-cl'>Exercise 04 · VOLUME mesh of the air around a wing section → predict the section lift Cl</a><a class='h2' href='#e04-the-brief-the-questions-to-ask-and-the-plan'>The brief, the questions to ask, and the plan</a><a class='h2' href='#e04-1-surface-mesh-vs-volume-mesh'>📘 1. Surface mesh vs volume mesh</a><a class='h2' href='#e04-2-the-3d-cells'>📘 2. The 3D cells</a><a class='h2' href='#e04-3-faces-and-boundaries-the-3d-version-of-edges-used-once'>📘 3. Faces and boundaries: the 3D version of &quot;edges used once&quot;</a><a class='h2' href='#e04-4-getting-the-lift-back-from-the-cells-next-to-the-wall'>📘 4. Getting the lift back from the cells next to the wall</a><a class='h2' href='#e04-5-what-to-model-and-what-to-keep'>📘 5. What to model, and what to keep</a><a class='h2' href='#e04-checkpoints-what-each-step-should-show'>Checkpoints: what each step should show</a><a class='h2' href='#e04-the-say-boxes-from-the-worked-solution-9'>The Say boxes from the worked solution (9)</a><a class='h2' href='#e04-deployment-the-60-second-wrap-up-and-follow-up-questions'>Deployment, the 60-second wrap-up, and follow-up questions</a><a class='h1' href='#e05-exercise-05-a-big-mesh-1-million-points-2-million-triangles-make-every-step-fast-and-prove-its-still-right'>Exercise 05 · A BIG mesh (1 million points, 2 million triangles) → make every step fast, and prove it&#x27;s still right</a><a class='h2' href='#e05-the-brief-the-questions-to-ask-and-the-plan'>The brief, the questions to ask, and the plan</a><a class='h2' href='#e05-1-how-big-is-big-count-the-bytes'>📘 1. How big is &quot;big&quot;? Count the bytes</a><a class='h2' href='#e05-2-vectorising-one-instruction-for-the-whole-column'>📘 2. Vectorising: one instruction for the whole column</a><a class='h2' href='#e05-3-counting-fast-edges-and-valence'>📘 3. Counting fast: edges and valence</a><a class='h2' href='#e05-4-float32-vs-float64-and-chunks'>📘 4. float32 vs float64, and chunks</a><a class='h2' href='#e05-5-sampling-points-for-ml-weight-by-area'>📘 5. Sampling points for ML: weight by area</a><a class='h2' href='#e05-6-nearest-point-lookups-kd-tree'>📘 6. Nearest-point lookups: KD-tree</a><a class='h2' href='#e05-checkpoints-what-each-step-should-show'>Checkpoints: what each step should show</a><a class='h2' href='#e05-the-say-boxes-from-the-worked-solution-8'>The Say boxes from the worked solution (8)</a><a class='h2' href='#e05-deployment-the-60-second-wrap-up-and-follow-up-questions'>Deployment, the 60-second wrap-up, and follow-up questions</a><a class='h1' href='#e06-exercise-06-fastapi-drill-turn-the-2d-a-wing-model-into-a-tested-web-service'>Exercise 06 · FastAPI drill → turn the 2D-A wing model into a tested web service</a><a class='h2' href='#e06-the-brief-the-questions-to-ask-and-the-plan'>The brief, the questions to ask, and the plan</a><a class='h2' href='#e06-1-what-an-api-is-in-one-picture'>📘 1. What an API is, in one picture</a><a class='h2' href='#e06-2-the-requests-journey'>📘 2. The request&#x27;s journey</a><a class='h2' href='#e06-3-status-codes-worth-knowing'>📘 3. Status codes worth knowing</a><a class='h2' href='#e06-4-one-shared-module-tests-docker-monitoring'>📘 4. One shared module, tests, Docker, monitoring</a><a class='h2' href='#e06-checkpoints-what-each-step-should-show'>Checkpoints: what each step should show</a><a class='h2' href='#e06-the-say-boxes-from-the-worked-solution-4'>The Say boxes from the worked solution (4)</a><a class='h1' href='#e07-exercise-07-cold-start-60-minute-mock-unfamiliar-format'>Exercise 07 · Cold-start 60-minute mock (unfamiliar format)</a><a class='h2' href='#e07-the-rules-read-these-then-start-a-timer'>The rules (read these, then start a timer)</a><a class='h2' href='#e07-a-60-minute-plan-glance-at-it-then-go'>A 60-minute plan (glance at it, then go)</a><a class='h2' href='#e07-worked-solution-talking-points-open-only-after-your-timed-attempt'>Worked-solution talking points</a><a class='h1' href='#e08-exercise-08-quick-fire-questions-30-spoken-8-code'>Exercise 08 · Quick-fire questions (30 spoken + 8 code)</a><a class='h2' href='#e08-how-to-use-these-questions'>How to use these questions</a><a class='h2' href='#e08-how-to-answer-a-quick-fire'>How to answer a quick-fire</a><a class='h2' href='#e08-meshes'>Meshes</a><a class='h2' href='#e08-machine-learning'>Machine learning</a><a class='h2' href='#e08-mlops-and-fastapi'>MLOps and FastAPI</a><a class='h2' href='#e08-code-quick-fires-task-then-a-solution'>Code quick-fires (task, then a solution)</a></aside><main><h1 id='wing-mesh-exercises'>Wing mesh exercises: the study guides (00–08)</h1>
+<p><em>Built on 6 December 2026 from your own 2D-A notebook (00) and the eight exercise notebooks in
+<code>PhysicsX_Wing_Mesh_Exercises.zip</code> (01–08). Each section below is that notebook's study guide: the brief and plan, the 📘 notes with their diagrams, the checkpoint numbers
 for every task, the Say boxes from the worked solution, and the deployment answer, 60-second wrap-up and follow-up
 questions. The code itself stays in the notebooks.</em></p>
 <div class="tw"><table>
@@ -78,6 +78,12 @@ questions. The code itself stays in the notebooks.</em></p>
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>00</td>
+<td>2D-A triangles (your notebook)</td>
+<td>Triangle surface from STL "soup", welded</td>
+<td>The five mesh checks (edges, Euler, valence, bounding box, normals), shape features, the millimetre wing, cleaning and joining, grouped validation</td>
+</tr>
 <tr>
 <td>01</td>
 <td>2D-B quads</td>
@@ -140,6 +146,12 @@ questions. The code itself stays in the notebooks.</em></p>
 </thead>
 <tbody>
 <tr>
+<td>00</td>
+<td>— (no pressure field in STL)</td>
+<td>linear (CV RMSE 0.041 as is; ≈ 0.016 once the helper is added)</td>
+<td>New wing CL 0.520 as is; ≈ 0.580 after the two fixes (true ≈ 0.595)</td>
+</tr>
+<tr>
 <td>01</td>
 <td>≈ 0.002</td>
 <td>PCA + linear (CV CL MAE ≈ 0.014)</td>
@@ -195,6 +207,533 @@ questions. The code itself stays in the notebooks.</em></p>
   full precision.</li>
 <li><strong>07:</strong> one new geometry is a little outside the training range on aspect ratio: give the number, with a flag.</li>
 </ul>
+<h1 id='e00-exercise-00-2d-a-triangle-stl-wings-predict-lift-cl-your-own-notebook'>Exercise 00 · 2D-A · Triangle (STL) wings → predict lift CL (your own notebook)</h1>
+<p class='lead'>Each STL file is one unique (half) wing. A file with M triangles has 7M + 2 lines. Each triangle starts with facet normal, which gives the direction the triangle faces, pointing out of the wing. Then come three vertex lines with the x, y, z of its corners, wrapped in outer loop / endloop, and it ends with endfacet.</p>
+<h2 id='e00-your-11-step-workflow-with-what-you-say-at-each-step'>Your 11-step workflow, with what you say at each step</h2>
+<p>The numbered sections of the notebook and the <code># Say:</code> lines in their code cells: your talk track, in order.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>What you say</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Import Libraries</td>
+<td>—</td>
+</tr>
+<tr>
+<td>2. Define Data Paths &amp; Extracting Data Files</td>
+<td>—</td>
+</tr>
+<tr>
+<td>3. Reading in STL Files &amp; Data Quality Checks</td>
+<td>"One good file proves nothing about the others, so I run the same checks on every file and look for outliers."</td>
+</tr>
+<tr>
+<td>4. Extracting Features from Mesh</td>
+<td>"A simple model can't read 1440 triangles, so I squeeze each wing into a few numbers that matter for lift. Most are ranges of the point coordinates; area comes from the triangles' cross products."</td>
+</tr>
+<tr>
+<td>5. Additional EDA and Data Quality Checks</td>
+<td>"I saved the QA table, so now I actually read it. First: do all files have the same layout?" · "Next, sizes. I compare each wing's span with the typical (median) span, and flag anything far away." · "I fix W07's span in the features table, step by step, and print the before and after."</td>
+</tr>
+<tr>
+<td>6. Extract data pertaining to Training Data Wings &amp; Testing Data "New Wing"</td>
+<td>—</td>
+</tr>
+<tr>
+<td>7. Load in CSV, clean and JOIN</td>
+<td>—</td>
+</tr>
+<tr>
+<td>8. Merge Training Data</td>
+<td>"Now I join the features onto the test rows, and check nothing was lost or doubled."</td>
+</tr>
+<tr>
+<td>9. Analyzing the Correlation between the Input Features and Modelled Target</td>
+<td>—</td>
+</tr>
+<tr>
+<td>10. Model Training and Validation</td>
+<td>"Baseline first: if a model can't beat 'always predict the average', something is wrong. I write the fold loop by hand, so each step is visible." · "I compute the scores with the formulas, so I know exactly what each number means." · "Don't trust one number. Parity plot: points on the diagonal are good. Errors vs inputs: a pattern means something is missing." · "Which wings are hardest? I average the size of the error for each wing."</td>
+</tr>
+<tr>
+<td>11. Model Testing</td>
+<td>"Step 3: train the winning model on ALL 36 wings, then predict the new wing at 5 degrees."</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id='e00-study-notes-the-5-mesh-checks-explained-simply'>📘 Study notes: the 5 mesh checks, explained simply</h2>
+<p><strong>The big picture:</strong> the 5 checks answer one question: <strong>"Can I trust this mesh before I compute anything from it?"</strong></p>
+<p>Every number I compute later (areas, shape features, lift) is built on top of the mesh. If the mesh has holes,
+is in the wrong units, or has triangles facing the wrong way, every number after it is <strong>quietly wrong</strong>. Nothing
+crashes and there's no error message, so you only find out if you check.</p>
+<p>The checks also <strong>identify</strong> the mesh: is it open or closed, half or full, grid-made or free-form?</p>
+<h3 id='e00-first-three-words-used-in-every-check'>First, three words used in every check</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Word</th>
+<th>Letter</th>
+<th>Simple meaning</th>
+<th>Our wing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Point</strong> (also called <em>vertex</em>)</td>
+<td><strong>V</strong></td>
+<td>A corner where triangles meet: one (x, y, z) position</td>
+<td>768 points</td>
+</tr>
+<tr>
+<td><strong>Edge</strong></td>
+<td><strong>E</strong></td>
+<td>A straight side of a triangle, joining 2 points</td>
+<td>2208 edges</td>
+</tr>
+<tr>
+<td><strong>Triangle</strong> (also called <em>face</em>)</td>
+<td><strong>F</strong></td>
+<td>One flat 3-sided piece of the skin</td>
+<td>1440 triangles</td>
+</tr>
+</tbody>
+</table></div>
+<p>Think of a <strong>fishing net</strong>: the knots are the points (V), the strings between knots are the edges (E), and the
+holes in the net are the triangles (F).</p>
+<h2 id='e00-check-1-edges-is-the-skin-sewn-together-properly'>Check 1: Edges, "is the skin sewn together properly?"</h2>
+<p><img alt="image.png" src="img/wing/e00_check1.png" /></p>
+<p><strong>What it checks:</strong> for every edge, <strong>how many triangles use it</strong>.</p>
+<p><strong>How it works, step by step:</strong></p>
+<ol>
+<li>Every triangle has 3 edges, so 1440 triangles give 1440 × 3 = <strong>4320 edges in a list</strong>.</li>
+<li>An edge is written as its two point numbers, e.g. (5, 9). I sort each pair so (9, 5) and (5, 9) count as the same edge.</li>
+<li>I count how often each edge appears in the list.</li>
+</ol>
+<p><strong>What the count means:</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Edge used</th>
+<th>Picture in your head</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>2×</strong></td>
+<td>A seam with fabric on both sides</td>
+<td>Normal: the inside of the surface</td>
+</tr>
+<tr>
+<td><strong>1×</strong></td>
+<td>Fabric on one side only, nothing on the other</td>
+<td>An <strong>open border</strong>: the edge of a hole or an opening</td>
+</tr>
+<tr>
+<td><strong>3× or more</strong></td>
+<td>Three pages glued to one spine</td>
+<td><strong>Broken</strong> ("non-manifold"): the surface splits in two directions</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Why it matters:</strong></p>
+<ul>
+<li><strong>Holes</strong> mean there's no "inside", so volume and inside/outside tests make no sense. (That's why numpy-stl warned that the mesh isn't closed.)</li>
+<li><strong>Broken edges</strong> confuse neighbour searches, normals and areas, and many tools refuse them.</li>
+</ul>
+<p><strong>Our wing:</strong> 2112 edges used 2× and 96 used 1×, with 0 broken.</p>
+<ul>
+<li>Check: 2112 × 2 + 96 × 1 = 4320 ✓ (every edge in the list is accounted for).</li>
+<li>The 96 open edges are <strong>48 around the root + 48 around the tip</strong>: exactly the two openings we expect for a half wing.</li>
+</ul>
+<h2 id='e00-check-2-euler-number-what-overall-shape-is-it'>Check 2: Euler number, "what overall shape is it?"</h2>
+<p><img alt="image.png" src="img/wing/e00_check2.png" /></p>
+<p><strong>What it checks:</strong> one number that sums up the overall shape:</p>
+<blockquote>
+<p><strong>Euler = V − E + F</strong> = points − edges + triangles</p>
+</blockquote>
+<p><strong>Small examples to build intuition:</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Shape</th>
+<th>V</th>
+<th>E</th>
+<th>F</th>
+<th>V − E + F</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One triangle (a flat piece with 1 border)</td>
+<td>3</td>
+<td>3</td>
+<td>1</td>
+<td><strong>1</strong></td>
+</tr>
+<tr>
+<td>Two triangles sharing an edge (still 1 border)</td>
+<td>4</td>
+<td>5</td>
+<td>2</td>
+<td><strong>1</strong></td>
+</tr>
+<tr>
+<td>A closed box (8 corners, 12 edges, 6 faces)</td>
+<td>8</td>
+<td>12</td>
+<td>6</td>
+<td><strong>2</strong></td>
+</tr>
+<tr>
+<td>Our half wing</td>
+<td>768</td>
+<td>2208</td>
+<td>1440</td>
+<td><strong>0</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The rule to remember</strong> (for shapes without a "handle" like a doughnut's hole):</p>
+<blockquote>
+<p><strong>Euler = 2 − number of openings</strong></p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Euler</th>
+<th>Openings</th>
+<th>Shape</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>0</td>
+<td>Closed, like a ball or a box</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>Like a bowl, or a flat sheet</td>
+</tr>
+<tr>
+<td>0</td>
+<td>2</td>
+<td>Like a tube (open at both ends)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Why it matters:</strong></p>
+<ul>
+<li>It <strong>confirms Check 1</strong> with a single number: two openings should give 0, and they do.</li>
+<li>It doesn't care about size or bending. Stretching or squashing the wing doesn't change it; only adding or closing
+  an opening does. So it's a quick "is this the shape I think it is?" test.</li>
+</ul>
+<p><strong>Our wing:</strong> 768 − 2208 + 1440 = <strong>0</strong> → a tube, open at the root and tip. ✓</p>
+<p><strong>Watch out:</strong> the rule assumes <strong>one connected piece</strong>. If a file holds two separate parts (e.g. a wing and a flap),
+their Euler numbers add up, so count the parts first.</p>
+<h2 id='e00-check-3-valence-how-regular-is-the-mesh'>Check 3: Valence, "how regular is the mesh?"</h2>
+<p><img alt="image.png" src="img/wing/e00_check3.png" /></p>
+<p><strong>What it checks:</strong> for every point, <strong>how many triangles touch it</strong>. That count is called the point's <em>valence</em>.</p>
+<p><strong>How it works:</strong> each triangle lists its 3 point numbers. Count how often each point number appears
+(<code>np.bincount(tri.ravel())</code>), and that's the valence of every point.</p>
+<p><strong>What the pattern means:</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Exactly 6 at every interior point</strong></td>
+<td><strong>Grid-made</strong>: a neat grid of four-sided cells, each cut into 2 triangles</td>
+</tr>
+<tr>
+<td><strong>A spread around 6</strong> (mostly 5, 6, 7)</td>
+<td><strong>Free-form</strong> (unstructured) mesh, made by an automatic mesher. Normal and fine</td>
+</tr>
+<tr>
+<td><strong>Very odd values</strong> (3 or 12 in the middle of the surface)</td>
+<td><strong>Squashed, thin triangles</strong> ("slivers"): poor quality in that spot</td>
+</tr>
+</tbody>
+</table></div>
+<p>Why 6? Six equal triangles fit perfectly around a point, like slices of a hexagon-shaped cake.</p>
+<p><strong>Why it matters:</strong></p>
+<ul>
+<li>It tells you <strong>how the mesh was made</strong>. Grid-made means the points form rows and columns, which lets you reshape them like an image later.</li>
+<li>Thin slivers give <strong>unreliable areas and normals</strong> and can cause trouble in simulations, so it's a quick quality check.</li>
+</ul>
+<p><strong>Our wing:</strong> 672 points with valence 6 (all the interior points) and 96 points with valence 3 (the 48 root + 48 tip
+points on the borders, which have fewer neighbours) → <strong>grid-made</strong>.</p>
+<h2 id='e00-check-4-bounding-box-how-big-which-way-which-half'>Check 4: Bounding box, "how big, which way, which half?"</h2>
+<p><img alt="image.png" src="img/wing/e00_check4.png" /></p>
+<p><strong>What it checks:</strong> the <strong>smallest box that fits around all the points</strong>. For each direction (x, y, z), find the
+smallest and largest value. The <strong>size</strong> in that direction = largest − smallest.</p>
+<p><strong>What to read from it:</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>How the box answers it</th>
+<th>Our wing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>What units?</strong></td>
+<td>Is the size realistic for a wing? 5 means metres; 5000 means millimetres</td>
+<td>5.1 m span → metres (W07 showed 5144 → mm)</td>
+</tr>
+<tr>
+<td><strong>Which axis is which?</strong></td>
+<td>The longest size is the span; the middle is the chord (flow direction); the smallest is the thickness</td>
+<td>y = span, x = chord, z = thickness</td>
+</tr>
+<tr>
+<td><strong>Half or full model?</strong></td>
+<td>Does one axis start exactly at 0? That's a mirror plane</td>
+<td>y starts at 0 → half model, root on the mirror plane</td>
+</tr>
+<tr>
+<td><strong>Surface or flat?</strong></td>
+<td>Is one size exactly 0? Then it's a flat 2D mesh, not a skin wrapped around a 3D object</td>
+<td>z size = 0.087 m → a real 3D skin</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Why it matters:</strong></p>
+<ul>
+<li><strong>Units affect every size</strong>: a wing in millimetres would give a span 1000× too big and an area 1,000,000× too big.</li>
+<li><strong>Ratios don't change with units</strong>: aspect ratio, taper and thickness ratio stay the same in mm or m, which is why
+  W07 didn't stand out in those features, only in the raw sizes.</li>
+<li><strong>Half models matter for totals</strong>: if the data is half a wing, the total area or force is doubled for the full aircraft. Forgetting this halves your answer.</li>
+</ul>
+<p><strong>Our wing:</strong> about <strong>0.96 × 5.1 × 0.09 m</strong>, y from 0 → metres, half model. ✓</p>
+<h2 id='e00-check-5-normals-is-each-triangle-facing-outwards'>Check 5: Normals, "is each triangle facing outwards?"</h2>
+<p><img alt="image.png" src="img/wing/e00_check5.png" /></p>
+<p><strong>What it checks:</strong> whether every triangle's <strong>normal</strong> points <strong>out of the wing</strong>.</p>
+<p><strong>What is a normal?</strong> An arrow that sticks straight out of a triangle at right angles, like a flagpole standing
+on a flat roof. Its length is set to 1, so only its <strong>direction</strong> matters.</p>
+<p><strong>How it's computed:</strong> take two edges of the triangle, from corner A to B and from A to C, and use the cross product:
+<code>normal = (B − A) × (C − A)</code>, then divide by its length. <strong>The order of the corners decides the direction:</strong> listing them
+anticlockwise (seen from outside) makes the arrow point outwards. Listing them in the opposite order flips it.</p>
+<p><strong>How I checked it on the wing:</strong> a wing's top should face <strong>up</strong> (normal z-part &gt; 0) and its bottom should face
+<strong>down</strong> (z-part &lt; 0). So I averaged the normals' z-part on the upper half and on the lower half.</p>
+<p><strong>Why it matters:</strong></p>
+<ul>
+<li>Force from pressure is added up triangle by triangle: <strong>force = − pressure × normal × area</strong>.
+  If the normals point <strong>inwards</strong>, every force flips, and <strong>lift comes out with the wrong sign</strong> (+0.5 becomes −0.5).</li>
+<li>"Inside or outside" tests, 3D rendering and some ML features (like curvature) also rely on the normal's direction.</li>
+<li>Again, nothing crashes: the numbers are just wrong.</li>
+</ul>
+<p><strong>Our wing:</strong> average z-part <strong>+0.96 on the top</strong> and <strong>−0.97 underneath</strong> → outwards. ✓
+(Bonus check: the normal I compute from the corners matches the <code>facet normal</code> written in the STL file.)</p>
+<h2 id='e00-do-the-checks-apply-to-all-2d-triangle-structures'>Do the checks apply to all 2D triangle structures?</h2>
+<p>There are <strong>two kinds</strong> of "2D triangle mesh":</p>
+<ul>
+<li><strong>A. Surface mesh</strong>: triangles wrapped around a 3D object (our wing skin, any STL).</li>
+<li><strong>B. Flat (planar) mesh</strong>: triangles lying flat in a plane, z = 0 (e.g. the space around an aerofoil slice in a 2D simulation).</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>A. Surface (wing skin)</th>
+<th>B. Flat mesh (z = 0)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Edges</td>
+<td>✅ Always. 1× edges = openings, 3×+ = broken</td>
+<td>✅ Always. The outer border and any cut-out are 1× edges, which is expected</td>
+</tr>
+<tr>
+<td>2. Euler</td>
+<td>✅ Always (one connected piece)</td>
+<td>✅ Same rule: outer edge + aerofoil hole = 2 borders → Euler = 0</td>
+</tr>
+<tr>
+<td>3. Valence</td>
+<td>✅ Always useful; "exactly 6" only for grid-made meshes</td>
+<td>✅ Same</td>
+</tr>
+<tr>
+<td>4. Bounding box</td>
+<td>✅ Always</td>
+<td>✅ Always, and it's how you <strong>spot</strong> a flat mesh: z size = 0</td>
+</tr>
+<tr>
+<td>5. Normals</td>
+<td>✅ Must point <strong>outwards</strong></td>
+<td>⚠️ "Outwards" doesn't apply: check they <strong>all point the same way</strong> (all +z), i.e. every triangle listed in the same turning direction</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Three caveats so you don't over-apply them:</strong></p>
+<ol>
+<li><strong>"Holes" aren't always mistakes.</strong> For a wing they're the root and tip; for a flat mesh, the domain's borders. Ask: <strong>are the openings where I expect them?</strong></li>
+<li><strong>The normal test above is wing-specific.</strong> General methods: for a <strong>closed</strong> mesh, the signed volume should be positive;
+   for <strong>any</strong> mesh, every shared edge should be walked in <strong>opposite directions</strong> by its two triangles (facing directions agree).</li>
+<li><strong>The Euler rule assumes one connected piece.</strong> If the file holds several separate parts (a wing plus a flap), count the parts first.</li>
+</ol>
+<blockquote>
+<p><strong>Say in the interview:</strong> "Before computing anything, I check the mesh: edge counts for holes and broken edges, the Euler
+number for overall shape, valence for how regular it is, the bounding box for units and half models, and the normals for
+direction, because a flipped normal flips the sign of the force. These work on any triangle mesh. For a flat mesh, I'd
+check that the normals are consistent rather than outward-facing."</p>
+</blockquote>
+<h2 id='e00-show-the-one-page-quick-review'>The five checks on one page</h2><details><summary>Show the one-page quick review</summary><h4>Check 1: Edges, "is the skin sewn together properly?"</h4>
+<p><strong>What it checks:</strong> how many triangles share each edge.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Edge used</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2×</td>
+<td>Normal: the inside of the surface</td>
+</tr>
+<tr>
+<td>1×</td>
+<td>A <strong>hole</strong> or open border</td>
+</tr>
+<tr>
+<td>3× or more</td>
+<td><strong>Broken</strong>: like three pages glued to one spine</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Why it matters:</strong> holes make volumes and "inside or outside" tests meaningless, and broken edges make normals and areas unreliable.
+<strong>Our wing:</strong> 2112 edges used 2× and 96 used 1×. The 96 are the openings at the root and tip, which is expected.</p>
+<h4>Check 2: Euler number, "what overall shape is it?"</h4>
+<p><strong>What it checks:</strong> <strong>V − E + F</strong> (points − edges + triangles). For a surface without "handles": <strong>Euler = 2 − number of openings</strong>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Euler</th>
+<th>Shape</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>Closed, like a ball</td>
+</tr>
+<tr>
+<td>1</td>
+<td>One opening, like a bowl</td>
+</tr>
+<tr>
+<td>0</td>
+<td>Two openings, like a tube</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Why it matters:</strong> it confirms what Check 1 suggests, using a single number. <strong>Our wing:</strong> 0 = a tube, open at the root and tip. ✓</p>
+<h4>Check 3: Valence, "how regular is the mesh?"</h4>
+<p><strong>What it checks:</strong> how many triangles touch each point.</p>
+<ul>
+<li>All interior points at exactly 6 → <strong>made from a neat grid</strong> (quads cut in two).</li>
+<li>A spread of values around 6 (5, 6, 7) → a <strong>free-form (unstructured)</strong> mesh, which is normal.</li>
+<li>Very odd values (3 or 12 in the middle of the surface) → squashed, poor-quality triangles there.</li>
+</ul>
+<p><strong>Our wing:</strong> all 6 inside, 3 on the borders → grid-made.</p>
+<h4>Check 4: Bounding box, "how big, which way, which half?"</h4>
+<p><strong>What it checks:</strong> the smallest and largest x, y, z.</p>
+<ul>
+<li><strong>Units:</strong> a 5 m wing showing as 5000 means millimetres. That's how W07 was caught.</li>
+<li><strong>Half model:</strong> y starting exactly at 0 means a mirror plane at the root.</li>
+<li><strong>Orientation:</strong> which axis is the span and which is the flow.</li>
+<li><strong>Flat or not:</strong> one size equal to 0 means a flat 2D mesh.</li>
+</ul>
+<p><strong>Our wing:</strong> about 0.96 × 5.1 × 0.09 m, y from 0 → metres, half model. ✓</p>
+<h4>Check 5: Normals, "is each triangle facing outwards?"</h4>
+<p><strong>What it checks:</strong> whether the facing arrows point out of the wing (top faces up, bottom faces down).
+<strong>Why it matters:</strong> force = −pressure × normal × area. If the normals face inwards, <strong>lift comes out with the wrong sign</strong>.
+Inside/outside tests and rendering also depend on it.
+<strong>Our wing:</strong> top +0.96, bottom −0.97 → outwards. ✓</p></details>
+<h2 id='e00-results-in-your-notebook'>Results in your notebook</h2>
+<p><strong>Mesh checks on one wing:</strong></p>
+<pre><code class="language-text">unique points: 768 | triangles: 1440 | ratio tri/points: 1.88
+Triangle count: 1440
+Bounding box: [ 0.          0.         -0.02355131] to [0.9559058  5.095824   0.06370682]
+edge use counts: {2: 2112, 1: 96}
+Euler V - E + F = 0
+triangles per point: {3: 96, 6: 672}
+bbox min: [ 0.     0.    -0.024] | bbox max: [0.956 5.096 0.064] | size: [0.956 5.096 0.087]
+mean n_z, upper half: 0.956 | lower half: -0.972
+</code></pre>
+<p><strong>The millimetre wing, caught by comparing spans:</strong></p>
+<pre><code class="language-text">median span: 4.5 m
+W07: span = 5144.3, which is 1143 times the median -&gt; check its units
+</code></pre>
+<p><strong>Cleaning the cases table:</strong></p>
+<pre><code class="language-text">start: 181 | after removing duplicates: 180 | after removing missing CL: 179
+</code></pre>
+<p><strong>Correlation of each input with CL:</strong></p>
+<p><img alt="Correlation with CL" src="img/wing/e00_correlation.png" /></p>
+<p><strong>Grouped cross-validation (5 folds by wing):</strong></p>
+<pre><code class="language-text">model    RMSE     MAE      R2
+0  baseline (average)  0.3450  0.2960 -0.0083
+1  linear (no helper)  0.0411  0.0288  0.9857
+2     linear + helper  0.0411  0.0288  0.9857
+3       boosted trees  0.0440  0.0323  0.9836
+4       random forest  0.0468  0.0321  0.9814
+</code></pre>
+<p><strong>Parity plot and errors against the inputs:</strong></p>
+<p><img alt="Parity and errors" src="img/wing/e00_parity.png" /></p>
+<p><strong>The hardest wings:</strong></p>
+<pre><code class="language-text">wing_id  average_miss
+27     W27        0.1138
+17     W17        0.0832
+8      W08        0.0819
+25     W25        0.0681
+5      W05        0.0580
+is W07 (the rescaled wing) among the worst 5? False
+</code></pre>
+<p><strong>The new wing:</strong></p>
+<pre><code class="language-text">predicted CL at 5 deg: 0.520  (typical error: about ±0.047, from the grouped cross-validation)
+</code></pre>
+<h2 id='e00-two-things-to-fix-before-the-mock-found-in-review'>Two things to fix before the mock (found in review)</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>What the notebook shows</th>
+<th>Why it happens</th>
+<th>The fix</th>
+<th>Result after the fix (reviewed copy)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"linear (no helper)" and "linear + helper" score <strong>exactly the same</strong> (RMSE 0.0411)</td>
+<td>the helper column <code>alpha_x_k</code> is never created, so <code>FEATURES</code> and <code>FEATURES_NO_HELPER</code> are the same list</td>
+<td>in Section 8, add <code>alpha_x_k = radians(alpha_deg) × AR / (AR + 2)</code> and put it in <code>FEATURES</code> only</td>
+<td>linear + helper becomes the best model: <strong>RMSE ≈ 0.016</strong> (R² ≈ 0.998)</td>
+</tr>
+<tr>
+<td><code>best = "random forest"</code> is typed by hand, although linear scored lower (0.0411 vs 0.0468)</td>
+<td>the choice isn't read from the scores</td>
+<td><code>best = results_df.loc[results_df["RMSE"].idxmin(), "model"]</code></td>
+<td>the new wing comes out at <strong>CL ≈ 0.580 at 5°</strong> (true ≈ 0.595), instead of 0.520</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Say:</strong> <em>"Two models giving identical scores is a clue, not a coincidence: it usually means they received the same
+inputs. And I never type the winner by hand; I read it from the validation table, so the choice can't drift from the
+evidence."</em></p>
 <h1 id='e01-exercise-01-2d-b-quad-structured-wing-meshes-predict-the-pressure-field'>Exercise 01 · 2D-B · Quad (structured) wing meshes → predict the pressure field</h1>
 <p class='lead'>&quot;Each VTK file is one wing at one angle of attack: a surface of four-sided cells (quads) laid out like a grid, 16 rows along the span × 48 columns around the aerofoil, with the pressure coefficient Cp stored at the points. Every wing uses the same grid, so the same point number means the same place on every wing.&quot;</p>
 <h2 id='e01-the-brief-the-questions-to-ask-and-the-plan'>The brief, the questions to ask, and the plan</h2>
