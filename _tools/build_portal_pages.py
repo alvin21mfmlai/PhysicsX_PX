@@ -32,6 +32,10 @@ details[open] > summary { margin-bottom:6px; }
        color:var(--muted); margin-left:6px; vertical-align:middle; }
 .say { border-left:3px solid var(--accent); padding:4px 12px; margin:8px 0; }
 .say .from { color:var(--muted); font-size:0.85rem; }
+pre.out { background:transparent; border:1px dashed var(--line); color:var(--muted); font-size:0.82rem; }
+details.drill > summary { font-weight:600; }
+.drill-group { margin-top:18px; }
+.note { color:var(--muted); font-size:0.9rem; }
 """
 
 
@@ -375,10 +379,132 @@ def notebook_section(path, number):
     return title, summary, parts, prefix
 
 
+DRILL_KEY = re.compile(r"^\*\*([A-E]\d+[a-c]?)(?: ·|\.)")
+
+
+def drill_questions(nb, start, stop):
+    """Part B questions: paragraph starting **A01 · ...** or **C1a.** -> {key: paragraph}."""
+    found = {}
+    for c in nb.cells[start:stop]:
+        if c.cell_type != "markdown":
+            continue
+        for para in re.split(r"\n\s*\n", c.source):
+            para = para.strip()
+            m = DRILL_KEY.match(para)
+            if m:
+                key = m.group(1)
+                found[key] = para
+                short = re.match(r"^([A-E]\d)[a-c]$", key)
+                if short and short.group(1) not in found:
+                    found[short.group(1)] = para
+    return found
+
+
+def short_output(cell, max_lines=14):
+    text = stream_text(cell).rstrip()
+    lines = [l for l in text.split("\n") if not l.startswith("⏱️")]
+    if len(lines) > max_lines:
+        lines = lines[:max_lines] + ["…"]
+    return "\n".join(lines)
+
+
+def drill_section(path, number):
+    """Notebooks 09-13: brief, Part A notes with diagrams, then every drill as a collapsible worked answer."""
+    nb = nbformat.read(path, as_version=4)
+    marks = split_parts(nb)
+    prefix = f"e{number}"
+    title_cell = nb.cells[0].source.strip().split("\n")
+    title = re.sub(r"^#\s*", "", title_cell[0]).replace("**", "")
+    summary = " ".join(l.strip() for l in title_cell[1:] if l.strip())
+    parts = ["## How to use it\n\n" + without_first_table(nb.cells[1].source)]
+    for c in nb.cells[marks["A"] + 1: marks["B"]]:
+        if c.cell_type == "markdown":
+            save_attachments(c)
+            parts.append(fix_images(c.source.strip()))
+    questions = drill_questions(nb, marks["B"], marks["C"])
+
+    entries, current = [], None
+    def close():
+        if current is not None:
+            entries.append(current)
+    for c in nb.cells[marks["C"] + 1:]:
+        if c.cell_type == "code":
+            if c.source.strip().endswith("summary()") and len(c.source.strip().split("\n")) <= 2:
+                continue
+            if current is None:
+                current = {"kind": "item", "title": "Setup: libraries and helpers", "blocks": []}
+            current["blocks"].append(("code", c.source, short_output(c)))
+            continue
+        buffer = []
+        for line in c.source.split("\n"):
+            m = re.match(r"^(#{2,3})\s+(.*)", line)
+            if m:
+                if buffer and current is not None and "".join(buffer).strip():
+                    current["blocks"].append(("md", "\n".join(buffer).strip()))
+                buffer = []
+                close()
+                head = m.group(2).strip()
+                key = re.match(r"^([A-E]\d+[a-c]?|C\d|Q\d)\b", head)
+                current = {"kind": "item", "title": head, "blocks": [],
+                           "question": questions.get(key.group(1)) if key and number != "13" else None}
+            else:
+                buffer.append(line)
+        text = "\n".join(buffer).strip()
+        if text:
+            if current is None:
+                current = {"kind": "item", "title": "Setup: libraries and helpers", "blocks": []}
+            current["blocks"].append(("md", text))
+    close()
+    # a heading with nothing under it is a group label (Round 1, File 1 ...)
+    for e in entries:
+        if not e["blocks"]:
+            e["kind"] = "group"
+    drill_title = re.compile(r"^([A-E]\d+[a-c]?|C\d|Q\d)\b")
+    tail_parts = []
+    kept = []
+    for e in entries:
+        is_extra = (e["kind"] == "item" and not drill_title.match(e["title"]) and not e["title"].startswith("Setup")
+                    and all(b[0] == "md" for b in e["blocks"]))
+        if is_extra:
+            tail_parts.append("## " + e["title"] + "\n\n" + "\n\n".join(b[1] for b in e["blocks"]))
+        else:
+            kept.append(e)
+    n_items = sum(1 for e in kept if e["kind"] == "item" and drill_title.match(e["title"]))
+    parts.append(("DRILLS", f"Worked answers ({n_items} drills)", kept))
+    parts.extend(tail_parts)
+    return title, summary, parts, prefix
+
+
+def final_section(path, number):
+    """Notebook 14: all the study-guide markdown, the GP demo (code in a fold, the figure shown) and the checklist."""
+    nb = nbformat.read(path, as_version=4)
+    marks = split_parts(nb)
+    prefix = f"e{number}"
+    title_cell = nb.cells[0].source.strip().split("\n")
+    title = re.sub(r"^#\s*", "", title_cell[0]).replace("**", "")
+    summary = " ".join(l.strip() for l in title_cell[1:] if l.strip())
+    parts = ["## How to use it\n\n" + without_first_table(nb.cells[1].source)]
+    for c in nb.cells[marks["A"] + 1:]:
+        if c.cell_type == "markdown":
+            save_attachments(c)
+            parts.append(fix_images(re.sub(r"^---\s*\n#\s*Part B · ", "## ", c.source.strip())))
+        else:
+            imgs = output_images(c)
+            names = []
+            for k, data in enumerate(imgs):
+                name = f"e{number}_gp_demo{k or ''}.png"
+                (IMG_DIR / name).write_bytes(base64.b64decode(data))
+                names.append(name)
+            parts.append(("FIGCODE", c.source, short_output(c), names))
+    return title, summary, parts, prefix
+
+
 def render_section(title, summary, parts, prefix, toc):
     h1_id = slug(title, prefix)
     toc.append(("h1", h1_id, title))
-    out = [f"<h1 id='{h1_id}'>{html.escape(title)}</h1>", f"<p class='lead'>{html.escape(summary)}</p>"]
+    lead = md_to_html(summary)
+    lead = lead[3:-4] if lead.startswith("<p>") and lead.endswith("</p>") else html.escape(summary)
+    out = [f"<h1 id='{h1_id}'>{html.escape(title)}</h1>", f"<p class='lead'>{lead}</p>"]
     for p in parts:
         if isinstance(p, str):
             out.append(heading_ids(wrap_tables(md_to_html(p)), prefix, toc))
@@ -413,13 +539,45 @@ def render_section(title, summary, parts, prefix, toc):
                 items += md_to_html(task)
                 items += f"<details><summary>Solution</summary><pre><code>{html.escape(sol)}</code></pre></details>"
             out.append(f"<h2 id='{hid}'>{html.escape(label)}</h2>{items}")
+        elif kind == "DRILLS":
+            _, label, entries = p
+            hid = slug(label, prefix)
+            toc.append(("h2", hid, label))
+            items = ("<p class='note'>Each drill: the question, then the 🎯 Answer line, ⚡ Say this, the worked cell and "
+                     "its output. Open one only after your own timed attempt.</p>")
+            for e in entries:
+                head = md_to_html(e["title"])[3:-4]
+                if e["kind"] == "group":
+                    items += f"<h3 class='drill-group'>{head}</h3>"
+                    continue
+                inner = ""
+                if e.get("question"):
+                    inner += "<div class='say'><div class='from'>The question</div>" + md_to_html(e["question"]) + "</div>"
+                for b in e["blocks"]:
+                    if b[0] == "md":
+                        inner += wrap_tables(md_to_html(b[1]))
+                    else:
+                        inner += f"<pre><code>{html.escape(b[1])}</code></pre>"
+                        if b[2].strip():
+                            inner += f"<pre class='out'>{html.escape(b[2])}</pre>"
+                items += f"<details class='drill'><summary>{head}</summary>{inner}</details>"
+            out.append(f"<h2 id='{hid}'>{html.escape(label)}</h2>{items}")
+        elif kind == "FIGCODE":
+            _, src, text_out, names = p
+            for name in names:
+                out.append(f"<img src='img/wing/{name}' alt='GP demo'>")
+            body = f"<pre><code>{html.escape(src)}</code></pre>"
+            if text_out.strip():
+                body += f"<pre class='out'>{html.escape(text_out)}</pre>"
+            out.append(f"<details><summary>The demo code and its printout</summary>{body}</details>")
     return "\n".join(out)
 
 
-INTRO = """# Wing mesh exercises: the study guides (00–08)
+INTRO = """# Wing mesh exercises: the study guides (00–14)
 
 *Built on 6 December 2026 from your own 2D-A notebook (00) and the eight exercise notebooks in
-`PhysicsX_Wing_Mesh_Exercises.zip` (01–08). Each section below is that notebook's study guide: the brief and plan, the 📘 notes with their diagrams, the checkpoint numbers
+`PhysicsX_Wing_Mesh_Exercises.zip` (01–08); notebooks 09–14 (the focused drills, from `PhysicsX_Drills_AddOn.zip`) added
+on 7 December 2026. Each section below is that notebook's study guide: the brief and plan, the 📘 notes with their diagrams, the checkpoint numbers
 for every task, the Say boxes from the worked solution, and the deployment answer, 60-second wrap-up and follow-up
 questions. The code itself stays in the notebooks.*
 
@@ -434,6 +592,26 @@ questions. The code itself stays in the notebooks.*
 | 06 | FastAPI | STL wings (2D-A data) | Shared feature module, model card, FastAPI, TestClient, pytest, uvicorn, Docker, monitoring |
 | 07 | Cold-start mock | npz geometry + pressure in Pa | A timed 60-minute mock with a self-scorecard |
 | 08 | Quick-fire | — | 30 spoken questions with model answers, 8 code quick-fires with solutions |
+| 09 | Drills A · compute one value | files from 01–04 + a two-body STL | 20 timed "one number" questions with an answer checker: area, planform, chord, volume, bodies, peak suction, lift, nearest point, wall faces |
+| 10 | Drills B · what is each field? | 6 unlabelled files | Headerless CSV, Tecplot FE, nested JSON with ids, cryptic npz, OFF, pressure taps: identify, then prove with two numbers |
+| 11 | Drills C · raw arrays → mesh | flat lists, count-prefixed cells, offsets, soup | Building meshes by hand (no mesh library), boundary loops, writing STL, degenerate quads |
+| 12 | Drills D · pandas on mesh tables | long element table + node table | Pivot, duplicates, the anti-join, validated merges, groupby per element |
+| 13 | Drills E · vague-question mini-mocks | STL, npz + runs, VTU | 3 × 20-minute rounds of deliberately vague questions; the check says which reading you gave |
+| 14 | Set F · the later rounds | — | A 10-minute ALF talk (C/P/D/Y labels), 5 STAR skeletons, the GP uncertainty answer with a demo, preprocessing, questions to ask |
+
+## The drills (09–14): why, and the 2-day plan
+
+Past candidates describe the live coding as short, concrete mesh questions, often vague on purpose, where the
+interviewers want **one specific answer**: compute a value on a mesh, say what each field in a file means, turn flat
+vertex data into a mesh, simple pandas on mesh tables. Notebooks 09–13 drill exactly that, with **69 checked answers**
+(`check("A01", answer)` says ✅ or ❌ and your time, without showing the answer). Every worked answer opens with the
+**🎯 Answer line**: number + units + one assumption, said before anything else.
+
+| Day | Morning | Evening |
+|---|---|---|
+| Mon 7 Dec | 09 round 1 (A01–A10) · 10 files 1–3 | 09 round 2 (A11–A20) · type the 8 helpers from memory |
+| Tue 8 Dec | 10 files 4–6 · 11 (C1–C8) | 12 (D1–D4) · 13 round 1 · fill the 14 brackets |
+| Wed 9 Dec | redo your 5 slowest A drills · 13 round 2 | 13 round 3 as a warm-up · the 14 cue card · rest |
 
 ## Key numbers to expect
 
@@ -515,20 +693,26 @@ def main():
     toc = []
     intro_html = wrap_tables(md_to_html(INTRO))
     intro_html = intro_html.replace("<h1>", "<h1 id='wing-mesh-exercises'>", 1)
-    toc.append(("h1", "wing-mesh-exercises", "Wing mesh exercises: the study guides (00–08)"))
+    toc.append(("h1", "wing-mesh-exercises", "Wing mesh exercises: the study guides (00–14)"))
     intro_html = heading_ids(intro_html.replace("<h1 id='wing-mesh-exercises'>", "<h1 id='wing-mesh-exercises'>"), "intro", toc)
     sections = [intro_html]
-    for path in sorted(NB_DIR.glob("0[0-8]_*.ipynb")):
+    for path in sorted(NB_DIR.glob("[01][0-9]_*.ipynb")):
         number = path.name[:2]
+        if int(number) > 14:
+            continue
         if number == "00":
             title, summary, parts, prefix = notebook00_section(path)
+        elif "09" <= number <= "13":
+            title, summary, parts, prefix = drill_section(path, number)
+        elif number == "14":
+            title, summary, parts, prefix = final_section(path, number)
         else:
             title, summary, parts, prefix = notebook_section(path, number)
         sections.append(render_section(title, summary, parts, prefix, toc))
     aside = "".join(f"<a class='{lvl}' href='#{hid}'>{html.escape(text)}</a>" for lvl, hid, text in toc)
     page = ("<!DOCTYPE html>\n<html lang=\"en\"><head><meta name=\"robots\" content=\"noindex, nofollow\"><meta charset=\"utf-8\">\n"
             "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n"
-            "<title>Wing mesh exercises: study guides 00–08</title><style>" + css + EXTRA_CSS + "</style></head>\n"
+            "<title>Wing mesh exercises: study guides 00–14</title><style>" + css + EXTRA_CSS + "</style></head>\n"
             "<body><button class=\"menu\" id=\"menu\">Contents</button>\n<div class=\"layout\"><aside>"
             "<input id=\"filter\" type=\"search\" placeholder=\"Filter the contents…\" aria-label=\"Filter the contents\">\n"
             + aside + "</aside><main>" + "\n".join(sections) + "</main></div>" + tail)
