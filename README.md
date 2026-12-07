@@ -23,3 +23,33 @@ Plain HTML pages, no build step. `vercel.json` tells Vercel to serve the files a
   (`j_*.png`, `e14_gp_demo.png`). Rebuilt with the same `_tools/build_portal_pages.py`.
 - Later on 7 December: each drill fold now shows its 💡 concept note, and the worked code carries a comment on every line
   (long lines wrap so the comments stay visible).
+
+## Added on the evening of 7 December 2026
+
+- `alf-brief.html`: "ALF in four pages", two condensed guides from the revised ALF manuscript (5 December 2026):
+  Part 1 MLOps and Part 2 FastAPI, each with a one-minute spoken answer, follow-ups and a bridge to PhysicsX.
+- `downloads/ALF_MLOps_in_four_pages.pdf` and `downloads/ALF_FastAPI_in_four_pages.pdf`: the same guides on A4
+  (four pages each).
+- Sources: `_tools/alf_brief/*.md`. Rebuild with `python _tools/build_alf_brief.py` (page only) or
+  `python _tools/build_alf_brief.py --pdf` (PDFs too; needs `playwright` and `pypdf`).
+- These pages contain unpublished manuscript results and internal implementation facts: commit them only while
+  this repository is private.
+
+## Added on 8 December 2026
+
+- `alf-deep-dive.html`: "ALF deep dive", four detailed parts: 1 the models (EKF–DBN, the forecasting library and
+  random forests, STL + SPC, event rules, physics, results); 2 MLOps in ALF, component by component; 3 FastAPI in
+  ALF, component by component, with a runnable service and tests; 4 MLOps and FastAPI in general and combined.
+  Facts are tagged 📄 published, ✅ confirmed, 🛠️ design, ✏️ check.
+- `downloads/ALF_Deep_Dive_1_Models.pdf` … `ALF_Deep_Dive_4_MLOps_and_FastAPI_General.pdf` (A4) and
+  `downloads/alf_deep_dive_code.zip` (the six tested examples, requirements and a README).
+- Sources: `_tools/alf_deep/src/*.md` (a `<!-- code: name.py -->` line pulls in `_tools/alf_deep/code/name.py`).
+  Rebuild with `python _tools/build_alf_deep_dive.py` (add `--pdf` for the PDFs). Run the examples before rebuilding.
+- Like the brief, these pages contain unpublished manuscript results and internal implementation facts: commit them
+  only while this repository is private.
+- `wing-exercises.html`: drills 09–14 revised in another chat (Set D now uses dictionaries and sets instead of
+  pandas; Set A counts separate bodies with a flood fill; the helpers section updated). That rebuild had dropped
+  Exercise 00 (Alvin's own 2D-A notebook: the 11-step workflow and the five mesh checks); it has been restored in
+  the merged page, in its original place. When rebuilding with `_tools/build_portal_pages.py`, include the 00
+  notebook in the notebook list, or Exercise 00 will drop out again.
+

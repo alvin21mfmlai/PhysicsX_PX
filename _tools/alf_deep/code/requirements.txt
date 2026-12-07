@@ -1,0 +1,8 @@
+numpy
+pandas
+scikit-learn
+fastapi[standard]
+pydantic
+httpx
+pytest
+mlflow>=3

@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta name="robots" content="noindex, nofollow"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALF in four pages: MLOps and FastAPI</title><style>
+:root { --bg:#ffffff; --fg:#1d2733; --muted:#5b6876; --line:#d9e0e7; --card:#f6f8fa; --accent:#1f6fd0;
+        --mark:#fff2b3; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg:#12171d; --fg:#e6ebf0; --muted:#9aa7b4; --line:#2b3540; --card:#1a2129; --accent:#6aa9f0;
+          --mark:#5a4a00; }
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 16px; }
+body { margin:0; background:var(--bg); color:var(--fg);
+       font:16px/1.62 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.layout { display: grid; grid-template-columns: 290px minmax(0, 1fr); max-width: 1280px; margin: 0 auto; }
+aside { position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto; padding: 18px 14px 40px 18px;
+        border-right: 1px solid var(--line); font-size: 0.9rem; }
+aside input { width: 100%; padding: 7px 9px; border: 1px solid var(--line); border-radius: 6px;
+              background: var(--card); color: var(--fg); font: inherit; margin-bottom: 10px; }
+aside a { display: block; color: var(--fg); text-decoration: none; padding: 2px 0; }
+aside a.h1 { font-weight: 650; margin-top: 10px; }
+aside a.h2 { color: var(--muted); padding-left: 12px; }
+aside a:hover { color: var(--accent); }
+main { padding: 26px 34px 90px; min-width: 0; overflow-wrap: break-word; }
+h1 { font-size: 1.65rem; margin: 46px 0 10px; padding-top: 18px; border-top: 2px solid var(--line); line-height: 1.25; }
+main > h1:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+h2 { font-size: 1.22rem; margin: 32px 0 8px; }
+h3 { font-size: 1.04rem; margin: 22px 0 6px; }
+p, li { max-width: 78ch; }
+a { color: var(--accent); }
+.tw { overflow-x: auto; margin: 10px 0; }
+table { border-collapse: collapse; font-size: 0.93rem; }
+th, td { border: 1px solid var(--line); padding: 5px 10px; text-align: left; vertical-align: top; }
+th { background: var(--card); }
+code { overflow-wrap: break-word; background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; font-size: 0.9em; }
+pre { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 11px 13px;
+      overflow-x: auto; font-size: 0.86rem; line-height: 1.5; }
+pre code { border: 0; padding: 0; background: none; font-size: inherit; }
+blockquote { margin: 10px 0; padding: 2px 14px; border-left: 3px solid var(--line); color: var(--muted); }
+mark { background: var(--mark); color: inherit; }
+.menu { display: none; }
+@media (max-width: 900px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .tw table { min-width: 620px; }
+  aside { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line); display: none; }
+  aside.open { display: block; }
+  .menu { display: block; margin: 12px 16px 0; padding: 7px 12px; border: 1px solid var(--line); border-radius: 6px;
+          background: var(--card); color: var(--fg); font: inherit; }
+  main { padding: 16px 16px 70px; }
+}
+@media print { aside, .menu { display: none; } .layout { display: block; } pre { white-space: pre-wrap; } }
+
+main blockquote { border-left:3px solid var(--accent); margin:12px 0; padding:4px 14px; background:var(--card);
+                  border-radius:0 8px 8px 0; }
+main pre, main pre code { white-space:pre-wrap; overflow-wrap:anywhere; }
+.lead { color:var(--muted); font-style:italic; }
+.downloads a { display:inline-block; margin:4px 10px 4px 0; padding:6px 12px; border:1px solid var(--line);
+               border-radius:8px; background:var(--card); text-decoration:none; }
+</style></head>
+<body><button class="menu" id="menu">Contents</button>
+<div class="layout"><aside><input id="filter" type="search" placeholder="Filter the contents…" aria-label="Filter the contents">
+<a class='h1' href='#intro-alf-in-four-pages-mlops-and-fastapi'>ALF in four pages: MLOps and FastAPI</a><a class='h1' href='#mlops-alf-in-four-pages-the-mlops-story'>ALF in four pages: the MLOps story</a><a class='h2' href='#mlops-1-the-problem-and-the-machine-learning-that-answers-it'>1. The problem, and the machine learning that answers it</a><a class='h2' href='#mlops-2-the-ml-pipeline-in-production'>2. The ML pipeline in production</a><a class='h2' href='#mlops-3-keeping-it-right-monitoring-retraining-and-honest-evaluation'>3. Keeping it right: monitoring, retraining and honest evaluation</a><a class='h2' href='#mlops-4-deployment-and-release'>4. Deployment and release</a><a class='h2' href='#mlops-say-it-in-about-a-minute'>Say it in about a minute</a><a class='h2' href='#mlops-likely-follow-ups'>Likely follow-ups</a><a class='h2' href='#mlops-the-bridge-to-physicsx'>The bridge to PhysicsX</a><a class='h1' href='#fastapi-alf-in-four-pages-the-fastapi-story'>ALF in four pages: the FastAPI story</a><a class='h2' href='#fastapi-1-where-the-api-sits-in-a-system-like-alf'>1. Where the API sits in a system like ALF</a><a class='h2' href='#fastapi-2-the-interface-mapped-to-the-ml-steps'>2. The interface, mapped to the ML steps</a><a class='h2' href='#fastapi-3-the-design-decisions-that-matter'>3. The design decisions that matter</a><a class='h2' href='#fastapi-4-deployment-and-the-answer-in-a-minute'>4. Deployment, and the answer in a minute</a><a class='h2' href='#fastapi-say-it-in-about-a-minute'>Say it in about a minute</a><a class='h2' href='#fastapi-likely-follow-ups'>Likely follow-ups</a><a class='h2' href='#fastapi-the-bridge-to-physicsx'>The bridge to PhysicsX</a></aside><main><h1 id='intro-alf-in-four-pages-mlops-and-fastapi'>ALF in four pages: MLOps and FastAPI</h1>
+<p>Two short guides on my ALF work, written to be read in ten minutes each and said out loud naturally. Each one
+focuses on the machine learning that answers the problem (forecasting normal behaviour, turning residuals into
+events, localising with the hydraulic model) and on the engineering that puts it into production.</p>
+<ul>
+<li><strong>Part 1 · MLOps</strong>: the problem and the ML formulation, the production pipeline, monitoring and retraining,
+  honest evaluation, deployment and release.</li>
+<li><strong>Part 2 · FastAPI</strong>: where the API sits, the endpoints mapped to the ML steps, the design decisions, deployment.</li>
+</ul>
+<p>Each part ends with a one-minute spoken answer, likely follow-up questions and a bridge to PhysicsX.</p>
+<p class='downloads'>Printable versions: <a href='downloads/ALF_MLOps_in_four_pages.pdf'>⬇ ALF_MLOps_in_four_pages.pdf</a> <a href='downloads/ALF_FastAPI_in_four_pages.pdf'>⬇ ALF_FastAPI_in_four_pages.pdf</a></p>
+<h1 id='mlops-alf-in-four-pages-the-mlops-story'>ALF in four pages: the MLOps story</h1>
+<p><em>How to use this: read the one-minute answer near the end first, then the four sections behind it. What I state
+as ALF's comes from my manuscript (revised 5 December 2026) or from implementation facts I have confirmed.
+Where I describe how I would build or improve something, I say so.</em></p>
+<h2 id='mlops-1-the-problem-and-the-machine-learning-that-answers-it'>1. The problem, and the machine learning that answers it</h2>
+<p>Water utilities lose treated water through leaks nobody can see. A burst shows up on the street. A slow leak
+under a road can run for weeks, and its signal is buried under normal demand, pump switching and the odd
+unrecorded valve operation. A utility has a few dozen flow and pressure sensors spread over tens to hundreds of
+kilometres of pipe, plus a hydraulic model of the network. ALF (AI Leak Finder) answers one question, several
+times a day: <em>is something abnormal happening in this zone, and where should a crew go and look?</em></p>
+<p>This is not an ordinary supervised problem. Labelled leaks are rare, and the ones we know about are the ones
+somebody happened to find. Plenty of things look like a leak and aren't: a drifting sensor, a new pump schedule,
+a hydrant being flushed. So instead of training a classifier to recognise leaks, ALF learns what <em>normal</em> looks
+like, and treats a lasting departure from normal as evidence.</p>
+<p>It does that with two models that play different roles.</p>
+<ul>
+<li><strong>The data-driven model</strong> forecasts, for every sensor, what it should read over the coming period, from its
+  own history: time of day, day of week, recent values. The gap between what we measured and what we expected is
+  the residual. A leak shows up as flow running higher and pressure running lower than expected, for a while, at
+  sensors that are connected to each other through the pipes.</li>
+<li><strong>The physics-based model</strong> is a calibrated hydraulic model of the network. The forecast tells us <em>when</em>
+  behaviour departed from normal. The hydraulic model tells us <em>where</em> an extra withdrawal would have to be to
+  produce the pattern of pressure drops we saw.</li>
+</ul>
+<pre><code class="language-text">sensor data ─► clean and align ─► forecast per sensor ─► residuals ─► event rules ─► event
+                                                                                      │
+              calibrated hydraulic model ◄──── pressure drops of the event ◄──────────┘
+                         │
+              candidate pipes and hotspots ─► operator review ─► field outcome
+</code></pre>
+<p>In everyday terms: the forecast is like knowing a friend's commute well enough to notice when they're late. The
+hydraulic model is the road map that tells you which routes could explain the delay.</p>
+<h2 id='mlops-2-the-ml-pipeline-in-production'>2. The ML pipeline in production</h2>
+<p><strong>Data in.</strong> Everything starts with matching each sensor to the right element of the hydraulic model: the right
+junction and elevation for a pressure sensor, the right pipe and direction for a flow meter. Get that wrong and
+the model reports a discrepancy that is really a mapping mistake. Incoming records are then cleaned:</p>
+<ul>
+<li>short gaps are filled from the same time in the previous operating cycle;</li>
+<li>identical duplicates are reduced to one record, and conflicting ones are averaged;</li>
+<li>irregular timestamps are interpolated onto a fixed time grid;</li>
+<li>values outside plausible limits, or stuck at one value for too long, are flagged as a possible sensor failure.</li>
+</ul>
+<p>A documented alternative fills gaps with the average of the same weekday and time over the previous four weeks.
+Which one a deployment uses is a configuration choice. One point I always make: a filled-in value keeps the
+computation running, but it is not evidence of anything physical.</p>
+<p><strong>Features and models.</strong> Each sensor gets its own model. Our forecasting library compares statistical,
+machine-learning and deep-learning options on that sensor's data. The machine-learning pipeline builds windows of
+past values, standardises them, adds Fourier terms so the model can represent daily and weekly cycles, and undoes
+the scaling after prediction. Model selection is chronological: train on the past, evaluate on a later period,
+because a random split would let the model peek at the future. In the Singapore deployment the main predictor is
+an EKF–DBN, a deep belief network paired with an extended Kalman filter, which produces 24-hour forecasts of flow
+and pressure. A statistical-process-control branch (seasonal decomposition, then X-bar, CUSUM or EWMA charts) is
+an alternative way to flag outliers.</p>
+<p><strong>From residuals to events.</strong> The model doesn't decide what counts as a leak; explicit rules do. Residuals become
+outliers against configured limits, and outliers become an event when they persist within an event window, for
+example high flow and low pressure at the same time. One sensor on its own is evidence, not a conclusion.
+Constant offsets, changes in the shape of a pressure profile, and shifts across the whole network are screened
+separately, because they usually point to a sensor or an operational change. Because the rules live outside the
+model, an engineer can read them, and we can change a threshold without retraining anything.</p>
+<p><strong>Localisation.</strong> For each event we take every pressure sensor's average drop against its baseline, interpolate
+those drops to the junctions that have no sensor using distance <em>along the pipes</em> rather than straight-line
+distance, and trace connected junctions outwards from the peaks to form candidate areas. If an area is still too
+large, a genetic algorithm places candidate leaks in the hydraulic model and keeps the combinations that best
+reproduce the measured heads and flows. This step is expensive, so it runs in parallel. In the published
+Singapore case it needed about 60,000 trials: 16 minutes on one core, and 4 minutes with six workers.</p>
+<h2 id='mlops-3-keeping-it-right-monitoring-retraining-and-honest-evaluation'>3. Keeping it right: monitoring, retraining and honest evaluation</h2>
+<p><strong>Two feedback loops.</strong> The fast loop is model fit. Every day we compare predictions and simulations with what
+the sensors measured, and report the error per zone. It needs no labels, so it tells us quickly whether the
+models still describe the network. We prefer absolute errors here, because percentage errors blow up when a
+reading is close to zero. The slow loop is the field. A crew investigates, and the result comes back as one of
+four outcomes: a confirmed leak, an operational event, a sensor problem, or unresolved. Only that loop tells us
+whether the alerts are useful. Today, reconciling it is led by operators; the system doesn't learn from it
+automatically.</p>
+<p><strong>A low error isn't the goal.</strong> This is one of the points I most like to make: a lower forecasting error does not,
+on its own, mean leaks are detected more reliably. The forecaster's job is to describe normal behaviour well
+enough that departures stand out. So the training window, the update schedule and the event rules each need a
+decision of their own.</p>
+<p><strong>The trap in retraining.</strong> The most recent data may contain an anomaly nobody has resolved yet. If a leak has
+been running for a week and we refit the forecaster on that week, the leak becomes "normal" and the residual
+quietly disappears. So routine refitting has to be kept apart from the event periods it is meant to judge. We
+also distinguish <em>refitting</em> a chosen model on new data, which is routine, from <em>reselecting</em> the model family or
+its hyperparameters, which is a bigger decision.</p>
+<p><strong>Shared inputs are not independent evidence.</strong> A drifting pressure sensor can distort both the learned forecast
+and the hydraulic calibration. When the two models agree, that is useful, but it isn't independent confirmation
+if both were fed the same faulty measurement. That's why model-health reports keep the affected sensors and
+periods visible instead of averaging them away.</p>
+<p><strong>Evaluating it honestly.</strong> ALF has been deployed at five utilities in North America, Europe and Asia. Across 43
+event records from three of them:</p>
+<ul>
+<li>25 placed ALF's result within 500 m of the reported event;</li>
+<li>10 gave wider bounds or intervals;</li>
+<li>5 were described as "on spot";</li>
+<li>3 fell inside the reported candidate area.</li>
+</ul>
+<p>What we can't report yet is sensitivity or a false-alert rate, because the records don't include every alert and
+every confirmed event. Being clear about that difference, localisation evidence against detection performance,
+matters more to me than any headline number. The fix is MLOps discipline:</p>
+<ul>
+<li>register monitored periods, model versions and alert-grouping rules up front;</li>
+<li>keep every alert, including the unresolved ones;</li>
+<li>store, with each event, the versions of both the forecaster and the hydraulic baseline that produced it, so we
+  can later tell whether a change in the models changed the conclusion.</li>
+</ul>
+<h2 id='mlops-4-deployment-and-release'>4. Deployment and release</h2>
+<p><strong>How it runs.</strong> ALF is a 24/7 commercial cloud application, deployed on Kubernetes on Microsoft Azure. The
+backend follows a SAGA pattern with an orchestrator and workers. The orchestrator creates a run for a zone and
+time window, then hands bounded tasks (cleaning, forecasting, event construction, localisation) to workers. The
+forecasting framework keeps preprocessing, training and inference as separate modules. Its statistical,
+machine-learning and deep-learning applications run in separate containers behind REST APIs, so each family can
+be updated and scaled on its own. We keep separate DEV, QA and PRODUCTION sites.</p>
+<p><strong>Configuration belongs to each utility.</strong> Sampling resolution, forecast horizon, analysis window, execution
+interval and model-update frequency are set per deployment, and they mean different things. The analysis window
+is how much data one run looks at; the execution interval is how often a run starts. Utilities have moved from one
+24-hour run a day to repeated 3-hour runs, and typical operation is every one to three hours. In Singapore the
+hydraulic model takes in pump status, tank levels and boundary flows every day, and model error is reported daily.</p>
+<p><strong>Timeliness has several clocks.</strong> Sampling interval, window length, run cadence, computation time and field
+response are all different intervals. Four minutes of computation shows that localisation fits comfortably inside
+a three-hour cycle. It is not the time from a leak starting to an operator being told, and I'd always report the
+two separately.</p>
+<p><strong>What I would harden next.</strong></p>
+<ul>
+<li>A release gate that replays a fixed set of historical events against any new model, rule or code version
+  before it reaches production.</li>
+<li>A registry entry that ties every event to the exact forecaster, hydraulic baseline and thresholds that
+  produced it.</li>
+<li>Prospective registration of alerts and outcomes, so that precision and response time become measurable.</li>
+</ul>
+<h2 id='mlops-say-it-in-about-a-minute'>Say it in about a minute</h2>
+<blockquote>
+<p>"ALF finds hidden leaks in water networks. We rarely have labelled leaks, so instead of training a leak
+classifier we train a forecasting model for every sensor to learn normal behaviour, and we treat lasting
+departures, like high flow and low pressure at connected sensors, as evidence. Explicit rules turn those
+residuals into events, and a calibrated hydraulic model, searched with a parallel genetic algorithm, turns an
+event into candidate pipes for a crew. In production it runs on Kubernetes on Azure with a SAGA orchestrator and
+workers, typically every one to three hours per zone, with separate DEV, QA and PRODUCTION sites. Most of the
+MLOps work is about keeping the baseline honest: clean, well-mapped data, daily monitoring of model fit, making
+sure a running leak never ends up in the training data, and evaluating localisation and detection separately.
+Across 43 records from three utilities, 25 put the result within 500 metres of the reported event."</p>
+</blockquote>
+<h2 id='mlops-likely-follow-ups'>Likely follow-ups</h2>
+<ul>
+<li><strong>Why not a classifier?</strong> Too few confirmed leaks, and they're biased towards the ones that were easy to find.
+  Forecasting normal behaviour needs no leak labels: every day of data is a training example.</li>
+<li><strong>How do you know the model is still good?</strong> Daily absolute error per sensor and zone tells me about the model;
+  field outcomes tell me about the alerts. A good fit with poor alerts points at the rules or the data, not the
+  forecaster.</li>
+<li><strong>What triggers retraining?</strong> A schedule for refitting, with event periods left out. Reselecting the model
+  family happens only when the fit degrades or the network changes, and it goes through the same validation as
+  the first time.</li>
+<li><strong>What would you change?</strong> Version every baseline per event and register alerts up front, so that precision
+  becomes measurable.</li>
+</ul>
+<h2 id='mlops-the-bridge-to-physicsx'>The bridge to PhysicsX</h2>
+<blockquote>
+<p>"A wing surrogate has the same shape: a learned model next to a physics model, ground truth that is expensive to
+get, and engineers who need to know how far to trust each answer. The habits carry straight over: validate
+inputs at the boundary, keep decision rules apart from the model, version everything that produced a result,
+and be precise about what your evaluation does and doesn't show."</p>
+</blockquote>
+<p><em>Sources: the pipeline, cleaning, forecasting, rules, localisation timings, schedules, monitoring and evaluation
+come from my manuscript. Kubernetes on Azure, the SAGA orchestrator and workers, and the DEV, QA and PRODUCTION
+sites are confirmed implementation facts. The release gate and the per-event registry are my proposals, in line
+with the manuscript's own future-work section.</em></p>
+<h1 id='fastapi-alf-in-four-pages-the-fastapi-story'>ALF in four pages: the FastAPI story</h1>
+<p><em>How to use this: read the one-minute answer near the end first. What I state as ALF's comes from my manuscript
+(revised 5 December 2026) or from implementation facts I have confirmed. The manuscript says ALF's model
+services are reached through REST APIs; it doesn't name the web framework. So the endpoints and the code below
+are how I would build that interface in FastAPI, and I say so when I present them.</em></p>
+<h2 id='fastapi-1-where-the-api-sits-in-a-system-like-alf'>1. Where the API sits in a system like ALF</h2>
+<p>I start any API design with two questions: who calls it, and how quickly do they need an answer?</p>
+<p>In ALF, nobody types a request and waits for a forecast to appear. Analysis runs are scheduled for each zone,
+typically every one to three hours. Forecasts are produced in batches, and operators look at the results (events,
+sensor traces, candidate pipes) in a web interface. So most of the API moves data in, starts work, and serves
+results that already exist. Only a few calls do real computation on demand.</p>
+<p>ALF's forecasting framework already has this shape. Preprocessing, training and inference are separate modules,
+and the statistical, machine-learning and deep-learning applications run in separate containers, each reached
+through a REST API. On top of that, a SAGA orchestrator and its workers coordinate the runs, on Kubernetes on
+Microsoft Azure. The public API is the front door to all of it. It checks who is calling and what they sent,
+admits the work, and reports the state of that work from the run record. It never reports progress it hasn't read
+from that record.</p>
+<pre><code class="language-text">scheduler ───┐
+operator UI ─┼──► API (FastAPI) ──► admit run ──► SAGA orchestrator ──► workers
+engineer ────┘        │                                                  │
+                      ├──► forecast services, one per model family (REST) ◄┘
+                      └──► results: events, evidence, model health, field outcomes
+</code></pre>
+<p>Think of the API as the reception desk of a laboratory. It checks your sample is labelled properly, gives you a
+ticket number, and tells you the status when you come back. It doesn't run the tests itself.</p>
+<h2 id='fastapi-2-the-interface-mapped-to-the-ml-steps'>2. The interface, mapped to the ML steps</h2>
+<p>Each endpoint lines up with one step of the ML pipeline, which makes the design easy to explain.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Endpoint</th>
+<th>What it does</th>
+<th>ML step it serves</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>POST /v1/zones/{zone}/telemetry</code></td>
+<td>accepts a batch of readings, checks it, stores it</td>
+<td>data ingestion and quality</td>
+</tr>
+<tr>
+<td><code>POST /v1/sensors/{sensor}/forecast</code></td>
+<td>expected values for a period, from the current model</td>
+<td>inference</td>
+</tr>
+<tr>
+<td><code>POST /v1/analyses</code></td>
+<td>starts an analysis for a zone and window; answers <code>202</code> with a run id</td>
+<td>orchestration</td>
+</tr>
+<tr>
+<td><code>GET /v1/analyses/{run}</code></td>
+<td>the run's state, read from the durable record</td>
+<td>orchestration</td>
+</tr>
+<tr>
+<td><code>GET /v1/events?zone=&amp;from=&amp;to=</code></td>
+<td>the events found, and their status</td>
+<td>event construction</td>
+</tr>
+<tr>
+<td><code>GET /v1/events/{event}/evidence</code></td>
+<td>traces against forecast, pressure drops, candidate areas, hotspots</td>
+<td>localisation</td>
+</tr>
+<tr>
+<td><code>POST /v1/events/{event}/outcome</code></td>
+<td>the crew's finding: leak, operational, sensor issue, unresolved</td>
+<td>ground truth</td>
+</tr>
+<tr>
+<td><code>GET /v1/models/health?zone=</code></td>
+<td>daily error per sensor, with model versions</td>
+<td>monitoring</td>
+</tr>
+<tr>
+<td><code>GET /health</code>, <code>GET /ready</code></td>
+<td>the process is alive; the models are loaded</td>
+<td>operations</td>
+</tr>
+</tbody>
+</table></div>
+<p>Here is the heart of it in code: the data contract for telemetry, and the endpoint that starts an analysis.</p>
+<pre><code class="language-python">from datetime import datetime, timedelta                 # time stamps and the 15-min step
+from typing import Literal                               # a fixed set of allowed values
+from fastapi import FastAPI, Header                      # web framework, request headers
+from pydantic import BaseModel, Field, model_validator   # the data contract
+
+app = FastAPI(title=&quot;ALF-style API (sketch)&quot;)            # one application object
+
+class Reading(BaseModel):                                # one reading from one sensor
+    timestamp: datetime                                  # when it was measured
+    value: float = Field(allow_inf_nan=False)            # NaN or infinity is refused
+
+class TelemetryBatch(BaseModel):                         # a batch from one sensor
+    sensor_id: str                                       # must be mapped to the model
+    unit: Literal[&quot;m&quot;, &quot;m3/h&quot;, &quot;l/s&quot;]                    # units stated, never assumed
+    readings: list[Reading] = Field(min_length=4)        # at least one hour of data
+
+    @model_validator(mode=&quot;after&quot;)                       # a check across the batch
+    def on_the_grid(self):                               # readings 15 minutes apart
+        times = [r.timestamp for r in self.readings]     # the timestamps, in order
+        for earlier, later in zip(times, times[1:]):     # every neighbouring pair
+            if later - earlier != timedelta(minutes=15): # gap, duplicate or stray
+                raise ValueError(&quot;off the 15-min grid&quot;)  # FastAPI answers 422
+        return self                                      # the batch is valid
+
+class AnalysisRequest(BaseModel):                        # what to analyse
+    zone_id: str                                         # the supply zone
+    window_start: datetime                               # start of the window
+    window_hours: Literal[1, 3, 6, 12, 24]               # the cadences ALF supports
+
+@app.post(&quot;/v1/analyses&quot;, status_code=202)               # 202: accepted, not finished
+def start_analysis(body: AnalysisRequest,                # validated before this runs
+                   idempotency_key: str = Header()):     # reused by the caller on retry
+    run_id = runs.admit(body, idempotency_key)           # same key, same run
+    return {&quot;run_id&quot;: run_id, &quot;status&quot;: &quot;admitted&quot;}      # the caller polls the run
+</code></pre>
+<p><code>runs</code> stands for the durable run store that the SAGA orchestrator reads. The API writes a run into it; the
+orchestrator picks it up. That separation is the whole point of the design.</p>
+<h2 id='fastapi-3-the-design-decisions-that-matter'>3. The design decisions that matter</h2>
+<p><strong>Strict at the door, tolerant in the pipeline.</strong> The API refuses a malformed batch outright: readings off the
+15-minute grid, NaN values, an unknown sensor, missing units. The caller gets a <code>422</code> that names the problem and
+can fix it. The batch pipeline behind it is deliberately more forgiving. It fills short gaps, merges duplicates
+and records what it did, because losing a whole day of analysis over one bad sensor would be worse. Both are
+right, at their own layer.</p>
+<p><strong>Sensors must be mapped before they are accepted.</strong> A pressure reading only means something once it's attached
+to the right junction and elevation in the hydraulic model. A mapping mistake looks exactly like an anomaly. So
+the API refuses data from a sensor that isn't mapped, rather than letting it through to become a false alarm.</p>
+<p><strong>Many small models, loaded with care.</strong> ALF has a model per sensor, so one utility can have hundreds. I wouldn't
+load all of them into every API process at start-up. I'd load a zone's models when it's first needed, keep them
+in a cache, and have the readiness probe report what is loaded. Every response carries the model version and the
+hydraulic-baseline version that produced it, so any result can be traced back.</p>
+<p><strong><code>def</code> or <code>async def</code>.</strong> Running a forecast is CPU work, so in-process inference goes in a plain <code>def</code> endpoint,
+which FastAPI runs in a thread pool. Calling the separate model containers over HTTP is waiting, not computing, so
+that is where <code>async def</code> and an async HTTP client earn their place. Putting heavy computation inside an <code>async</code>
+endpoint would block every other request.</p>
+<p><strong>Long work gets a ticket, not a long wait.</strong> A localisation run can take minutes: in the published Singapore
+case, 4 minutes with six workers and 16 on a single core. No HTTP request should be held open that long. The
+endpoint answers <code>202</code> with a run id, and the caller polls the run, whose state comes from the SAGA record. The
+idempotency key means a client that retries after a timeout gets the same run back, not a second expensive one.</p>
+<p><strong>Name results for what they are.</strong> A hotspot from the hydraulic search is a place to inspect, not a confirmed
+leak. A priority score built from outlier counts is a decision aid, not a probability, unless it has been
+calibrated. So the response fields say <code>candidate_area</code>, <code>hotspot</code> and <code>priority_score</code>, never <code>leak_location</code> or
+<code>probability</code>. Field names shape how operators read the result.</p>
+<p><strong>Close the loop.</strong> The outcome endpoint records what the crew found: a leak, an operational event, a sensor
+issue, or unresolved. It keeps the unresolved cases too. This is the only source of ground truth the system ever
+gets, and it is what makes evaluation possible later.</p>
+<p><strong>Tenancy and environments.</strong> Each utility is a tenant. The tenant comes from the caller's token, never from the
+request body, so nobody can ask for another utility's data by changing a field. DEV, QA and PRODUCTION are
+separate sites, and the per-utility settings (cadence, windows, thresholds) are configuration, not code.</p>
+<h2 id='fastapi-4-deployment-and-the-answer-in-a-minute'>4. Deployment, and the answer in a minute</h2>
+<p><strong>Deployment.</strong> Every service is a container. The API is stateless, so on Kubernetes it runs as several replicas
+behind a load balancer, with <code>/health</code> wired to the liveness probe and <code>/ready</code> to the readiness probe. The
+forecasting containers for each model family scale on their own. The SAGA workers scale with the amount of work
+waiting, not with CPU. The same image moves from DEV to QA to PRODUCTION; only configuration and secrets change,
+and secrets come from the platform's secret store. Tests run through FastAPI's <code>TestClient</code>, covering the happy
+path and every way of breaking the contract: <code>422</code> for bad data, <code>401</code> without a token, <code>404</code> for an unknown zone,
+<code>503</code> when models aren't loaded.</p>
+<h2 id='fastapi-say-it-in-about-a-minute'>Say it in about a minute</h2>
+<blockquote>
+<p>"In ALF the predictions are made in scheduled batches, so the API is mostly a front door, not a calculator. The
+forecasting framework already splits preprocessing, training and inference, and serves each model family from
+its own container through REST. If I build the front door in FastAPI, telemetry arrives as Pydantic models: a
+batch off the 15-minute grid, with NaNs or without units, is refused with a 422 before any model runs, and a
+sensor that isn't mapped to the hydraulic model is refused too. Starting an analysis returns 202 with a run id
+and an idempotency key, because localisation can take minutes. The run itself belongs to the SAGA orchestrator
+and workers on Kubernetes, and the status endpoint reads that record rather than guessing. Every result carries
+its model and baseline versions, the fields say hotspot rather than leak location, and there is an outcome
+endpoint where the crew's finding comes back, because that is our ground truth."</p>
+</blockquote>
+<h2 id='fastapi-likely-follow-ups'>Likely follow-ups</h2>
+<ul>
+<li><strong>Why <code>202</code> and polling rather than waiting?</strong> A connection held open for minutes will be cut by a proxy, and
+  the client can't tell "still working" from "lost". With a run id, the work survives a dropped connection.</li>
+<li><strong>How do you handle hundreds of models?</strong> Load per zone on demand, cache them, report them in readiness, and put
+  the model version in every response.</li>
+<li><strong>How do you stop bad data becoming a false alarm?</strong> Strict validation at the API, mapping checks for every
+  sensor, and a pipeline that records every repair it makes.</li>
+<li><strong>How do you test it?</strong> <code>TestClient</code> inside a <code>with</code> block so start-up runs, dependency overrides for the model
+  store, and contract tests between the API and each model container.</li>
+</ul>
+<h2 id='fastapi-the-bridge-to-physicsx'>The bridge to PhysicsX</h2>
+<blockquote>
+<p>"A surrogate that engineers query directly is the opposite pattern: an online endpoint with a latency budget.
+But the habits carry over. Validate the geometry at the door, load the model once and version it, return an
+out-of-range flag with every prediction, and give anything slow, like a batch of designs or a real CFD run, a
+ticket and a status endpoint instead of a long request."</p>
+</blockquote>
+<p><em>Sources: the batch cadence, the separate modules and containers behind REST APIs, the localisation timings, the
+outcome categories and the cautions about hotspots and scores come from my manuscript. Kubernetes on Azure, the
+SAGA orchestrator and workers, and the DEV, QA and PRODUCTION sites are confirmed implementation facts. The
+endpoint names, the FastAPI code and the loading strategy are my design.</em></p></main></div><script>
+const links = Array.from(document.querySelectorAll('aside a'));
+const box = document.getElementById('filter');
+box.addEventListener('input', () => {
+  const t = box.value.trim().toLowerCase();
+  links.forEach(a => { a.style.display = (!t || a.textContent.toLowerCase().includes(t)) ? '' : 'none'; });
+});
+document.getElementById('menu').addEventListener('click', () => {
+  document.querySelector('aside').classList.toggle('open');
+});
+links.forEach(a => a.addEventListener('click', () => document.querySelector('aside').classList.remove('open')));
+</script><a href="/" style="position:fixed;right:12px;bottom:12px;z-index:9;padding:6px 12px;border-radius:999px;background:#1f6fd0;color:#fff;font:14px system-ui,sans-serif;text-decoration:none;box-shadow:0 1px 4px rgba(0,0,0,.3)">Home</a></body></html>

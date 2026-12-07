@@ -1,0 +1,2269 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta name="robots" content="noindex, nofollow"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALF deep dive: models, MLOps and FastAPI</title><style>
+:root { --bg:#ffffff; --fg:#1d2733; --muted:#5b6876; --line:#d9e0e7; --card:#f6f8fa; --accent:#1f6fd0;
+        --mark:#fff2b3; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg:#12171d; --fg:#e6ebf0; --muted:#9aa7b4; --line:#2b3540; --card:#1a2129; --accent:#6aa9f0;
+          --mark:#5a4a00; }
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 16px; }
+body { margin:0; background:var(--bg); color:var(--fg);
+       font:16px/1.62 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.layout { display: grid; grid-template-columns: 290px minmax(0, 1fr); max-width: 1280px; margin: 0 auto; }
+aside { position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto; padding: 18px 14px 40px 18px;
+        border-right: 1px solid var(--line); font-size: 0.9rem; }
+aside input { width: 100%; padding: 7px 9px; border: 1px solid var(--line); border-radius: 6px;
+              background: var(--card); color: var(--fg); font: inherit; margin-bottom: 10px; }
+aside a { display: block; color: var(--fg); text-decoration: none; padding: 2px 0; }
+aside a.h1 { font-weight: 650; margin-top: 10px; }
+aside a.h2 { color: var(--muted); padding-left: 12px; }
+aside a:hover { color: var(--accent); }
+main { padding: 26px 34px 90px; min-width: 0; overflow-wrap: break-word; }
+h1 { font-size: 1.65rem; margin: 46px 0 10px; padding-top: 18px; border-top: 2px solid var(--line); line-height: 1.25; }
+main > h1:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+h2 { font-size: 1.22rem; margin: 32px 0 8px; }
+h3 { font-size: 1.04rem; margin: 22px 0 6px; }
+p, li { max-width: 78ch; }
+a { color: var(--accent); }
+.tw { overflow-x: auto; margin: 10px 0; }
+table { border-collapse: collapse; font-size: 0.93rem; }
+th, td { border: 1px solid var(--line); padding: 5px 10px; text-align: left; vertical-align: top; }
+th { background: var(--card); }
+code { overflow-wrap: break-word; background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; font-size: 0.9em; }
+pre { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 11px 13px;
+      overflow-x: auto; font-size: 0.86rem; line-height: 1.5; }
+pre code { border: 0; padding: 0; background: none; font-size: inherit; }
+blockquote { margin: 10px 0; padding: 2px 14px; border-left: 3px solid var(--line); color: var(--muted); }
+mark { background: var(--mark); color: inherit; }
+.menu { display: none; }
+@media (max-width: 900px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .tw table { min-width: 620px; }
+  aside { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line); display: none; }
+  aside.open { display: block; }
+  .menu { display: block; margin: 12px 16px 0; padding: 7px 12px; border: 1px solid var(--line); border-radius: 6px;
+          background: var(--card); color: var(--fg); font: inherit; }
+  main { padding: 16px 16px 70px; }
+}
+@media print { aside, .menu { display: none; } .layout { display: block; } pre { white-space: pre-wrap; } }
+
+main blockquote { border-left:3px solid var(--accent); margin:12px 0; padding:4px 14px; background:var(--card);
+                  border-radius:0 8px 8px 0; }
+main pre, main pre code { white-space:pre-wrap; overflow-wrap:anywhere; }
+.downloads a { display:inline-block; margin:4px 10px 4px 0; padding:6px 12px; border:1px solid var(--line);
+               border-radius:8px; background:var(--card); text-decoration:none; }
+</style></head>
+<body><button class="menu" id="menu">Contents</button>
+<div class="layout"><aside><input id="filter" type="search" placeholder="Filter the contents…" aria-label="Filter the contents">
+<a class='h1' href='#intro-alf-deep-dive-models-mlops-and-fastapi'>ALF deep dive: models, MLOps and FastAPI</a><a class='h1' href='#p1-alf-deep-dive-1-the-machine-learning-models'>ALF deep dive 1: the machine-learning models</a><a class='h2' href='#p1-1-the-big-picture-which-model-does-which-job'>1. The big picture: which model does which job</a><a class='h2' href='#p1-2-ekfdbn-piece-by-piece'>2. EKF–DBN, piece by piece</a><a class='h2' href='#p1-3-the-forecasting-library-and-where-random-forests-fit'>3. The forecasting library, and where random forests fit</a><a class='h2' href='#p1-4-the-statistical-branch-decompose-then-control-charts'>4. The statistical branch: decompose, then control charts</a><a class='h2' href='#p1-5-from-residuals-to-events-the-rules'>5. From residuals to events: the rules</a><a class='h2' href='#p1-6-the-physics-that-finishes-the-job'>6. The physics that finishes the job</a><a class='h2' href='#p1-7-results-i-can-quote-and-how-to-say-them-carefully'>7. Results I can quote, and how to say them carefully</a><a class='h2' href='#p1-8-questions-i-should-expect'>8. Questions I should expect</a><a class='h2' href='#p1-sources'>Sources</a><a class='h1' href='#p2-alf-deep-dive-2-mlops-the-components-and-the-engineering'>ALF deep dive 2: MLOps, the components and the engineering</a><a class='h2' href='#p2-1-the-big-picture'>1. The big picture</a><a class='h2' href='#p2-2-the-components-one-by-one'>2. The components, one by one</a><a class='h2' href='#p2-3-where-alf-sits-on-the-mlops-maturity-models'>3. Where ALF sits on the MLOps maturity models</a><a class='h2' href='#p2-4-what-i-would-harden-next'>4. What I would harden next</a><a class='h2' href='#p2-5-say-it-in-about-90-seconds'>5. Say it in about 90 seconds</a><a class='h2' href='#p2-6-likely-follow-ups'>6. Likely follow-ups</a><a class='h2' href='#p2-sources'>Sources</a><a class='h1' href='#p3-alf-deep-dive-3-fastapi-the-components-and-the-engineering'>ALF deep dive 3: FastAPI, the components and the engineering</a><a class='h2' href='#p3-1-where-an-api-sits-in-alf'>1. Where an API sits in ALF</a><a class='h2' href='#p3-2-fastapis-components-and-the-alf-problem-each-one-solves'>2. FastAPI&#x27;s components, and the ALF problem each one solves</a><a class='h2' href='#p3-3-the-endpoint-map'>3. The endpoint map</a><a class='h2' href='#p3-4-the-whole-service-runnable'>4. The whole service, runnable 🛠️</a><a class='h2' href='#p3-5-the-design-decisions-behind-it'>5. The design decisions behind it</a><a class='h2' href='#p3-6-deploying-it-on-kubernetes'>6. Deploying it on Kubernetes</a><a class='h2' href='#p3-7-say-it-in-about-a-minute'>7. Say it in about a minute</a><a class='h2' href='#p3-8-likely-follow-ups'>8. Likely follow-ups</a><a class='h2' href='#p3-sources'>Sources</a><a class='h1' href='#p4-alf-deep-dive-4-mlops-and-fastapi-for-ml-engineering-and-how-they-combine'>ALF deep dive 4: MLOps and FastAPI for ML engineering, and how they combine</a><a class='h2' href='#p4-1-the-big-picture-in-three-lines'>1. The big picture in three lines</a><a class='h2' href='#p4-2-what-mlops-is-made-of'>2. What MLOps is made of</a><a class='h2' href='#p4-3-fastapi-for-ml-engineering'>3. FastAPI for ML engineering</a><a class='h2' href='#p4-4-combining-them-three-ways-to-put-fastapi-inside-mlops'>4. Combining them: three ways to put FastAPI inside MLOps</a><a class='h2' href='#p4-5-a-combined-checklist-i-can-recite'>5. A combined checklist I can recite</a><a class='h2' href='#p4-6-how-this-maps-to-physicsx'>6. How this maps to PhysicsX</a><a class='h2' href='#p4-7-quick-fire-questions'>7. Quick-fire questions</a><a class='h2' href='#p4-sources'>Sources</a></aside><main><h1 id='intro-alf-deep-dive-models-mlops-and-fastapi'>ALF deep dive: models, MLOps and FastAPI</h1>
+<p>The detailed companion to the four-page brief. Four parts, each readable on its own:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>What it covers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1 · The models</strong></td>
+<td>EKF–DBN piece by piece (RBM pretraining, the EKF update, the genetic algorithm), the forecasting library and where random forests fit, the STL + SPC branch, the event rules, the physics, the results</td>
+</tr>
+<tr>
+<td><strong>2 · MLOps in ALF</strong></td>
+<td>Every component: data contracts, cleaning, features, the training pipeline, three speeds of model updating, the catalogue, SAGA orchestration, Kubernetes on Azure, DEV/QA/PROD, monitoring, evaluation, maturity</td>
+</tr>
+<tr>
+<td><strong>3 · FastAPI in ALF</strong></td>
+<td>Every FastAPI component mapped to an ALF need, the endpoint map, a runnable service with seven tests, deployment with probes</td>
+</tr>
+<tr>
+<td><strong>4 · MLOps + FastAPI in general</strong></td>
+<td>What MLOps is made of, maturity levels, testing, serving patterns, drift, FastAPI for ML, three ways to combine them (tested with MLflow), the PhysicsX bridge</td>
+</tr>
+</tbody>
+</table></div>
+<p>Tags used throughout: 📄 published · ✅ confirmed by me · 🛠️ my design or teaching example · ✏️ check before saying it.</p>
+<p class='downloads'><a href='downloads/ALF_Deep_Dive_1_Models.pdf'>⬇ Part 1 (PDF)</a> <a href='downloads/ALF_Deep_Dive_2_MLOps.pdf'>⬇ Part 2 (PDF)</a> <a href='downloads/ALF_Deep_Dive_3_FastAPI.pdf'>⬇ Part 3 (PDF)</a> <a href='downloads/ALF_Deep_Dive_4_MLOps_and_FastAPI_General.pdf'>⬇ Part 4 (PDF)</a> <a href='downloads/alf_deep_dive_code.zip'>⬇ Runnable code (zip)</a></p>
+<h1 id='p1-alf-deep-dive-1-the-machine-learning-models'>ALF deep dive 1: the machine-learning models</h1>
+<p><em>Part 1 of 4. ALF (AI Leak Finder) is my leak detection and localisation work at Bentley Systems. This part
+explains every model in it: what each one is, what job it does, how it works inside, and how I'd talk about it.
+The tags say where each fact comes from, so I never claim more than I can back up.</em></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tag</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>📄</td>
+<td>Published: in one of our papers, a Bentley patent or the public PUB case study</td>
+</tr>
+<tr>
+<td>✅</td>
+<td>Confirmed implementation fact that I can state from my own work</td>
+</tr>
+<tr>
+<td>🛠️</td>
+<td>My design, my proposal or a teaching example: I say "I would" or "a toy version"</td>
+</tr>
+<tr>
+<td>✏️</td>
+<td>Check against my own records before I say it out loud</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id='p1-1-the-big-picture-which-model-does-which-job'>1. The big picture: which model does which job</h2>
+<p>ALF answers one question for a water utility several times a day: <em>is something abnormal happening in this zone,
+and where should a crew look?</em> Labelled leaks are rare and biased towards the ones that were easy to find, so ALF
+doesn't train a leak classifier. It learns what <strong>normal</strong> looks like for every sensor, treats a lasting departure
+from normal as evidence, and then uses a calibrated hydraulic model to work out <em>where</em> the departure could come
+from.</p>
+<pre><code class="language-text">sensor data ─► clean &amp; align ─► forecast &quot;normal&quot; per sensor ─► residuals ─► event rules ─► event
+                                 (EKF–DBN, library models)        │
+                                  or STL + SPC charts ────────────┘
+event ─► pressure drops ─► spread along the pipes (IDW) ─► clusters ─► GA search in the hydraulic model ─► hotspots
+</code></pre>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Its job in ALF</th>
+<th>Stage</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>EKF–DBN</strong> (deep belief network trained and updated by an extended Kalman filter)</td>
+<td>Forecasts 24 h of flow and pressure for each sensor: the "normal" baseline</td>
+<td>Prediction</td>
+<td>📄</td>
+</tr>
+<tr>
+<td><strong>Genetic algorithm</strong> (fast messy GA from Bentley's Darwin optimiser)</td>
+<td>Chooses the DBN's configuration: learning rate, number of hidden layers, neurons per layer</td>
+<td>Training</td>
+<td>📄</td>
+</tr>
+<tr>
+<td><strong>Forecasting library</strong> (statistical, machine-learning and deep-learning families)</td>
+<td>Per-sensor alternatives, compared on a chronological split</td>
+<td>Prediction</td>
+<td>📄 families, ✏️ exact members</td>
+</tr>
+<tr>
+<td><strong>Modified STL + X-bar / CUSUM / EWMA</strong></td>
+<td>An alternative way to flag outliers, with no model training</td>
+<td>Detection</td>
+<td>📄</td>
+</tr>
+<tr>
+<td><strong>Event rules</strong></td>
+<td>Turn residuals and outliers into events, and screen out sensor and operational causes</td>
+<td>Detection</td>
+<td>📄</td>
+</tr>
+<tr>
+<td><strong>Calibrated hydraulic model</strong></td>
+<td>The physics: recalibrated daily against the sensors</td>
+<td>Physics</td>
+<td>📄</td>
+</tr>
+<tr>
+<td><strong>Pressure-drop interpolation (IDW along pipes) + clustering</strong></td>
+<td>Turns an event into candidate areas</td>
+<td>Localisation</td>
+<td>📄</td>
+</tr>
+<tr>
+<td><strong>Genetic algorithm + pressure-dependent emitters, run in parallel</strong></td>
+<td>Narrows a candidate area to hotspot pipes</td>
+<td>Localisation</td>
+<td>📄</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Say this:</strong> "ALF is a hybrid. A learned model says <em>when</em> behaviour stopped being normal, and the physics model says
+<em>where</em> an extra withdrawal would have to be to explain it. The main learned model is an EKF–DBN that forecasts
+24 hours of flow and pressure for every sensor."</p>
+</blockquote>
+<h2 id='p1-2-ekfdbn-piece-by-piece'>2. EKF–DBN, piece by piece</h2>
+<p>EKF–DBN combines two old but solid ideas. A <strong>deep belief network</strong> learns the shape of normal behaviour. An
+<strong>extended Kalman filter</strong> keeps adjusting the network's weights as each new reading arrives, and says how
+confident the forecast is. One terminology trap: in our work DBN means <em>deep belief network</em>, not <em>dynamic Bayesian
+network</em>.</p>
+<h3 id='p1-21-what-does-a-deep-belief-network-represent'>2.1 What does a deep belief network represent?</h3>
+<p><strong>In one line:</strong> a stack of small two-layer networks (restricted Boltzmann machines, RBMs), trained one layer at a
+time to describe the data, then topped with an output layer and tuned to forecast.</p>
+<p><strong>Everyday analogy:</strong> learning to read. You learn letters first, then words built from letters, then sentences
+built from words. Each layer learns from what the layer below has already learned.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>What it means in plain words</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Visible units</td>
+<td>The inputs: recent pressure or flow values. Our patent uses Gaussian visible units, because pressure and flow are continuous 📄</td>
+</tr>
+<tr>
+<td>Hidden units</td>
+<td>Learned features: patterns such as "morning peak starting" that the next layer can use</td>
+</tr>
+<tr>
+<td>RBM</td>
+<td>One visible layer plus one hidden layer, trained to reproduce its own input without labels</td>
+</tr>
+<tr>
+<td>Greedy layer-wise pretraining</td>
+<td>Train RBM 1 on the data, then use its hidden outputs as the data for RBM 2, and so on 📄</td>
+</tr>
+<tr>
+<td>Output layer</td>
+<td>Added on top after pretraining; it produces the forecast</td>
+</tr>
+<tr>
+<td>Fine-tuning</td>
+<td>Adjusts all the weights to forecast well: by backpropagation, or in our method by the EKF 📄</td>
+</tr>
+</tbody>
+</table></div>
+<p>Pretraining gives the deep network a sensible starting point, which was historically the way to train deep
+networks of sigmoid units at all. Today most new networks skip it because modern activations and optimisers train
+deep networks directly. I don't pretend otherwise. What matters for ALF is that this model has been validated on
+real networks and adapts online, so any replacement has to beat it on our data, not on reputation.</p>
+<h3 id='p1-22-what-does-the-extended-kalman-filter-represent-here'>2.2 What does the extended Kalman filter represent here?</h3>
+<p><strong>In one line:</strong> it treats every weight and bias of the network as a hidden quantity to estimate, and nudges them
+each time a new reading arrives, by an amount set by how unsure we are about the weights compared with how noisy
+the reading is.</p>
+<p><strong>Everyday analogy:</strong> a ship's navigator. The navigator keeps a best guess of the position and an idea of how
+unsure it is. When a new GPS fix arrives, the guess moves towards the fix: a lot if the guess was shaky and the fix
+is precise, only a little if it's the other way round.</p>
+<p>The model in our patent is short enough to say out loud 📄:</p>
+<pre><code class="language-text">weights stay roughly the same:   W(t) = W(t−1) + small random drift
+the reading is the network:      Y(t) = network(W(t), inputs(t)) + measurement noise
+</code></pre>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Plain meaning in ALF</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>W</strong></td>
+<td>All the DBN's weights and biases, as one long vector. Biases are treated as weights on a constant input of 1 📄</td>
+</tr>
+<tr>
+<td><strong>P</strong></td>
+<td>How unsure we are about each weight, and how the weights' errors move together</td>
+</tr>
+<tr>
+<td><strong>Q</strong></td>
+<td>How fast the weights are allowed to drift: the network's flexibility</td>
+</tr>
+<tr>
+<td><strong>R</strong></td>
+<td>How noisy one reading is. The patent bases it on sensor precision, or estimates it from a moving window of data 📄</td>
+</tr>
+<tr>
+<td><strong>H</strong></td>
+<td>How much the forecast moves when each weight moves: the network's Jacobian, built layer by layer with the chain rule 📄</td>
+</tr>
+<tr>
+<td><strong>innovation</strong></td>
+<td>Observed reading minus forecast: the surprise</td>
+</tr>
+<tr>
+<td><strong>S = H·P·Hᵀ + R</strong></td>
+<td>How big a surprise we should expect</td>
+</tr>
+<tr>
+<td><strong>K = P·Hᵀ·S⁻¹</strong></td>
+<td>The Kalman gain: how far to move the weights for this surprise</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each new reading then runs four steps: grow P a little by Q; forecast; compute S and K; move the weights by K times
+the innovation and shrink P. One small detail: the patent writes the update with a minus sign in its own notation.
+The usual textbook form <em>adds</em> K times (observed − forecast), and I always state my sign convention before I discuss
+residuals.</p>
+<h3 id='p1-23-why-use-an-ekf-instead-of-ordinary-backpropagation'>2.3 Why use an EKF instead of ordinary backpropagation?</h3>
+<ul>
+<li><strong>It learns online.</strong> New data is folded in as it arrives, without a full retraining pass and without pausing
+  prediction 📄. For a 24/7 service with hundreds of sensors that is the whole point.</li>
+<li><strong>It gives uncertainty for free.</strong> The covariance gives each forecast an upper and a lower bound. Values outside
+  the bounds are treated as outliers and ignored, and the bounds are updated as data is assimilated 📄. That is
+  exactly what a leak detector needs: a band of normal behaviour, and a rule that what falls outside it is evidence,
+  not something to learn from.</li>
+<li><strong>The cost.</strong> P is the number of weights squared. That's fine for small per-sensor networks, but a large network
+  needs a block-diagonal or decoupled approximation, and you lose some correlations between weights.</li>
+</ul>
+<h3 id='p1-24-the-genetic-algorithm-on-top'>2.4 The genetic algorithm on top</h3>
+<p>Nobody wants to hand-tune the number of layers for every sensor. Our method uses a <strong>fast messy genetic algorithm</strong>
+from Bentley's Darwin Optimization Framework 📄. Each candidate is a binary string that decodes to hyperparameters:
+the learning rate, the number of hidden layers and the neurons per layer. Each candidate is pretrained, its training
+error becomes its fitness, and the search continues until the error meets a threshold or another stopping rule
+applies 📄. In engineering terms it is automated hyperparameter search. The one rule I'd add 🛠️: the search must only
+ever see training and validation data, never the period you later report results on.</p>
+<h3 id='p1-25-where-ekfdbn-sits-in-alf-and-its-history'>2.5 Where EKF–DBN sits in ALF, and its history</h3>
+<p>In the Singapore deployment the data-driven predictor is the EKF–DBN, producing a 24-hour forecast of flow and
+pressure dynamics 📄. In the published field application, its prediction was also the pressure baseline from which
+the pressure drops were measured for localisation 📄.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Year</th>
+<th>Step</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2017</td>
+<td>DBN + genetic algorithm + EKF for water distribution data (CCWI conference)</td>
+<td>📄 Wu, Rahman, Li</td>
+</tr>
+<tr>
+<td>2019</td>
+<td>Evolutionary deep learning with EKF for prediction and data assimilation (<em>J. Comput. Civ. Eng.</em>)</td>
+<td>📄 Li, Wu, Rahman</td>
+</tr>
+<tr>
+<td>Patent</td>
+<td>Evolutionary deep learning with EKF for modelling and data assimilation (US 11,783,194)</td>
+<td>📄 Bentley</td>
+</tr>
+<tr>
+<td>2022</td>
+<td>GPU-accelerated predictive modelling framework with statistical, ML and DL families</td>
+<td>📄 Kalfarisi et al.</td>
+</tr>
+<tr>
+<td>2023</td>
+<td>High-fidelity digital twin for anomaly detection and localisation in Singapore</td>
+<td>📄 Wu et al.</td>
+</tr>
+<tr>
+<td>2024</td>
+<td>24/7 cloud-hosted evaluation in Singapore: EKF–DBN 24 h forecasts</td>
+<td>📄 Chew et al.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id='p1-26-a-toy-version-you-can-run-and-what-it-taught-me'>2.6 A toy version you can run, and what it taught me 🛠️</h3>
+<p>This is not ALF's code. It's a small network of 4 inputs and 6 hidden units, so the EKF mechanics fit on one
+screen. It skips the RBM pretraining and starts from random weights. The data is a synthetic pressure signal with a
+daily cycle, plus a 1.5 m drop on day 13 for 30 readings: our "leak".</p>
+<p><strong>Concept before the code.</strong> For each new reading: forecast first, measure the surprise, compare it with the
+expected spread, and only learn from the reading if it looks normal. If it doesn't, flag it, and feed tomorrow the
+expected value instead of the anomaly.</p>
+<pre><code class="language-python">import numpy as np                                          # arrays and linear algebra
+
+rng = np.random.default_rng(0)                              # fixed seed, so every run gives the same numbers
+n_in, n_hid = 4, 6                                          # 4 inputs (same time, 1-4 days ago); 6 hidden
+n_par = n_hid * (n_in + 1) + (n_hid + 1)                    # every weight and bias, counted once
+
+def unpack(theta):                                          # flat vector -&gt; the two layers
+    W1 = theta[:n_hid * (n_in + 1)].reshape(n_hid, n_in + 1)  # hidden layer; last column is the bias
+    w2 = theta[n_hid * (n_in + 1):]                         # output layer; last entry is the bias
+    return W1, w2                                           # hand both back
+
+def forward(theta, u):                                      # the network's forecast for one input window
+    W1, w2 = unpack(theta)                                  # get the layers
+    h = 1.0 / (1.0 + np.exp(-(W1 @ np.append(u, 1.0))))     # sigmoid hidden units (bias = input of 1)
+    return w2 @ np.append(h, 1.0), h                        # linear output, plus hidden values
+
+def jacobian(theta, u):                                     # H = d(forecast) / d(each weight)
+    W1, w2 = unpack(theta)                                  # get the layers
+    y, h = forward(theta, u)                                # run the network once
+    slope = h * (1.0 - h)                                   # sigmoid slope of each hidden unit
+    d_W1 = np.outer(w2[:n_hid] * slope, np.append(u, 1.0))  # chain rule into the hidden weights
+    d_w2 = np.append(h, 1.0)                                # output weights act directly
+    return np.concatenate([d_W1.ravel(), d_w2])             # same order as theta
+
+# --- a synthetic pressure signal: 15-minute readings, a daily cycle, and noise ---
+t = np.arange(14 * 96)                                      # 14 days x 96 readings per day
+p = 30 + 3 * np.sin(2 * np.pi * t / 96) + rng.normal(0, 0.2, t.size)  # pressure in metres
+p[12 * 96 + 40: 12 * 96 + 70] -= 1.5                        # a 1.5 m drop on day 13: our &quot;leak&quot;
+z = (p - p[:7 * 96].mean()) / p[:7 * 96].std()              # standardise with week-1 statistics only
+
+theta = rng.normal(0, 0.3, n_par)                           # start weights (EKF-DBN: from RBM pretraining)
+P = np.eye(n_par) * 1.0                                     # how unsure we are about each weight
+Q = np.eye(n_par) * 1e-6                                    # how fast the weights may drift
+R = 0.02                                                    # how noisy one reading is (standardised units)
+
+z_feed = z.copy()                                           # the history the model is allowed to see
+errors_lst, flags_lst = [], []                              # results to look at afterwards
+for k in range(4 * 96, t.size):                             # walk through time, one reading at a time
+    u = z_feed[[k - 384, k - 288, k - 192, k - 96]]         # same time 4, 3, 2, 1 days ago: day-ahead
+    y_obs = z[k]                                            # the reading we are about to receive
+    P = P + Q                                               # predict step: weights stay, doubt grows a little
+    y_hat, _ = forward(theta, u)                            # forecast BEFORE seeing the reading
+    H = jacobian(theta, u)                                  # sensitivity of the forecast to each weight
+    S = H @ P @ H + R                                       # expected spread of the forecast error
+    e = y_obs - y_hat                                       # innovation: observed minus expected
+    errors_lst.append(abs(e))                               # keep the error for the summary
+    if k &gt; 7 * 96 and abs(e) &gt; 3 * np.sqrt(S):              # outside the 3-sigma band, after week 1
+        flags_lst.append(k)                                 # flag it as anomaly evidence...
+        z_feed[k] = y_hat                                   # ...feed forward the expected value...
+        continue                                            # ...and do NOT learn from it
+    K = P @ H / S                                           # Kalman gain: how much to trust this reading
+    theta = theta + K * e                                   # move the weights toward the reading
+    P = P - np.outer(K, H @ P)                              # we are now a bit more certain
+
+day_err = [np.mean(errors_lst[d * 96:(d + 1) * 96]) for d in range(10)]  # mean error per day (from day 5)
+print(&quot;mean |error|, day 5 vs day 12:&quot;, round(day_err[0], 3), round(day_err[7], 3))  # learning lowers it
+leak_flags = [k for k in flags_lst if 12 * 96 + 40 &lt;= k &lt; 12 * 96 + 70]  # flags inside the leak window
+n_else = len(flags_lst) - len(leak_flags)                   # flags outside the leak window
+print(&quot;flags in leak window:&quot;, len(leak_flags), &quot;of 30 | elsewhere:&quot;, n_else)  # the result
+</code></pre>
+<p>What I got when I ran it, and why it matters:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Leak readings flagged (of 30)</th>
+<th>False flags elsewhere</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inputs = the <strong>last hour</strong> of readings</td>
+<td>2</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Inputs = <strong>same time, 1–4 days ago</strong>, with the learning gate</td>
+<td><strong>30</strong></td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td>Same day-ahead inputs, <strong>no</strong> learning gate</td>
+<td>6</td>
+<td>3</td>
+</tr>
+</tbody>
+</table></div>
+<p>Two lessons, both real ALF design points:</p>
+<ol>
+<li><strong>A forecast built from the last hour follows the leak down.</strong> Once the drop starts, the inputs already contain
+   the drop, so the forecast "agrees" with it and the residual vanishes. A day-ahead baseline, like ALF's 24-hour
+   forecast, was formed before the leak, so the leak stands out.</li>
+<li><strong>If the model learns from the leak, it partly forgets it.</strong> Without the gate, the weights move towards the
+   anomaly, most of the leak is no longer flagged, and the anomaly echoes into the next day as false flags. Scoring
+   the reading <em>before</em> updating, and not learning from flagged readings, is what keeps the baseline honest.</li>
+</ol>
+<blockquote>
+<p><strong>Say this (30 seconds):</strong> "EKF–DBN is a deep belief network: stacked RBMs pretrained layer by layer, then an output
+layer that forecasts flow or pressure. Instead of retraining it, an extended Kalman filter treats the weights as a
+state and updates them with every new reading, weighting each update by how unsure the weights are and how noisy
+the sensor is. Its covariance gives each forecast an upper and lower bound, so readings outside the band are
+flagged, and not learned from. In Singapore it produces the 24-hour flow and pressure baseline."</p>
+</blockquote>
+<h2 id='p1-3-the-forecasting-library-and-where-random-forests-fit'>3. The forecasting library, and where random forests fit</h2>
+<h3 id='p1-31-what-does-the-library-represent'>3.1 What does the library represent?</h3>
+<p><strong>In one line:</strong> a toolbox that, for each sensor, builds the same features, tries several model families and keeps
+the one that forecasts best on a later period.</p>
+<p>Our 2022 framework paper describes exactly this 📄. It integrates data preprocessing with statistical,
+machine-learning and deep-learning algorithms, is accelerated with GPU computing, and studies how training data
+size, model update frequency and input data size affect performance. On real monitoring data it reported 91%
+accuracy for flows and 98% for pressures. ✏️ I check how "accuracy" is defined in the paper before quoting it
+(it's commonly 100% minus MAPE).</p>
+<p>The machine-learning pipeline in the manuscript 📄 has four steps:</p>
+<ol>
+<li>Build lagged windows: past values as inputs.</li>
+<li>Standardise the inputs, fitting the scaler on the training period only.</li>
+<li>Add Fourier terms (sines and cosines of the time of day and the day of week), so the model can represent cycles.</li>
+<li>Reverse the scaling after prediction, so forecasts come back in metres or m³/h.</li>
+</ol>
+<p>Selection is <strong>chronological</strong>: train on the past, evaluate on a later period. A routine refit of the chosen model is
+kept separate from re-running the family or hyperparameter search 📄.</p>
+<h3 id='p1-32-typical-members-of-each-family'>3.2 Typical members of each family</h3>
+<p>Use this table to explain the families. ✏️ Before naming any of them as ALF's, tick the ones that were actually in
+the paper's library.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Family</th>
+<th>Typical members</th>
+<th>Good at</th>
+<th>Weak at</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Statistical</td>
+<td>Seasonal naive, ARIMA/SARIMA, Holt–Winters exponential smoothing</td>
+<td>Clear cycles, small data, explainable</td>
+<td>Non-linear effects, many inputs</td>
+</tr>
+<tr>
+<td>Machine learning</td>
+<td>Random forest, gradient boosting (e.g. XGBoost), support vector regression, k-nearest neighbours</td>
+<td>Non-linear patterns from engineered lags and calendar features</td>
+<td>Extrapolating beyond what it has seen; no online update</td>
+</tr>
+<tr>
+<td>Deep learning</td>
+<td>MLP, LSTM/GRU, DBN, EKF–DBN</td>
+<td>Complex non-linear dynamics; EKF–DBN adds online updates and uncertainty</td>
+<td>Data and compute; tuning</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id='p1-33-what-does-a-random-forest-represent'>3.3 What does a random forest represent?</h3>
+<p><strong>In one line:</strong> many decision trees, each grown on a random resample of the training rows and considering a random
+subset of features at each split. The forest's forecast is the average of the trees' forecasts.</p>
+<p><strong>Everyday analogy:</strong> ask 200 experienced operators "what will the flow be tomorrow at 9 am?", each of whom has seen
+a slightly different slice of history, and take the average. Individual guesses are noisy; the average is steady.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Plain meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>n_estimators</code></td>
+<td>How many trees (operators) vote</td>
+</tr>
+<tr>
+<td><code>min_samples_leaf</code></td>
+<td>The smallest group of past examples a tree may base one answer on; larger means smoother</td>
+</tr>
+<tr>
+<td><code>max_features</code></td>
+<td>How many features each split may consider; this randomness decorrelates the trees</td>
+</tr>
+<tr>
+<td>Bootstrap</td>
+<td>Each tree trains on a resample of the rows drawn with replacement</td>
+</tr>
+</tbody>
+</table></div>
+<p>Why it suits sensor forecasting: once you give it lags and Fourier terms, it handles non-linear, interacting effects
+(weekday × hour) without tuning, and it's fast and robust. Where it is weak, and the points I'd raise unprompted:</p>
+<ul>
+<li><strong>It can't extrapolate.</strong> A tree predicts an average of training targets, so after a network change pushes flows
+  higher than anything in training, the forecast hits a ceiling.</li>
+<li><strong>It doesn't learn online.</strong> New behaviour means a refit, unlike the EKF update.</li>
+<li><strong>No native uncertainty.</strong> The spread of the trees is a rough indicator; quantile forests or conformal intervals
+  are the principled options.</li>
+</ul>
+<h3 id='p1-34-a-day-ahead-random-forest-forecaster-you-can-run'>3.4 A day-ahead random-forest forecaster you can run 🛠️</h3>
+<p><strong>Concept before the code.</strong> For a 24-hour forecast, every feature must be known 24 hours ahead: lags of at least one
+day, plus calendar and Fourier terms. Then split by time, beat a simple baseline first, and only then claim the model
+is useful.</p>
+<pre><code class="language-python">import numpy as np                                          # arrays
+import pandas as pd                                         # tables with a time index
+from sklearn.ensemble import RandomForestRegressor          # the random forest
+from sklearn.metrics import mean_absolute_error             # MAE, the error we report daily
+
+rng = np.random.default_rng(1)                              # fixed seed
+idx = pd.date_range(&quot;2026-01-05&quot;, periods=8 * 7 * 96, freq=&quot;15min&quot;)  # 8 weeks of 15-minute timestamps
+hour = idx.hour + idx.minute / 60                           # time of day in hours
+daily = 40 + 25 * np.sin(2 * np.pi * (hour - 6) / 24)       # a daily demand cycle
+weekend = np.where(idx.dayofweek &gt;= 5, -8, 0)               # lower flow at weekends
+flow_df = pd.DataFrame({&quot;flow&quot;: daily + weekend + rng.normal(0, 3, len(idx))}, index=idx)  # flow in m3/h
+
+# 1. Features that are known 24 h ahead: only lags of 96 steps (one day) or more
+flow_df[&quot;lag_1d&quot;] = flow_df[&quot;flow&quot;].shift(96)               # same time yesterday
+flow_df[&quot;lag_2d&quot;] = flow_df[&quot;flow&quot;].shift(192)              # same time two days ago
+flow_df[&quot;lag_7d&quot;] = flow_df[&quot;flow&quot;].shift(672)              # same time last week
+day_frac = (hour / 24).to_numpy()                           # position in the day, 0..1
+for k in [1, 2, 3]:                                         # three daily harmonics
+    flow_df[f&quot;sin_d{k}&quot;] = np.sin(2 * np.pi * k * day_frac)  # Fourier sine term
+    flow_df[f&quot;cos_d{k}&quot;] = np.cos(2 * np.pi * k * day_frac)  # Fourier cosine term
+flow_df[&quot;weekend&quot;] = (idx.dayofweek &gt;= 5).astype(int)       # calendar flag
+flow_df = flow_df.dropna()                                  # first week has no 7-day lag
+
+# 2. Chronological split: train on the past, test on the later period
+split = flow_df.index[0] + pd.Timedelta(weeks=5)            # 5 weeks to train
+train_df = flow_df[flow_df.index &lt; split]                   # earlier rows
+test_df = flow_df[flow_df.index &gt;= split]                   # later rows, never seen in training
+feature_lst = [c for c in flow_df.columns if c != &quot;flow&quot;]   # everything except the target
+
+# 3. Baseline first: same time last week
+mae_naive = mean_absolute_error(test_df[&quot;flow&quot;], test_df[&quot;lag_7d&quot;])  # the number to beat
+
+# 4. Random forest
+rf = RandomForestRegressor(n_estimators=200, min_samples_leaf=5, random_state=0, n_jobs=-1)  # 200 trees
+rf.fit(train_df[feature_lst], train_df[&quot;flow&quot;])             # learn from the past only
+mae_rf = mean_absolute_error(test_df[&quot;flow&quot;], rf.predict(test_df[feature_lst]))  # error on the future
+
+print(f&quot;MAE seasonal naive: {mae_naive:.2f} m3/h&quot;)                # the baseline
+print(f&quot;MAE random forest:  {mae_rf:.2f} m3/h&quot;)                   # must be lower to be useful
+</code></pre>
+<p>On this synthetic flow the seasonal-naive baseline (same time last week) scored an MAE of 3.39 m³/h, and the random
+forest 2.54 m³/h. The habit to show in an interview is the order: <strong>causal features → chronological split → baseline →
+model</strong>.</p>
+<h3 id='p1-35-how-the-forecasters-compare'>3.5 How the forecasters compare</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>EKF–DBN</th>
+<th>Random forest</th>
+<th>LSTM / GRU</th>
+<th>SARIMA</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Learns online</td>
+<td>Yes, with each reading</td>
+<td>No, refit</td>
+<td>Only with explicit fine-tuning</td>
+<td>Refit or state update</td>
+</tr>
+<tr>
+<td>Uncertainty</td>
+<td>From the EKF covariance</td>
+<td>Rough (spread of trees)</td>
+<td>Needs an extra head or an ensemble</td>
+<td>Built in, under assumptions</td>
+</tr>
+<tr>
+<td>Extrapolation</td>
+<td>Limited, like most networks</td>
+<td>Poor (ceiling at training range)</td>
+<td>Limited</td>
+<td>Follows the trend</td>
+</tr>
+<tr>
+<td>Data and compute</td>
+<td>Moderate; covariance grows as weights²</td>
+<td>Low</td>
+<td>High</td>
+<td>Low</td>
+</tr>
+<tr>
+<td>Explainability</td>
+<td>Low</td>
+<td>Medium (feature importance)</td>
+<td>Low</td>
+<td>High</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Say this:</strong> "The library compares families per sensor on a chronological split. A random forest on day-ahead lags
+and Fourier terms is a strong, cheap benchmark, but it can't extrapolate or update online. That's why the
+production baseline in Singapore is the EKF–DBN, which updates with every reading and gives a confidence band."</p>
+</blockquote>
+<h2 id='p1-4-the-statistical-branch-decompose-then-control-charts'>4. The statistical branch: decompose, then control charts</h2>
+<p>Not every deployment needs a trained forecaster. A published alternative 📄 first removes the daily and weekly
+seasonal pattern with a <strong>modified STL decomposition</strong>, keeping departures from a median reference. Then classic
+<strong>statistical process control</strong> charts flag outliers. A Bentley patent describes the same chain 📄: decompose the
+time series to remove seasonality, detect outliers with SPC, then classify sensor events with flow and pressure
+thresholds.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Chart</th>
+<th>What it watches, in plain words</th>
+<th>Best at</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>X-bar</strong></td>
+<td>The average of a small group of readings, against limits around the normal mean</td>
+<td>Sudden, sizeable shifts</td>
+</tr>
+<tr>
+<td><strong>CUSUM</strong></td>
+<td>A running total of deviations beyond a small allowance; alarms when the total grows too large</td>
+<td>Small shifts that persist, like a slow leak</td>
+</tr>
+<tr>
+<td><strong>EWMA</strong></td>
+<td>An exponentially weighted average, so recent readings count most</td>
+<td>Small shifts in noisy data</td>
+</tr>
+</tbody>
+</table></div>
+<p>Why keep it alongside the learned models: it needs no training, it's transparent, and it's cheap. It's also a useful
+check, because a leak that both branches see is more convincing than one only the neural network sees.</p>
+<h2 id='p1-5-from-residuals-to-events-the-rules'>5. From residuals to events: the rules</h2>
+<p>The model never decides on its own what counts as a leak. Explicit rules do, and they are configured per utility. In
+the Singapore evaluation the anomaly categories were 📄:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Rule (Singapore evaluation)</th>
+<th>Usually means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data offset</td>
+<td>A constant deviation of at least 0.5 m between the 24 h prediction and the data</td>
+<td>Sensor offset or recalibration, not a leak</td>
+</tr>
+<tr>
+<td>Anomalous pressure</td>
+<td>Correlation between prediction and data below 70%</td>
+<td>A change in the profile's shape: operations or sensor</td>
+</tr>
+<tr>
+<td>Network operational change</td>
+<td>Sudden flow variations across the whole network</td>
+<td>A pump or valve change</td>
+</tr>
+<tr>
+<td>Hydraulic outlier</td>
+<td>Low-pressure or high-flow outliers from at least one sensor</td>
+<td>Possible leak: goes forward as evidence</td>
+</tr>
+</tbody>
+</table></div>
+<p>Outliers are then clustered into system events 📄. The manuscript adds the principles I always state: one sensor on
+its own is evidence, not a conclusion; coincident high flow and low pressure is stronger evidence; and a priority
+score built from outlier counts is a decision aid, not a probability, unless it has been calibrated.</p>
+<h2 id='p1-6-the-physics-that-finishes-the-job'>6. The physics that finishes the job</h2>
+<ul>
+<li><strong>Daily recalibration.</strong> In Singapore the hydraulic model is updated every day with pump status, tank levels and
+  boundary flows 📄. Our calibration papers adjust demand multipliers until simulated pressures and flows match the
+  sensors 📄.</li>
+<li><strong>Pressure-drop interpolation.</strong> Each sensor's average drop during the event is spread to unsensed junctions,
+  weighted by <em>pipe-path</em> distance rather than straight-line distance, because water follows the pipes 📄.</li>
+<li><strong>Clusters.</strong> Connected junctions are traced outwards from the peaks to form candidate areas 📄.</li>
+<li><strong>Genetic-algorithm search.</strong> Candidate leaks are modelled as pressure-dependent emitters (flow = K × pressure^η).
+  The GA keeps the combinations that best reproduce the measured heads and flows, run in parallel. The published
+  Singapore case needed about 60,000 trials: 16 minutes on one core, 4 minutes with six workers 📄.</li>
+</ul>
+<h2 id='p1-7-results-i-can-quote-and-how-to-say-them-carefully'>7. Results I can quote, and how to say them carefully</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Result</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Singapore: a true leak detected on 30–31 January 2024, almost two weeks before field confirmation in mid-February; the confirmed leak was about 220 m from the pressure station that flagged it, and the hotspots were within 500 m of that station</td>
+<td>📄 Chew et al. 2024</td>
+</tr>
+<tr>
+<td>Digital twin paper: event detection accuracy above 80%, with a lead time of 1–3 days, on three supply zones with more than 1,000 km of pipe</td>
+<td>📄 Wu et al. 2023</td>
+</tr>
+<tr>
+<td>PUB case study (benchmark): 45 events detected, 38 confirmed true; field teams search 1 km of pipe or less per event</td>
+<td>📄 Bentley case study</td>
+</tr>
+<tr>
+<td>Forecasting framework: 91% accuracy for flows, 98% for pressures</td>
+<td>📄 Kalfarisi et al. 2022 (✏️ check the metric's definition)</td>
+</tr>
+<tr>
+<td>Daily model error, Singapore: per-zone MAPE grouped as good (&lt;5%), fair (5–10%), bad (&gt;10%)</td>
+<td>📄 Chew et al. 2024</td>
+</tr>
+<tr>
+<td>Five utilities; 43 event records from three of them, 25 within 500 m; no false-alert rate yet</td>
+<td>✅ manuscript (unpublished)</td>
+</tr>
+</tbody>
+</table></div>
+<p>The careful phrasing: forecast accuracy, localisation distance and detection rate are three different things. I
+never let a 98% forecast accuracy sound like 98% of leaks found.</p>
+<h2 id='p1-8-questions-i-should-expect'>8. Questions I should expect</h2>
+<p><strong>"Why a deep belief network in 2026? Why not an LSTM or a transformer?"</strong>
+🎯 Because of what it does in production, not its age. ⚡ "It adapts online through the EKF and gives a confidence
+band with every forecast, which is exactly what a leak detector needs. An LSTM or transformer would need online
+fine-tuning and an uncertainty method added on. I'd happily run one as a challenger, and it would have to beat the
+EKF–DBN on detection, not just on forecast error."</p>
+<p><strong>"Did you use random forests?"</strong>
+🎯 Answer from the record. ⚡ "Our forecasting framework compares statistical, machine-learning and deep-learning
+families per sensor ✏️ (and the random forest was / wasn't one of them). In production the main predictor in
+Singapore is the EKF–DBN. Random forests are a strong benchmark on lag and Fourier features, but they can't
+extrapolate or update online."</p>
+<p><strong>"How do you stop the model learning the leak?"</strong>
+⚡ "Score each reading before learning from it. Readings outside the EKF's band are flagged and not assimilated, and
+flagged values aren't fed forward as inputs. Routine refits leave out unresolved event periods."</p>
+<p><strong>"Where does your uncertainty come from?"</strong>
+⚡ "From the EKF's parameter covariance, projected through the network: that gives the upper and lower bounds. I'd
+still check the band's real coverage per sensor, because a nominal 95% band isn't guaranteed to cover 95%."</p>
+<p><strong>"How do you pick a model for each sensor?"</strong>
+⚡ "Chronologically: train on the past, test on a later period, against a seasonal-naive baseline. A routine refit
+is separate from re-running the family search, which only happens when the fit degrades or the network changes."</p>
+<h2 id='p1-sources'>Sources</h2>
+<ul>
+<li>📄 Chew, A. <em>et al.</em> (2024) A 24/7 cloud-hosted solution evaluation for anomaly detection and localization of
+  large-scale water distribution networks in Singapore. <em>Eng. Proc.</em> 69, 147. <a href="https://www.mdpi.com/2673-4591/69/1/147">https://www.mdpi.com/2673-4591/69/1/147</a></li>
+<li>📄 US Patent 11,783,194: Evolutionary deep learning with extended Kalman filter for modeling and data assimilation
+  (Bentley Systems). <a href="https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/11783194">https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/11783194</a></li>
+<li>📄 Wu, Z. Y., Rahman, A., Li, Q. (2017) Applying deep learning with extended Kalman filter and genetic algorithm
+  optimization for water distribution data-driven modeling. CCWI 2017.
+  <a href="https://orda.shef.ac.uk/articles/view/5363875">https://orda.shef.ac.uk/articles/view/5363875</a></li>
+<li>📄 Li, Q., Wu, Z. Y., Rahman, A. (2019) Evolutionary deep learning with extended Kalman filter for effective
+  prediction modeling and efficient data assimilation. <em>J. Comput. Civ. Eng.</em> 33(3), 04019014.</li>
+<li>📄 Kalfarisi, R. <em>et al.</em> (2022) Predictive modeling framework accelerated by GPU computing for smart water grid
+  data-driven analysis in near real-time. <em>Adv. Eng. Softw.</em> 173, 103287.</li>
+<li>📄 Wu, Z. Y. <em>et al.</em> (2023) High fidelity digital twin-based anomaly detection and localization for smart water grid
+  operation management. <em>Sustain. Cities Soc.</em> <a href="https://doi.org/10.1016/j.scs.2023.104446">https://doi.org/10.1016/j.scs.2023.104446</a></li>
+<li>📄 Wu, Z. Y. &amp; He, Y. (2021) Time series data decomposition-based anomaly detection and evaluation framework.
+  <em>J. Water Resour. Plann. Manage.</em> 147, 04021059. Related patent: US 11,960,254.</li>
+<li>📄 Zhang, A. H. <em>et al.</em> (2025) Near real-time anomaly event localization by pressure drop interpolation,
+  clustering, and parallel optimization of hydraulic model calibration. <em>J. Water Resour. Plann. Manage.</em> 151.</li>
+<li>📄 Bentley Systems: PUB Singapore case study. <a href="https://de.bentley.com/cs-pub-digital-anomaly-ltr-en-lr">https://de.bentley.com/cs-pub-digital-anomaly-ltr-en-lr</a></li>
+<li>✅ My revised ALF manuscript (5 December 2026, unpublished).</li>
+</ul>
+<h1 id='p2-alf-deep-dive-2-mlops-the-components-and-the-engineering'>ALF deep dive 2: MLOps, the components and the engineering</h1>
+<p><em>Part 2 of 4. Part 1 explained the models. This part explains the machinery that trains them, updates them, runs
+them on a schedule for several utilities, and keeps them honest. Same tags as before: 📄 published, ✅ confirmed by me,
+🛠️ my design or proposal, ✏️ check before saying it.</em></p>
+<h2 id='p2-1-the-big-picture'>1. The big picture</h2>
+<p>MLOps in ALF is not about one big model. It's about <strong>hundreds of small per-sensor models, for several utilities at
+once</strong>, each one forecasting what normal looks like, updated as data arrives and run every few hours. The hard
+problems are less about training and more about four things:</p>
+<ul>
+<li>keeping the data mapped and clean;</li>
+<li>keeping a running leak out of what the models learn;</li>
+<li>making every result traceable to the exact models that produced it;</li>
+<li>proving to an operator that an alert is worth a crew's time.</li>
+</ul>
+<pre><code class="language-text"> sensors ──► data contracts &amp; cleaning ──► feature pipeline ──► training pipeline ──► model catalogue
+                                                                (GA config search,    (versions, metrics,
+                                                                 RBM pretrain,         covariance state)
+                                                                 EKF fine-tune)              │
+   field outcomes ◄── operator review ◄── events &amp; hotspots ◄── scheduled runs ◄─────────────┘
+         │                                                     (SAGA orchestrator + workers,
+         └──────────► monitoring: data · model · service · outcome     Kubernetes on Azure)
+</code></pre>
+<blockquote>
+<p><strong>Say this:</strong> "In ALF most of the MLOps effort goes into keeping the baseline honest. That means clean, correctly
+mapped data, models that update without learning the leak, every result tied to the model versions that made it,
+and evaluation that separates forecast accuracy from detection and localisation."</p>
+</blockquote>
+<h2 id='p2-2-the-components-one-by-one'>2. The components, one by one</h2>
+<p>Each component below answers the same four questions: what it represents, what ALF does, how it's engineered, and
+what can go wrong.</p>
+<h3 id='p2-21-data-contracts-getting-the-right-number-into-the-right-place'>2.1 Data contracts: getting the right number into the right place</h3>
+<p><strong>What it represents:</strong> the agreement on what a valid reading is: which sensor, which unit, which timestamp grid, and
+which element of the hydraulic model it belongs to. <strong>Analogy:</strong> a customs form. Goods without the right paperwork
+don't enter the country.</p>
+<ul>
+<li><strong>ALF:</strong> every sensor is mapped to a model element: a pressure logger to the right junction and elevation, a flow
+  meter to the right pipe and direction 📄. A wrong mapping produces a discrepancy that looks exactly like a leak.</li>
+<li><strong>Engineering:</strong> the mapping is configuration with its own version, checked before a sensor's data is accepted.
+  A new or moved sensor is a change that goes through QA, like code 🛠️.</li>
+<li><strong>What goes wrong:</strong> a logger re-installed at a different elevation gives a constant pressure offset. That's why
+  the Singapore rules screen a constant deviation of 0.5 m or more as a "data offset", not a leak 📄.</li>
+</ul>
+<h3 id='p2-22-cleaning-and-quality-flags'>2.2 Cleaning and quality flags</h3>
+<p><strong>What it represents:</strong> a fixed, documented set of repairs and flags applied before any model sees the data.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Rule (from the manuscript 📄)</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fill short gaps from the same time in the previous operating cycle, within limits</td>
+<td>Keeps the run going without inventing long stretches</td>
+</tr>
+<tr>
+<td>Reduce identical duplicates to one record; average differing duplicates</td>
+<td>Logger retransmissions</td>
+</tr>
+<tr>
+<td>Interpolate irregular timestamps onto the fixed time grid</td>
+<td>Models expect a regular grid</td>
+</tr>
+<tr>
+<td>Flag values outside plausible limits, or stuck at one value too long</td>
+<td>Possible sensor failure</td>
+</tr>
+<tr>
+<td>Alternative: fill with the average of the same weekday and time over the previous 4 weeks</td>
+<td>A configurable choice</td>
+</tr>
+</tbody>
+</table></div>
+<p>The engineering point I always add: <strong>a filled-in value keeps the computation running, but it is not evidence</strong>. Every
+repair is recorded, so an alert built on repaired data can be recognised as such. Our 2023 digital-twin paper also
+describes automated model training that includes data cleansing, outlier detection and event classification 📄.</p>
+<h3 id='p2-23-the-feature-pipeline'>2.3 The feature pipeline</h3>
+<p><strong>What it represents:</strong> the code that turns clean readings into model inputs, identically in training and in
+production. In the ML pipeline the manuscript describes 📄, that means lagged windows, standardisation, Fourier terms
+for the daily and weekly cycles, and reversing the scaling after prediction.</p>
+<p>Two engineering rules make or break it:</p>
+<ol>
+<li><strong>Fit on the training period only.</strong> The scaler's mean and standard deviation come from training data and are saved
+   with the model. Refitting them on new data silently changes the model.</li>
+<li><strong>Causal features only.</strong> A 24-hour forecast may only use what is known 24 hours ahead. My toy EKF in Part 1 showed
+   why: a forecast built from the last hour follows the leak down and hides it.</li>
+</ol>
+<h3 id='p2-24-the-training-pipeline'>2.4 The training pipeline</h3>
+<p><strong>What it represents:</strong> the repeatable job that produces a model for one sensor, from data to a validated artefact.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>In ALF</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Choose the configuration</td>
+<td>Fast messy GA (Darwin) over learning rate, number of hidden layers, neurons per layer</td>
+<td>📄 patent</td>
+</tr>
+<tr>
+<td>Pretrain</td>
+<td>Stacked RBMs, greedy and layer by layer</td>
+<td>📄 patent</td>
+</tr>
+<tr>
+<td>Fine-tune</td>
+<td>EKF over the weights (or backpropagation)</td>
+<td>📄 patent</td>
+</tr>
+<tr>
+<td>Compare families</td>
+<td>Statistical, ML and DL options per sensor; chronological train/evaluate</td>
+<td>📄 framework paper, manuscript</td>
+</tr>
+<tr>
+<td>Accelerate</td>
+<td>GPU computing</td>
+<td>📄 framework paper</td>
+</tr>
+<tr>
+<td>Study what matters</td>
+<td>Effect of training-data size, update frequency and input size on accuracy</td>
+<td>📄 framework paper</td>
+</tr>
+</tbody>
+</table></div>
+<p>The engineering: one parameterised pipeline, run per sensor. It is reproducible (fixed seeds, pinned library
+versions, a recorded training window) and it outputs a <strong>bundle</strong>, not just weights. The bundle holds the scaler, the
+network, the EKF covariance state, the thresholds and the metadata 🛠️. With hundreds of sensors you can't hand-craft
+each one, which is exactly why the GA search and the chronological comparison are automated.</p>
+<h3 id='p2-25-three-speeds-of-model-updating'>2.5 Three speeds of model updating</h3>
+<p>This is the most ALF-specific MLOps idea, and the one I'd lead with in an interview.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Speed</th>
+<th>What changes</th>
+<th>When</th>
+<th>Guard rail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Assimilation</strong></td>
+<td>The EKF nudges the weights and their uncertainty with new readings</td>
+<td>Continuously, as data arrives 📄</td>
+<td>Score before learning; readings outside the band are flagged, not learned 📄 / 🛠️</td>
+</tr>
+<tr>
+<td><strong>Refit</strong></td>
+<td>The chosen model is retrained on a recent window</td>
+<td>On a schedule ✏️ (my cadence)</td>
+<td>Leave out unresolved event periods 🛠️</td>
+</tr>
+<tr>
+<td><strong>Reselection</strong></td>
+<td>The model family or hyperparameters are searched again</td>
+<td>Occasionally: when the fit degrades or the network changes 🛠️ (the refit/reselection split itself is 📄)</td>
+<td>Same validation as the first time; compare against the current model</td>
+</tr>
+</tbody>
+</table></div>
+<p>Why three: each protects against a different failure. Assimilation tracks slow seasonal drift without downtime.
+Refits recover from accumulated approximation error. Reselection handles real change, such as a new pump station or a
+re-zoned network. The trap all three share is <strong>learning the leak</strong>. When I removed the learning gate from the toy
+EKF in Part 1, it flagged only 6 of 30 leak readings instead of 30, and produced 3 false flags the next day.</p>
+<h3 id='p2-26-the-model-catalogue-versions-and-lineage'>2.6 The model catalogue: versions and lineage</h3>
+<p><strong>What it represents:</strong> the place that answers "which model, trained on what, produced this result?"</p>
+<ul>
+<li><strong>ALF:</strong> ✏️ how our catalogue or registry is implemented. The manuscript's own future-work section asks that the
+  versions of both the predictive baseline and the hydraulic baseline be preserved for each event ✅.</li>
+<li><strong>Engineering 🛠️:</strong> each per-sensor bundle gets an immutable version; each analysis run pins the versions it used
+  (forecasters, hydraulic model, thresholds, sensor mapping). A record like this is written with every run:</li>
+</ul>
+<pre><code class="language-json">{
+  &quot;run_id&quot;: &quot;RUN-7f3a91c2&quot;,
+  &quot;utility&quot;: &quot;pub&quot;, &quot;zone&quot;: &quot;Z3&quot;,
+  &quot;window&quot;: {&quot;start&quot;: &quot;2026-12-08T06:00:00+08:00&quot;, &quot;hours&quot;: 3},
+  &quot;forecasters&quot;: {&quot;P01&quot;: &quot;ekfdbn-P01-v7&quot;, &quot;F02&quot;: &quot;ekfdbn-F02-v3&quot;},
+  &quot;hydraulic_baseline&quot;: &quot;z3-calibrated-2026-12-08&quot;,
+  &quot;rules&quot;: &quot;sg-rules-v12&quot;, &quot;sensor_map&quot;: &quot;z3-map-v5&quot;,
+  &quot;image&quot;: &quot;alf-worker:2026.12.1&quot;
+}
+</code></pre>
+<p>In general MLOps this is what a model registry does: for example, MLflow keeps versions and lets you point an alias
+such as <code>champion</code> at the version in production (Part 4 has a tested example).</p>
+<h3 id='p2-27-orchestration-the-saga-orchestrator-and-its-workers'>2.7 Orchestration: the SAGA orchestrator and its workers</h3>
+<p><strong>What it represents:</strong> the component that turns "analyse zone Z3 for the last three hours" into an ordered set of
+tasks, tracks their state, and decides what happens when one fails.</p>
+<ul>
+<li><strong>ALF:</strong> the backend follows a SAGA design with an orchestrator and workers ✅.</li>
+<li><strong>What a saga is:</strong> Microsoft's architecture guide describes a saga as coordinating a sequence of local
+  transactions across services, with compensating transactions to undo earlier steps if a later step fails.
+  Orchestration means a central coordinator directs the steps; choreography means services react to each other's
+  events.</li>
+<li><strong>How it maps onto ALF 🛠️:</strong> the orchestrator creates the run and pins its versions. Workers take bounded tasks:
+  clean, forecast, build events, localise, assemble evidence. The "compensation" in ALF is mostly about
+  <em>publication</em>: a run that fails half-way must not publish a partial result to operators. Tasks are idempotent, so a
+  retried worker doesn't create a second event or a second report.</li>
+<li><strong>Two layers of orchestration:</strong> Kubernetes keeps containers alive and restarts failed pods, but it doesn't know
+  whether a forecast was already committed or whether a late result is still useful. SAGA owns those
+  application-level decisions.</li>
+</ul>
+<h3 id='p2-28-how-models-are-served-scheduled-near-real-time-batch'>2.8 How models are served: scheduled near-real-time batch</h3>
+<ul>
+<li><strong>ALF:</strong> a 24/7 cloud application ✅. Analysis runs at configurable cadences of 1, 3, 6, 12 or 24 hours ✅, and
+  typical operation is every 1–3 hours ✅ (manuscript). In Singapore the hydraulic model takes in pump status, tank
+  levels and boundary flows daily 📄.</li>
+<li><strong>Model services:</strong> the forecasting framework separates preprocessing, training and inference modules, and runs its
+  statistical, ML and deep-learning applications in separate containers reached through REST APIs 📄. Each family can
+  then be updated and scaled on its own.</li>
+<li><strong>Why batch rather than per-reading inference:</strong> a run waits for a complete window, applies the same quality rules to
+  every sensor, and then runs the expensive localisation as one bounded job. The 4–16 minutes of GA computation fit
+  easily inside a 3-hour cycle 📄.</li>
+</ul>
+<h3 id='p2-29-the-platform-kubernetes-on-azure'>2.9 The platform: Kubernetes on Azure</h3>
+<ul>
+<li><strong>ALF:</strong> deployed on Kubernetes on Microsoft Azure ✅. The public PUB case study describes the Singapore deployment
+  as running on Singapore's Government Commercial Cloud 📄 (the government's platform on commercial cloud providers).
+  ✏️ Check how I describe the relationship between the two before saying it.</li>
+<li><strong>How I'd map the workloads 🛠️ (✏️ confirm against the real cluster):</strong></li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>ALF component</th>
+<th>Kubernetes object</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>API / web backend</td>
+<td>Deployment + Service, with probes</td>
+<td>Long-running; scaled for availability</td>
+</tr>
+<tr>
+<td>SAGA orchestrator</td>
+<td>Deployment</td>
+<td>Long-running; its state lives in a database, not in the pod</td>
+</tr>
+<tr>
+<td>Workers (per task type)</td>
+<td>Deployment, scaled on queue length (e.g. KEDA)</td>
+<td>CPU doesn't show waiting work; queue depth does</td>
+</tr>
+<tr>
+<td>Training, backfill, replay</td>
+<td>Job</td>
+<td>Runs to completion, with its own resources</td>
+</tr>
+<tr>
+<td>Scheduled trigger</td>
+<td>CronJob or the SAGA scheduler</td>
+<td>Starts runs at the configured cadence</td>
+</tr>
+<tr>
+<td>Model services per family</td>
+<td>Deployment per family</td>
+<td>Independent scaling and releases</td>
+</tr>
+</tbody>
+</table></div>
+<p>KEDA (Kubernetes Event-driven Autoscaling) scales a workload on the number of events waiting, such as queue depth,
+and can scale it down to zero when there's nothing to do. CPU-based autoscaling misses this because idle workers
+use little CPU while a queue grows.</p>
+<h3 id='p2-210-environments-and-releases'>2.10 Environments and releases</h3>
+<ul>
+<li><strong>ALF:</strong> separate DEV, QA and PRODUCTION sites ✅.</li>
+<li><strong>What moves between them 🛠️:</strong> the same container image (built once), model bundles, configuration (cadences,
+  windows, thresholds, sensor maps) and rules. Each is versioned separately, because a threshold change can alter
+  alerts as much as a new model.</li>
+<li><strong>CI, CD and CT:</strong></li>
+<li>CI runs unit tests, data-contract tests and API contract tests on every change.</li>
+<li>CD promotes the same image from DEV to QA to PRODUCTION.</li>
+<li>CT (continuous training) is the per-sensor training pipeline.</li>
+<li><strong>Release gate I'd add 🛠️:</strong> replay a fixed library of historical events (confirmed leaks, known sensor faults,
+  operational changes) through any new model, rule or code version. Promote only if detection and localisation on
+  that library don't get worse. Shadow mode, running the new version alongside without publishing, is the natural
+  next step.</li>
+</ul>
+<h3 id='p2-211-monitoring-four-layers'>2.11 Monitoring: four layers</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>What we watch</th>
+<th>In ALF</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Service</td>
+<td>Run duration, failures, retries, queue depth, API latency and errors</td>
+<td>🛠️</td>
+</tr>
+<tr>
+<td>Data</td>
+<td>Freshness, completeness, flat-lines, out-of-range values, clock problems</td>
+<td>📄 cleaning rules; 🛠️ dashboards</td>
+</tr>
+<tr>
+<td>Model</td>
+<td>Daily MAE / MAPE per zone; Singapore groups MAPE as good (&lt;5%), fair (5–10%) and bad (&gt;10%)</td>
+<td>📄</td>
+</tr>
+<tr>
+<td>Outcome</td>
+<td>Field results per alert: leak, operational event, sensor issue, unresolved</td>
+<td>✅ manuscript</td>
+</tr>
+</tbody>
+</table></div>
+<p>Two monitoring habits I'd defend:</p>
+<ul>
+<li><strong>Absolute errors are safer near zero.</strong> Percentage errors blow up when a reading is close to zero, so I prefer MAE
+  for low flows.</li>
+<li><strong>Model fit and alert quality are different questions.</strong> A drifting sensor can corrupt both the learned forecast and
+  the hydraulic calibration. Agreement between the two models is useful, but it isn't independent confirmation.</li>
+</ul>
+<h3 id='p2-212-feedback-and-honest-evaluation'>2.12 Feedback and honest evaluation</h3>
+<ul>
+<li><strong>ALF:</strong> a crew's investigation comes back as one of four outcomes ✅ (manuscript). Today, reconciling them is led
+  by operators, and the system doesn't learn from them automatically.</li>
+<li><strong>Evidence:</strong> across 43 event records from three utilities, 25 placed ALF's result within 500 m ✅ (manuscript).
+  There's no false-alert rate yet, because the records don't include every alert.</li>
+<li><strong>What fixes it 🛠️:</strong> prospective registration. Decide the monitored periods, model versions and alert-grouping
+  rules up front, keep every alert, including unresolved ones, and record onset, notification, investigation and
+  repair times. Then precision and response time become measurable.</li>
+</ul>
+<h3 id='p2-213-security-and-tenancy'>2.13 Security and tenancy</h3>
+<ul>
+<li>Each utility is a tenant. Data, models and results are partitioned by utility, and the tenant comes from the
+  caller's identity, never from a request field 🛠️.</li>
+<li>Secrets come from the platform's secret store, not from images or config files 🛠️.</li>
+<li><strong>Model files are code.</strong> A pickled model can run code when it's loaded. MLflow 3 now saves scikit-learn models
+  with skops and refuses to load types you haven't declared as trusted. I hit this while testing the example in
+  Part 4, and it's a good point to raise about supply-chain safety.</li>
+</ul>
+<h2 id='p2-3-where-alf-sits-on-the-mlops-maturity-models'>3. Where ALF sits on the MLOps maturity models</h2>
+<p>Two models are widely cited. <strong>Google</strong> describes level 0 (manual process), level 1 (ML pipeline automation, with
+continuous training) and level 2 (CI/CD pipeline automation). <strong>Microsoft</strong> has five levels, from 0 (no MLOps) to 4
+(full MLOps automated operations), where production metrics trigger retraining automatically.</p>
+<p>A defensible placement 🛠️ (✏️ adjust it to what I know of our release automation):</p>
+<ul>
+<li><strong>Clearly automated:</strong> data ingestion, daily hydraulic recalibration, automated model training with cleansing and
+  outlier detection, continuous EKF assimilation and scheduled runs. That matches Google level 1 and Microsoft level
+  2 ("automated training").</li>
+<li><strong>Release automation across DEV, QA and PRODUCTION</strong> decides whether it counts as Microsoft level 3 ("automated model
+  deployment").</li>
+<li><strong>Deliberately not level 4.</strong> Retraining isn't triggered automatically by field outcomes, and I'd argue that's right
+  for now. Labels arrive late, they're biased towards leaks that were easy to find, and an automatic loop could teach
+  the system to stop alerting on the hard cases.</li>
+</ul>
+<h2 id='p2-4-what-i-would-harden-next'>4. What I would harden next</h2>
+<ol>
+<li><strong>A replay release gate</strong> built from a curated library of historical events.</li>
+<li><strong>A per-event lineage record</strong> that pins every model, baseline, threshold and mapping version.</li>
+<li><strong>Prospective alert registration</strong>, so precision and time-to-notification can be measured.</li>
+<li><strong>Interval-coverage monitoring:</strong> check per sensor that a nominal 95% EKF band really covers about 95% of normal
+   readings.</li>
+<li><strong>Champion and challenger:</strong> run a modern sequence model in shadow against the EKF–DBN, judged on detection, not
+   forecast error alone.</li>
+</ol>
+<h2 id='p2-5-say-it-in-about-90-seconds'>5. Say it in about 90 seconds</h2>
+<blockquote>
+<p>"ALF runs hundreds of per-sensor forecasting models for several utilities. The pipeline starts with data contracts:
+every sensor mapped to the right element of the hydraulic model, then documented cleaning rules, where every repair
+is flagged. Training is a parameterised per-sensor pipeline: a genetic algorithm picks the network configuration, the
+deep belief network is pretrained and then fine-tuned with an extended Kalman filter, and model families are
+compared on a chronological split. Models update at three speeds: the EKF assimilates new readings continuously,
+with a gate so it never learns from flagged readings; scheduled refits leave out event periods; and reselection
+happens only when the network or the fit changes. Runs are orchestrated by a SAGA orchestrator and workers on
+Kubernetes on Azure, every one to three hours per zone, with DEV, QA and PRODUCTION sites. We monitor data quality,
+daily model error per zone and field outcomes separately, and the next step I'd push is a replay release gate and a
+lineage record per event, so we can measure precision honestly."</p>
+</blockquote>
+<h2 id='p2-6-likely-follow-ups'>6. Likely follow-ups</h2>
+<ul>
+<li><strong>"How do you retrain without learning a leak?"</strong> Score before updating, gate flagged readings, leave unresolved
+  event periods out of refit windows, and compare any new model on a replay library before promotion.</li>
+<li><strong>"How do you know a model is degrading?"</strong> Daily MAE per sensor and zone, the EKF's innovation statistics, and
+  band coverage. A sustained rise triggers investigation first, then a refit or reselection.</li>
+<li><strong>"What's the difference between Kubernetes and your SAGA orchestrator?"</strong> Kubernetes keeps containers healthy.
+  SAGA keeps runs correct: ordering, idempotency, version pinning, and never publishing a partial result.</li>
+<li><strong>"How would you scale to more utilities?"</strong> Tenant isolation, per-utility configuration, workers scaled on queue
+  depth, and model loading per zone rather than everything everywhere.</li>
+</ul>
+<h2 id='p2-sources'>Sources</h2>
+<ul>
+<li>📄 Google Cloud Architecture Center: MLOps: continuous delivery and automation pipelines in machine learning.
+  <a href="https://docs.cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning">https://docs.cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning</a></li>
+<li>📄 Microsoft Azure Architecture Center: Machine learning operations maturity model.
+  <a href="https://learn.microsoft.com/azure/architecture/ai-ml/guide/mlops-maturity-model">https://learn.microsoft.com/azure/architecture/ai-ml/guide/mlops-maturity-model</a></li>
+<li>📄 Microsoft Azure Architecture Center: Saga distributed transactions pattern.
+  <a href="https://learn.microsoft.com/azure/architecture/patterns/saga">https://learn.microsoft.com/azure/architecture/patterns/saga</a></li>
+<li>📄 KEDA: Kubernetes Event-driven Autoscaling. <a href="https://keda.sh/docs/concepts/">https://keda.sh/docs/concepts/</a></li>
+<li>📄 Chew, A. <em>et al.</em> (2024) <em>Eng. Proc.</em> 69, 147. <a href="https://www.mdpi.com/2673-4591/69/1/147">https://www.mdpi.com/2673-4591/69/1/147</a></li>
+<li>📄 Wu, Z. Y. <em>et al.</em> (2023) <em>Sustain. Cities Soc.</em> <a href="https://doi.org/10.1016/j.scs.2023.104446">https://doi.org/10.1016/j.scs.2023.104446</a></li>
+<li>📄 Kalfarisi, R. <em>et al.</em> (2022) <em>Adv. Eng. Softw.</em> 173, 103287.</li>
+<li>📄 US Patent 11,783,194 (Bentley Systems). <a href="https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/11783194">https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/11783194</a></li>
+<li>📄 Bentley Systems: PUB Singapore case study. <a href="https://de.bentley.com/cs-pub-digital-anomaly-ltr-en-lr">https://de.bentley.com/cs-pub-digital-anomaly-ltr-en-lr</a></li>
+<li>✅ My revised ALF manuscript (5 December 2026, unpublished) and confirmed implementation facts.</li>
+</ul>
+<h1 id='p3-alf-deep-dive-3-fastapi-the-components-and-the-engineering'>ALF deep dive 3: FastAPI, the components and the engineering</h1>
+<p><em>Part 3 of 4. Same tags: 📄 published, ✅ confirmed by me, 🛠️ my design or teaching example, ✏️ check before saying it.</em></p>
+<p><strong>One honesty point first.</strong> Our papers say ALF's forecasting framework runs its statistical, ML and deep-learning
+applications in separate containers reached through <strong>REST APIs</strong> 📄. They don't name the web framework.</p>
+<p>✏️ If ALF's services are built with FastAPI, I say so plainly. If they're built with something else, I say: <em>"The
+published design is containers behind REST APIs; here's how I'd build that interface in FastAPI."</em></p>
+<p>Everything below is a working FastAPI design for ALF's needs, tested end to end.</p>
+<h2 id='p3-1-where-an-api-sits-in-alf'>1. Where an API sits in ALF</h2>
+<p>ALF is batch-first. Runs are scheduled per zone every 1–3 hours, so most API calls do one of five things:</p>
+<ul>
+<li>move data in;</li>
+<li>start work;</li>
+<li>report the state of that work;</li>
+<li>serve results that already exist;</li>
+<li>record what the field crew found.</li>
+</ul>
+<p>Only a few calls compute on demand, such as a forecast for one sensor.</p>
+<pre><code class="language-text">scheduler ───┐                                      ┌──► SAGA orchestrator ──► workers
+operator UI ─┼──► FastAPI service ──► admit run ────┘          (clean · forecast · events · localise)
+engineer ────┘        │
+                      ├──► model services, one per family (REST containers) 📄
+                      └──► results: forecasts · events · evidence · model health · field outcomes
+</code></pre>
+<p><strong>Analogy:</strong> the API is a laboratory's reception desk. It checks your sample is labelled properly, gives you a
+ticket, and tells you the status when you come back. It doesn't run the tests itself.</p>
+<h2 id='p3-2-fastapis-components-and-the-alf-problem-each-one-solves'>2. FastAPI's components, and the ALF problem each one solves</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>FastAPI component</th>
+<th>What it is, in plain words</th>
+<th>The ALF need it serves</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FastAPI()</code> app and <code>APIRouter</code></td>
+<td>The application, split into groups of routes</td>
+<td>One router per pipeline step: telemetry, forecasts, analyses, events</td>
+</tr>
+<tr>
+<td>Pydantic models</td>
+<td>Classes that describe valid data, checked automatically</td>
+<td>Data contracts: units stated, readings on the 15-minute grid, no NaN, only the four outcome types</td>
+</tr>
+<tr>
+<td><code>Field(...)</code> and validators</td>
+<td>Rules on single fields and across a whole object</td>
+<td><code>allow_inf_nan=False</code>, horizon 1–48 h, a cross-reading grid check</td>
+</tr>
+<tr>
+<td>Path, query and header parameters</td>
+<td>Inputs from the URL and the headers</td>
+<td><code>/sensors/{sensor_id}</code>, and an <code>Idempotency-Key</code> header for safe retries</td>
+</tr>
+<tr>
+<td><code>Depends()</code></td>
+<td>Small functions FastAPI runs before the endpoint, injecting what it needs</td>
+<td>The utility (tenant) from the token; the model store; the run store</td>
+</tr>
+<tr>
+<td>Lifespan</td>
+<td>Code that runs once at start-up and once at shut-down</td>
+<td>Build the model store and caches before any request arrives</td>
+</tr>
+<tr>
+<td><code>def</code> vs <code>async def</code></td>
+<td>Plain <code>def</code> endpoints run in a thread pool; <code>async def</code> runs on the event loop</td>
+<td>Forecasting is CPU work → <code>def</code>. Calling model containers over HTTP is waiting → <code>async def</code> with an async client</td>
+</tr>
+<tr>
+<td><code>BackgroundTasks</code></td>
+<td>Small jobs run after the response, in the same process</td>
+<td>Notifications only. Heavy work goes to a real queue: in ALF, the SAGA workers</td>
+</tr>
+<tr>
+<td><code>response_model</code></td>
+<td>Validates and filters what goes out</td>
+<td>Every forecast carries its model version; internal fields never leak</td>
+</tr>
+<tr>
+<td><code>HTTPException</code>, status codes</td>
+<td>Honest errors</td>
+<td>401 unknown caller, 404 unknown or other-tenant sensor, 422 bad data, 202 accepted</td>
+</tr>
+<tr>
+<td>Middleware</td>
+<td>Code wrapped around every request</td>
+<td>Request IDs, timing, CORS, metrics</td>
+</tr>
+<tr>
+<td>OpenAPI at <code>/docs</code></td>
+<td>Interactive documentation generated from the code</td>
+<td>The contract the UI team and the utilities' integrators work from</td>
+</tr>
+<tr>
+<td>Settings (<code>pydantic-settings</code>)</td>
+<td>Typed configuration from environment variables</td>
+<td>DEV, QA and PRODUCTION use the same image with different settings</td>
+</tr>
+<tr>
+<td><code>TestClient</code></td>
+<td>Calls the app in tests without a server</td>
+<td><code>with TestClient(app)</code> runs the lifespan, so tests see loaded models</td>
+</tr>
+<tr>
+<td>Uvicorn (<code>fastapi run</code>)</td>
+<td>The server process that runs the app</td>
+<td>One process per container on Kubernetes; replicas handle scale</td>
+</tr>
+</tbody>
+</table></div>
+<p>Three of these deserve a sentence more, because interviewers like them:</p>
+<ul>
+<li><strong>Lifespan.</strong> FastAPI's own documentation uses loading a shared machine-learning model as its example: load it once,
+  before requests are handled, and release it at shut-down, rather than at import time or per request.</li>
+<li><strong><code>def</code> versus <code>async def</code>.</strong> FastAPI runs a plain <code>def</code> endpoint in an external thread pool, so it doesn't block the
+  server. CPU-heavy inference in an <code>async def</code> endpoint would block every other request.</li>
+<li><strong><code>BackgroundTasks</code> versus a queue.</strong> FastAPI's docs say that heavy background computation that doesn't need to share
+  the app's memory is better handled by a bigger tool like Celery, with a message queue, across processes and servers.
+  <code>BackgroundTasks</code> is for small jobs. ALF's long work belongs to the SAGA workers, so the API answers <code>202</code> with a
+  run id.</li>
+</ul>
+<h2 id='p3-3-the-endpoint-map'>3. The endpoint map</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Endpoint</th>
+<th>What it does</th>
+<th>ML step</th>
+<th>Status codes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>POST /v1/zones/{zone}/telemetry</code></td>
+<td>Validate and accept a batch from one mapped sensor</td>
+<td>Data ingestion</td>
+<td>202, 401, 422</td>
+</tr>
+<tr>
+<td><code>POST /v1/sensors/{sensor}/forecast</code></td>
+<td>Expected values from the sensor's current model, with its version</td>
+<td>Inference</td>
+<td>200, 401, 404, 422</td>
+</tr>
+<tr>
+<td><code>POST /v1/analyses</code></td>
+<td>Start an analysis for a zone and window, idempotently</td>
+<td>Orchestration</td>
+<td>202, 401, 422</td>
+</tr>
+<tr>
+<td><code>GET /v1/analyses/{run}</code></td>
+<td>The run's state, from the run record</td>
+<td>Orchestration</td>
+<td>200, 401, 404</td>
+</tr>
+<tr>
+<td><code>GET /v1/events</code>, <code>GET /v1/events/{event}/evidence</code></td>
+<td>Events; traces, pressure drops, candidate areas, hotspots</td>
+<td>Events, localisation</td>
+<td>200, 401, 404</td>
+</tr>
+<tr>
+<td><code>POST /v1/events/{event}/outcome</code></td>
+<td>The crew's finding: leak, operational, sensor issue, unresolved</td>
+<td>Ground truth</td>
+<td>201, 401, 422</td>
+</tr>
+<tr>
+<td><code>GET /v1/models/health</code></td>
+<td>Daily error per sensor, with model versions</td>
+<td>Monitoring</td>
+<td>200, 401</td>
+</tr>
+<tr>
+<td><code>GET /health</code>, <code>GET /ready</code></td>
+<td>The process is alive; it's ready for traffic</td>
+<td>Operations</td>
+<td>200, 503</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id='p3-4-the-whole-service-runnable'>4. The whole service, runnable 🛠️</h2>
+<p><strong>Concept before the code.</strong> It's built in five steps:</p>
+<ol>
+<li>Data contracts.</li>
+<li>Stand-ins for the model registry and the run table.</li>
+<li>A lifespan that builds them once.</li>
+<li>Dependencies that inject the tenant and the stores.</li>
+<li>Routers, one per pipeline step.</li>
+</ol>
+<p>The "models" are simple daily profiles so the file runs anywhere. In ALF they'd be the per-sensor EKF–DBN bundles.</p>
+<pre><code class="language-python">from contextlib import asynccontextmanager                  # start-up and shut-down hook
+from datetime import datetime, timedelta                    # timestamps and steps
+from typing import Literal                                  # fixed sets of allowed values
+import math                                                 # sine for the toy daily profile
+import uuid                                                 # run ids
+from fastapi import APIRouter, Depends, FastAPI, Header, HTTPException, Request  # FastAPI building blocks
+from pydantic import BaseModel, Field, model_validator      # data contracts
+
+# ---------- 1. Data contracts: what may come in and what goes out ----------
+class Reading(BaseModel):                                   # one reading from one sensor
+    timestamp: datetime                                     # when it was measured
+    value: float = Field(allow_inf_nan=False)               # NaN or infinity is refused
+
+class TelemetryBatch(BaseModel):                            # a batch from one sensor
+    sensor_id: str                                          # must be mapped for this utility
+    unit: Literal[&quot;m&quot;, &quot;m3/h&quot;, &quot;l/s&quot;]                       # units are stated, never assumed
+    readings: list[Reading] = Field(min_length=4)           # at least one hour of data
+
+    @model_validator(mode=&quot;after&quot;)                          # a check across the whole batch
+    def on_the_grid(self):                                  # readings must be 15 minutes apart
+        times = [r.timestamp for r in self.readings]        # timestamps in order
+        for earlier, later in zip(times, times[1:]):        # each neighbouring pair
+            if later - earlier != timedelta(minutes=15):    # gap, duplicate or stray reading
+                raise ValueError(&quot;off the 15-min grid&quot;)     # FastAPI answers 422
+        return self                                         # the batch is valid
+
+class ForecastRequest(BaseModel):                           # what the caller wants forecast
+    start: datetime                                         # first timestamp of the forecast
+    hours: int = Field(default=24, ge=1, le=48)             # horizon, 1 to 48 hours
+
+class ForecastPoint(BaseModel):                             # one expected value
+    timestamp: datetime                                     # when
+    expected: float                                         # what the model expects
+
+class ForecastResponse(BaseModel):                          # what we send back
+    sensor_id: str                                          # which sensor
+    model_version: str                                      # which model produced it
+    points: list[ForecastPoint]                             # the forecast itself
+
+class AnalysisRequest(BaseModel):                           # start an analysis run
+    zone_id: str                                            # the supply zone
+    window_start: datetime                                  # start of the analysis window
+    window_hours: Literal[1, 3, 6, 12, 24]                  # the cadences ALF supports
+
+class Outcome(BaseModel):                                   # what the crew found
+    finding: Literal[&quot;leak&quot;, &quot;operational&quot;, &quot;sensor_issue&quot;, &quot;unresolved&quot;]  # the four outcomes
+    note: str = &quot;&quot;                                          # free text from the crew
+
+# ---------- 2. Stand-ins for the model registry and the run table ----------
+class DailyProfile:                                         # stands in for a trained per-sensor model
+    def __init__(self, mean, amplitude, version):           # its learned parameters
+        self.mean, self.amplitude, self.version = mean, amplitude, version  # keep them
+
+    def predict(self, start, steps):                        # expected values every 15 minutes
+        out_lst = []                                        # results
+        for i in range(steps):                              # one step at a time
+            ts = start + timedelta(minutes=15 * i)          # this step's timestamp
+            hour = ts.hour + ts.minute / 60                 # time of day
+            out_lst.append((ts, self.mean + self.amplitude * math.sin(2 * math.pi * hour / 24)))  # profile
+        return out_lst                                      # list of (time, value)
+
+CATALOGUE = {                                               # registry index: (utility, sensor) -&gt; model
+    (&quot;pub&quot;, &quot;P01&quot;): {&quot;mean&quot;: 30.0, &quot;amplitude&quot;: 3.0, &quot;version&quot;: &quot;ekfdbn-P01-v7&quot;},  # PUB pressure logger
+    (&quot;pub&quot;, &quot;F02&quot;): {&quot;mean&quot;: 410.0, &quot;amplitude&quot;: 90.0, &quot;version&quot;: &quot;ekfdbn-F02-v3&quot;},  # PUB flow meter
+    (&quot;nl&quot;, &quot;P77&quot;): {&quot;mean&quot;: 25.0, &quot;amplitude&quot;: 2.0, &quot;version&quot;: &quot;lstm-P77-v2&quot;},  # another utility's sensor
+}                                                           # end of the index
+
+class ModelStore:                                           # loads models on first use and keeps them
+    def __init__(self, catalogue):                          # built once, in the lifespan
+        self.catalogue, self.cache = catalogue, {}          # registry index, and loaded models
+
+    def get(self, tenant, sensor_id):                       # the model for one sensor of one utility
+        key = (tenant, sensor_id)                           # models belong to a utility
+        if key not in self.catalogue:                       # not mapped for this utility
+            return None                                     # the caller turns this into 404
+        if key not in self.cache:                           # first request for this sensor
+            self.cache[key] = DailyProfile(**self.catalogue[key])  # &quot;load&quot; it
+        return self.cache[key]                              # loaded model
+
+class RunStore:                                             # stands in for the durable run table SAGA reads
+    def __init__(self):                                     # empty at start
+        self.runs, self.by_key = {}, {}                     # runs by id, and ids by idempotency key
+
+    def admit(self, tenant, body, key):                     # create a run, once per key
+        if (tenant, key) in self.by_key:                    # a retry of a request we already took
+            return self.by_key[(tenant, key)]               # same run id, no second run
+        run_id = &quot;RUN-&quot; + uuid.uuid4().hex[:8]              # new run id
+        self.runs[run_id] = {&quot;tenant&quot;: tenant, &quot;zone&quot;: body.zone_id, &quot;status&quot;: &quot;admitted&quot;}  # the record
+        self.by_key[(tenant, key)] = run_id                 # remember the key
+        return run_id                                       # hand back the ticket
+
+# ---------- 3. Lifespan: build the shared objects once, before any request ----------
+@asynccontextmanager                                        # makes the function a context manager
+async def lifespan(app: FastAPI):                           # runs at start-up and shut-down
+    app.state.models = ModelStore(CATALOGUE)                # the model store
+    app.state.runs = RunStore()                             # the run table
+    app.state.outcomes = {}                                 # field outcomes by event id
+    yield                                                   # the app serves requests here
+    app.state.models.cache.clear()                          # release models at shut-down
+
+# ---------- 4. Dependencies: small functions FastAPI runs before an endpoint ----------
+TOKENS = {&quot;token-pub&quot;: &quot;pub&quot;, &quot;token-nl&quot;: &quot;nl&quot;}             # stand-in for real token checking
+
+def get_tenant(authorization: str = Header()) -&gt; str:       # the utility comes from the token
+    token = authorization.removeprefix(&quot;Bearer &quot;)           # strip the scheme
+    if token not in TOKENS:                                 # unknown caller
+        raise HTTPException(status_code=401, detail=&quot;unknown token&quot;)  # not authenticated
+    return TOKENS[token]                                    # e.g. &quot;pub&quot;
+
+def get_models(request: Request) -&gt; ModelStore:             # hand the endpoint the model store
+    return request.app.state.models                         # built in the lifespan
+
+def get_runs(request: Request) -&gt; RunStore:                 # hand the endpoint the run table
+    return request.app.state.runs                           # built in the lifespan
+
+# ---------- 5. Routers: one per part of the ML pipeline ----------
+telemetry = APIRouter(prefix=&quot;/v1/zones&quot;, tags=[&quot;telemetry&quot;])  # data in
+forecasts = APIRouter(prefix=&quot;/v1/sensors&quot;, tags=[&quot;forecasts&quot;])  # inference
+analyses = APIRouter(prefix=&quot;/v1/analyses&quot;, tags=[&quot;analyses&quot;])  # orchestration
+events = APIRouter(prefix=&quot;/v1/events&quot;, tags=[&quot;events&quot;])    # ground truth
+
+@telemetry.post(&quot;/{zone_id}/telemetry&quot;, status_code=202)    # accepted for processing
+def ingest(zone_id: str, batch: TelemetryBatch, tenant: str = Depends(get_tenant),  # path, body, tenant
+           models: ModelStore = Depends(get_models)):       # body already validated here
+    if models.get(tenant, batch.sensor_id) is None:         # sensor not mapped to the hydraulic model
+        raise HTTPException(status_code=422, detail=&quot;sensor not mapped&quot;)  # refuse it: avoids a false alarm
+    return {&quot;zone_id&quot;: zone_id, &quot;accepted&quot;: len(batch.readings)}  # how many readings we took
+
+@forecasts.post(&quot;/{sensor_id}/forecast&quot;, response_model=ForecastResponse)  # response is checked too
+def forecast(sensor_id: str, body: ForecastRequest, tenant: str = Depends(get_tenant),  # inputs
+             models: ModelStore = Depends(get_models)):     # plain def: CPU work runs in the thread pool
+    model = models.get(tenant, sensor_id)                   # this utility's model for this sensor
+    if model is None:                                       # unknown here (or another utility's sensor)
+        raise HTTPException(status_code=404, detail=&quot;sensor not found&quot;)  # same answer either way
+    pts = model.predict(body.start, body.hours * 4)         # 4 points per hour
+    return {&quot;sensor_id&quot;: sensor_id, &quot;model_version&quot;: model.version,  # version travels with every result
+            &quot;points&quot;: [{&quot;timestamp&quot;: ts, &quot;expected&quot;: round(v, 3)} for ts, v in pts]}  # the points
+
+@analyses.post(&quot;&quot;, status_code=202)                         # 202: accepted, not finished
+def start_analysis(body: AnalysisRequest, idempotency_key: str = Header(),  # body + retry key header
+                   tenant: str = Depends(get_tenant), runs: RunStore = Depends(get_runs)):  # injected
+    run_id = runs.admit(tenant, body, idempotency_key)      # same key, same run
+    return {&quot;run_id&quot;: run_id, &quot;status&quot;: runs.runs[run_id][&quot;status&quot;]}  # the caller polls the run
+
+@analyses.get(&quot;/{run_id}&quot;)                                  # read the run's state
+def get_analysis(run_id: str, tenant: str = Depends(get_tenant),   # run id from the path, tenant injected
+                 runs: RunStore = Depends(get_runs)):             # the run table, injected
+    run = runs.runs.get(run_id)                             # look it up
+    if run is None or run[&quot;tenant&quot;] != tenant:              # missing, or another utility's run
+        raise HTTPException(status_code=404, detail=&quot;run not found&quot;)  # never leak another tenant's data
+    return {&quot;run_id&quot;: run_id, &quot;status&quot;: run[&quot;status&quot;]}      # state from the record, not a guess
+
+@events.post(&quot;/{event_id}/outcome&quot;, status_code=201)        # record what the crew found
+def record_outcome(event_id: str, body: Outcome, request: Request,  # event id, outcome body, app access
+                   tenant: str = Depends(get_tenant)):              # tenant from the token
+    request.app.state.outcomes[(tenant, event_id)] = body.model_dump()  # keep it, unresolved ones too
+    return {&quot;event_id&quot;: event_id, &quot;finding&quot;: body.finding}  # confirm
+
+app = FastAPI(title=&quot;ALF-style API (runnable sketch)&quot;, lifespan=lifespan)  # the application
+for r in (telemetry, forecasts, analyses, events):          # attach every router
+    app.include_router(r)                                   # routes now live on the app
+
+@app.get(&quot;/health&quot;)                                         # liveness: the process is alive
+def health():                                               # no dependencies: always cheap
+    return {&quot;status&quot;: &quot;ok&quot;}                                 # cheap, no dependencies
+
+@app.get(&quot;/ready&quot;)                                          # readiness: safe to send traffic
+def ready(request: Request):                                # reads the app's state
+    return {&quot;ready&quot;: hasattr(request.app.state, &quot;models&quot;)}  # true once the lifespan has run
+</code></pre>
+<p><strong>Concept before the tests.</strong> Each test checks one promise the API makes:</p>
+<ul>
+<li>versions travel with results;</li>
+<li>a utility can't see another utility's sensors;</li>
+<li>bad data gets a 422;</li>
+<li>an unmapped sensor is refused;</li>
+<li>a retry returns the same run;</li>
+<li>outcomes are one of four;</li>
+<li>a bad token gets a 401.</li>
+</ul>
+<p>All seven pass.</p>
+<pre><code class="language-python">from fastapi.testclient import TestClient                   # calls the app without a real server
+from alf_api import app                                     # the service under test
+
+PUB = {&quot;Authorization&quot;: &quot;Bearer token-pub&quot;}                 # a PUB caller
+NL = {&quot;Authorization&quot;: &quot;Bearer token-nl&quot;}                   # a caller from another utility
+BAD = {&quot;Authorization&quot;: &quot;Bearer x&quot;}                         # a token nobody issued
+START = &quot;2026-12-08T09:00:00&quot;                               # a forecast start time
+FC = &quot;/v1/sensors/P01/forecast&quot;                             # the forecast route for sensor P01
+
+def test_forecast_carries_model_version():                  # promise: every result names its model
+    with TestClient(app) as client:                         # &quot;with&quot; runs the lifespan
+        r = client.post(FC, json={&quot;start&quot;: START, &quot;hours&quot;: 1}, headers=PUB)  # one hour ahead
+        assert r.status_code == 200                         # it worked
+        assert r.json()[&quot;model_version&quot;] == &quot;ekfdbn-P01-v7&quot;  # version travels with the result
+        assert len(r.json()[&quot;points&quot;]) == 4                 # 1 hour = 4 points
+
+def test_other_utility_cannot_see_the_sensor():             # promise: tenants are isolated
+    with TestClient(app) as client:                         # start the app
+        r = client.post(FC, json={&quot;start&quot;: START}, headers=NL)  # NL asks for PUB's sensor
+        assert r.status_code == 404                         # tenant comes from the token
+
+def test_bad_inputs_are_refused_with_422():                 # promise: bad data never reaches a model
+    with TestClient(app) as client:                         # start the app
+        bad_window = {&quot;zone_id&quot;: &quot;Z3&quot;, &quot;window_start&quot;: START, &quot;window_hours&quot;: 2}  # 2 h isn't allowed
+        h = {**PUB, &quot;Idempotency-Key&quot;: &quot;a&quot;}                 # caller + retry key
+        assert client.post(&quot;/v1/analyses&quot;, json=bad_window, headers=h).status_code == 422  # refused
+        off_grid = {&quot;sensor_id&quot;: &quot;P01&quot;, &quot;unit&quot;: &quot;m&quot;, &quot;readings&quot;: [   # a batch with one stray timestamp
+            {&quot;timestamp&quot;: &quot;2026-12-08T09:00:00&quot;, &quot;value&quot;: 30.1},   # on the grid
+            {&quot;timestamp&quot;: &quot;2026-12-08T09:15:00&quot;, &quot;value&quot;: 30.0},   # on the grid
+            {&quot;timestamp&quot;: &quot;2026-12-08T09:31:00&quot;, &quot;value&quot;: 29.9},   # 16 minutes later: off the grid
+            {&quot;timestamp&quot;: &quot;2026-12-08T09:45:00&quot;, &quot;value&quot;: 29.8}]}  # on the grid
+        r = client.post(&quot;/v1/zones/Z3/telemetry&quot;, json=off_grid, headers=PUB)  # send it
+        assert r.status_code == 422                         # refused before any model runs
+
+def test_unmapped_sensor_is_refused():                      # promise: unmapped data is not accepted
+    with TestClient(app) as client:                         # start the app
+        rows = [{&quot;timestamp&quot;: f&quot;2026-12-08T09:{m:02d}:00&quot;, &quot;value&quot;: 30.0} for m in (0, 15, 30, 45)]  # valid
+        batch = {&quot;sensor_id&quot;: &quot;P99&quot;, &quot;unit&quot;: &quot;m&quot;, &quot;readings&quot;: rows}  # but P99 isn't mapped
+        r = client.post(&quot;/v1/zones/Z3/telemetry&quot;, json=batch, headers=PUB)  # send it
+        assert r.status_code == 422                         # refused
+        assert r.json()[&quot;detail&quot;] == &quot;sensor not mapped&quot;    # with a reason the caller can act on
+
+def test_retry_returns_the_same_run():                      # promise: retries don't start a second run
+    with TestClient(app) as client:                         # start the app
+        body = {&quot;zone_id&quot;: &quot;Z3&quot;, &quot;window_start&quot;: START, &quot;window_hours&quot;: 3}  # a 3-hour window
+        h = {**PUB, &quot;Idempotency-Key&quot;: &quot;k-1&quot;}               # the same key on both calls
+        first = client.post(&quot;/v1/analyses&quot;, json=body, headers=h).json()[&quot;run_id&quot;]   # first call
+        second = client.post(&quot;/v1/analyses&quot;, json=body, headers=h).json()[&quot;run_id&quot;]  # the retry
+        assert first == second                              # no second expensive run
+        other = client.get(f&quot;/v1/analyses/{first}&quot;, headers=NL)  # another utility asks for our run
+        assert other.status_code == 404                     # ...and can't see it
+
+def test_outcome_must_be_one_of_four():                     # promise: ground truth is well formed
+    with TestClient(app) as client:                         # start the app
+        ok = client.post(&quot;/v1/events/E1/outcome&quot;, json={&quot;finding&quot;: &quot;leak&quot;}, headers=PUB)    # valid
+        bad = client.post(&quot;/v1/events/E1/outcome&quot;, json={&quot;finding&quot;: &quot;maybe&quot;}, headers=PUB)  # not a category
+        assert ok.status_code == 201 and bad.status_code == 422  # accepted, refused
+
+def test_bad_token_and_ready():                             # promise: unknown callers are rejected
+    with TestClient(app) as client:                         # start the app
+        r = client.post(FC, json={&quot;start&quot;: START}, headers=BAD)  # a token we never issued
+        assert r.status_code == 401                         # not authenticated
+        assert client.get(&quot;/ready&quot;).json() == {&quot;ready&quot;: True}  # the lifespan has run
+</code></pre>
+<h2 id='p3-5-the-design-decisions-behind-it'>5. The design decisions behind it</h2>
+<ul>
+<li><strong>Strict at the door, tolerant in the pipeline.</strong> The API refuses a malformed batch outright: off the 15-minute
+  grid, NaN, missing units, unmapped sensor. The caller gets a 422 that names the problem. The batch pipeline behind it
+  is deliberately more forgiving: it fills short gaps and records each repair, because losing a whole run over one
+  bad sensor would be worse.</li>
+<li><strong>Sensors must be mapped before they're accepted.</strong> An unmapped reading can't be compared with the hydraulic model,
+  and a mapping error looks exactly like an anomaly.</li>
+<li><strong>Many small models, loaded with care.</strong> One utility can have hundreds of per-sensor models. Load per zone or per
+  sensor on first use, cache them, report readiness, and limit memory per container.</li>
+<li><strong>Every result carries its versions.</strong> The forecast response includes <code>model_version</code>. In production it would also
+  carry the hydraulic baseline version.</li>
+<li><strong>The tenant comes from the token.</strong> Never from the request body. Asking for another utility's sensor returns 404,
+  the same as a sensor that doesn't exist, so the API doesn't reveal what other tenants have.</li>
+<li><strong>Long work gets a ticket.</strong> Localisation takes minutes (4 with six workers, 16 on one core, in the published
+  Singapore case 📄). The endpoint answers 202 with a run id, and the idempotency key means a client retrying after a
+  timeout gets the same run, not a second expensive one.</li>
+<li><strong>Name results for what they are.</strong> Use <code>candidate_area</code>, <code>hotspot</code> and <code>priority_score</code>, never <code>leak_location</code> or
+  <code>probability</code>. A hotspot is a place to inspect, and an uncalibrated score is not a probability ✅ (manuscript).</li>
+<li><strong>Close the loop.</strong> The outcome endpoint records the crew's finding, including unresolved cases. It's the only
+  ground truth the system will ever get.</li>
+</ul>
+<h2 id='p3-6-deploying-it-on-kubernetes'>6. Deploying it on Kubernetes</h2>
+<p><strong>Container image.</strong> FastAPI's Docker guide gives three rules:</p>
+<ul>
+<li>Copy the requirements file first, so the dependency layer is cached between builds.</li>
+<li>Always use the exec form of <code>CMD</code>, so the app shuts down gracefully and lifespan events run.</li>
+<li>On Kubernetes, run a single Uvicorn process per container and let the cluster handle replication.</li>
+</ul>
+<pre><code class="language-dockerfile">FROM python:3.13-slim                                   # small, pinned base image
+WORKDIR /code                                           # working folder inside the image
+COPY ./requirements.txt /code/requirements.txt          # requirements first: this layer is cached
+RUN pip install --no-cache-dir -r /code/requirements.txt  # install pinned dependencies
+COPY ./app /code/app                                    # application code last: changes most often
+CMD [&quot;fastapi&quot;, &quot;run&quot;, &quot;app/alf_api.py&quot;, &quot;--port&quot;, &quot;80&quot;, &quot;--proxy-headers&quot;]  # exec form; one process
+</code></pre>
+<p><code>--proxy-headers</code> is for running behind a TLS-terminating load balancer, as the FastAPI docs advise.</p>
+<p><strong>Probes.</strong> Kubernetes has three kinds, and each FastAPI endpoint maps to one:</p>
+<ul>
+<li><strong>Startup probe.</strong> Holds off the other probes until the app has started. Use it when loading models takes time.</li>
+<li><strong>Readiness probe.</strong> When it fails, Kubernetes stops sending the pod traffic, without restarting it.</li>
+<li><strong>Liveness probe.</strong> When it fails, Kubernetes restarts the container. Keep it cheap, and use it only for failures a
+  restart would fix.</li>
+</ul>
+<pre><code class="language-yaml">startupProbe:                     # wait for model loading before the other probes start
+  httpGet: {path: /ready, port: 80}   # ready = lifespan finished and models are available
+  periodSeconds: 5                # check every 5 seconds
+  failureThreshold: 60            # allow up to 5 minutes to start
+readinessProbe:                   # take the pod out of the Service while it can't serve
+  httpGet: {path: /ready, port: 80}   # same check as start-up
+  periodSeconds: 10               # keep checking for the pod's whole life
+livenessProbe:                    # restart only if the process itself is stuck
+  httpGet: {path: /health, port: 80}  # cheap; no calls to databases or models
+  periodSeconds: 20               # less often than readiness
+  failureThreshold: 3             # three misses before a restart
+</code></pre>
+<p><strong>Scaling.</strong> API replicas scale on request load. The SAGA workers scale on queue depth (for example with KEDA),
+because waiting work doesn't show up as CPU. Each model-family service scales on its own. Because there's one
+process per container, memory per pod is predictable, which matters when each process holds models in memory.</p>
+<h2 id='p3-7-say-it-in-about-a-minute'>7. Say it in about a minute</h2>
+<blockquote>
+<p>"In ALF the predictions run in scheduled batches, so the API is mostly a front door: it validates data in, starts
+runs, reports their state and serves results with their versions. ✏️ (Our services are built with FastAPI / the
+published design is REST containers, and in FastAPI I'd build it like this.) Pydantic models are the data contracts:
+a batch off the 15-minute grid, with NaNs or without units, gets a 422 before any model runs, and an unmapped sensor
+is refused. Dependencies inject the utility from the token, so one utility can never see another's sensors. The
+lifespan builds the model store once, and plain <code>def</code> endpoints keep CPU-bound inference off the event loop.
+Starting an analysis returns 202 with a run id and an idempotency key, because localisation takes minutes and
+belongs to the SAGA workers. On Kubernetes it runs one Uvicorn process per container, with startup, readiness and
+liveness probes, and tests run through TestClient so the lifespan really executes."</p>
+</blockquote>
+<h2 id='p3-8-likely-follow-ups'>8. Likely follow-ups</h2>
+<ul>
+<li><strong>"Why 202 and polling instead of waiting?"</strong> A connection held open for minutes will be cut by a proxy, and the
+  client can't tell "still working" from "lost". With a run id, the work survives a dropped connection.</li>
+<li><strong>"Why not BackgroundTasks for the analysis?"</strong> It runs inside the same process. If the pod restarts, the work is
+  lost, and you can't spread it across machines. A durable queue with workers can do both.</li>
+<li><strong>"How do you handle hundreds of models?"</strong> Lazy loading per zone, a cache, readiness that reports what's loaded,
+  memory limits per container, and the version in every response.</li>
+<li><strong>"How do you test it?"</strong> <code>TestClient</code> inside a <code>with</code> block so the lifespan runs, dependency overrides to swap in
+  fake stores, one test per promise the API makes, and contract tests between the API and each model container.</li>
+<li><strong>"<code>async def</code> everywhere?"</strong> No. CPU-bound inference in <code>async def</code> blocks the event loop. Use <code>def</code> for CPU work
+  and <code>async def</code> for I/O-bound calls such as HTTP to the model containers.</li>
+</ul>
+<h2 id='p3-sources'>Sources</h2>
+<ul>
+<li>📄 FastAPI documentation: Lifespan events. <a href="https://fastapi.tiangolo.com/advanced/events/">https://fastapi.tiangolo.com/advanced/events/</a></li>
+<li>📄 FastAPI documentation: Concurrency and async / await. <a href="https://fastapi.tiangolo.com/async/">https://fastapi.tiangolo.com/async/</a></li>
+<li>📄 FastAPI documentation: Background tasks. <a href="https://fastapi.tiangolo.com/tutorial/background-tasks/">https://fastapi.tiangolo.com/tutorial/background-tasks/</a></li>
+<li>📄 FastAPI documentation: Testing events. <a href="https://fastapi.tiangolo.com/advanced/testing-events/">https://fastapi.tiangolo.com/advanced/testing-events/</a></li>
+<li>📄 FastAPI documentation: FastAPI in containers (Docker). <a href="https://fastapi.tiangolo.com/deployment/docker/">https://fastapi.tiangolo.com/deployment/docker/</a></li>
+<li>📄 Kubernetes documentation: Liveness, readiness and startup probes.
+  <a href="https://kubernetes.io/docs/concepts/workloads/pods/probes/">https://kubernetes.io/docs/concepts/workloads/pods/probes/</a></li>
+<li>📄 Kalfarisi, R. <em>et al.</em> (2022) <em>Adv. Eng. Softw.</em> 173, 103287; Zhang, A. H. <em>et al.</em> (2025) <em>J. Water Resour. Plann.
+  Manage.</em> 151 (via my manuscript).</li>
+<li>✅ My revised ALF manuscript (5 December 2026, unpublished) and confirmed implementation facts.</li>
+</ul>
+<h1 id='p4-alf-deep-dive-4-mlops-and-fastapi-for-ml-engineering-and-how-they-combine'>ALF deep dive 4: MLOps and FastAPI for ML engineering, and how they combine</h1>
+<p><em>Part 4 of 4. This part is general rather than ALF-specific: what MLOps is made of, what FastAPI brings to machine
+learning, and how the two fit together. The code is tested. ALF examples come in where they make a point concrete.</em></p>
+<h2 id='p4-1-the-big-picture-in-three-lines'>1. The big picture in three lines</h2>
+<p><strong>MLOps</strong> is the discipline of getting models into production and keeping them right there: data, training,
+release, serving, monitoring and retraining, automated and versioned.</p>
+<p><strong>FastAPI</strong> is a Python web framework that is very good at one part of that: putting a model behind a validated,
+documented, testable HTTP interface.</p>
+<p>So yes, they combine naturally. <strong>FastAPI is the serving and interface layer inside an MLOps system.</strong> It's not an
+alternative to MLOps, and MLOps without a good interface layer is incomplete.</p>
+<pre><code class="language-text">data ─► validation ─► features ─► training pipeline ─► evaluation gate ─► model registry (version + alias)
+                                                                               │
+monitoring ◄── logs &amp; metrics ◄── FastAPI service (loads model@alias in lifespan) ◄── CI/CD builds the image
+    │                                       ▲
+    └──── drift / degradation ──► retrain ──┘    (continuous training)
+</code></pre>
+<h2 id='p4-2-what-mlops-is-made-of'>2. What MLOps is made of</h2>
+<h3 id='p4-21-why-it-exists'>2.1 Why it exists</h3>
+<p>Google's MLOps guide, drawing on the "Hidden Technical Debt in Machine Learning Systems" paper, makes the point that
+only a small part of a real ML system is ML code. Around it sit configuration, automation, data collection, data
+verification, testing and debugging, resource management, model analysis, process and metadata management, serving
+infrastructure and monitoring. The same guide frames MLOps as three automated loops:</p>
+<ul>
+<li><strong>CI:</strong> continuous integration;</li>
+<li><strong>CD:</strong> continuous delivery;</li>
+<li><strong>CT:</strong> continuous training.</li>
+</ul>
+<p>The third one, CT, is what makes ML different from ordinary software.</p>
+<p>A memorable framing comes from Google's "ML Test Score" paper, which lists 28 specific tests and monitoring needs for
+production ML. Treat training like compiling: the "source" is both the code and the training data. So data needs
+tests like code does, and a trained model needs release practices like a binary does.</p>
+<h3 id='p4-22-the-components-stage-by-stage'>2.2 The components, stage by stage</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>What it does, in plain words</th>
+<th>Common tools</th>
+<th>In ALF</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data versioning</td>
+<td>Lets you say exactly which data trained a model</td>
+<td>DVC, lakeFS, Delta tables, dated snapshots</td>
+<td>Recorded training windows ✏️</td>
+</tr>
+<tr>
+<td>Data validation</td>
+<td>Checks schema, ranges, freshness and drift before use</td>
+<td>Great Expectations, Pandera, Pydantic</td>
+<td>Sensor mapping and cleaning rules 📄</td>
+</tr>
+<tr>
+<td>Feature pipeline</td>
+<td>The same feature code in training and serving</td>
+<td>Feature stores (Feast), shared modules</td>
+<td>Lags, scaling, Fourier terms 📄</td>
+</tr>
+<tr>
+<td>Experiment tracking</td>
+<td>Records parameters, metrics and artefacts of every run</td>
+<td>MLflow Tracking, Weights &amp; Biases</td>
+<td>✏️</td>
+</tr>
+<tr>
+<td>Pipeline orchestration</td>
+<td>Runs the steps in order, retries, schedules</td>
+<td>Kubeflow Pipelines, Airflow, Argo, Prefect</td>
+<td>SAGA orchestrator and workers ✅</td>
+</tr>
+<tr>
+<td>Model registry</td>
+<td>Versions models and marks the one in production</td>
+<td>MLflow Model Registry, Azure ML registry</td>
+<td>Per-event versions (future work) ✅</td>
+</tr>
+<tr>
+<td>Packaging</td>
+<td>A reproducible, runnable unit</td>
+<td>Docker images, MLflow model format</td>
+<td>Containers per model family 📄</td>
+</tr>
+<tr>
+<td>Serving</td>
+<td>Makes predictions available: batch, online or streaming</td>
+<td>FastAPI, Ray Serve, KServe, MLServer, BentoML</td>
+<td>Scheduled batch runs ✅, REST model services 📄</td>
+</tr>
+<tr>
+<td>Platform</td>
+<td>Runs containers reliably and scales them</td>
+<td>Kubernetes (AKS, EKS, GKE), KEDA</td>
+<td>Kubernetes on Azure ✅</td>
+</tr>
+<tr>
+<td>Monitoring</td>
+<td>Watches service health, data, model quality and outcomes</td>
+<td>Prometheus, Grafana, Evidently</td>
+<td>Daily MAE / MAPE per zone 📄</td>
+</tr>
+<tr>
+<td>Feedback</td>
+<td>Brings real outcomes back for evaluation and retraining</td>
+<td>Labelling tools, outcome APIs</td>
+<td>Four field outcomes ✅</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id='p4-23-maturity-how-automated-is-automated'>2.3 Maturity: how automated is automated?</h3>
+<p><strong>Google's three levels:</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Name</th>
+<th>What it looks like</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Manual process</td>
+<td>Notebooks, a hand-built model, handed over to engineers</td>
+</tr>
+<tr>
+<td>1</td>
+<td>ML pipeline automation</td>
+<td>The training pipeline itself is automated, giving continuous training on new data</td>
+</tr>
+<tr>
+<td>2</td>
+<td>CI/CD pipeline automation</td>
+<td>New pipeline code is built, tested and deployed automatically too</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Microsoft's five levels</strong>, from Azure's MLOps maturity model:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Name</th>
+<th>The step up</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>No MLOps</td>
+<td>Manual data gathering and releases; experiments not tracked</td>
+</tr>
+<tr>
+<td>1</td>
+<td>DevOps but no MLOps</td>
+<td>Application releases automated, model releases still manual</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Automated training</td>
+<td>Managed compute, tracked experiments, versioned training code and models</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Automated model deployment</td>
+<td>CI/CD manages model releases; each release has unit and integration tests</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Full MLOps automated operations</td>
+<td>Production metrics automatically trigger retraining</td>
+</tr>
+</tbody>
+</table></div>
+<p>The interview point: higher isn't automatically better. Level 4 needs trustworthy, timely labels. ALF's field labels
+arrive late and are biased towards easy leaks, which is a good reason to keep a human in the retraining loop.</p>
+<h3 id='p4-24-testing-ml-systems'>2.4 Testing ML systems</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Test type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data tests</td>
+<td>Schema and units; ranges; no future information in features; training and serving features match</td>
+</tr>
+<tr>
+<td>Model tests</td>
+<td>Beats a simple baseline on a later period; no regression on a fixed replay set; per-segment errors</td>
+</tr>
+<tr>
+<td>Infrastructure tests</td>
+<td>The model loads in the serving image; the API contract holds; the pipeline is reproducible from a seed</td>
+</tr>
+<tr>
+<td>Monitoring tests</td>
+<td>Alerts fire on injected drift; dashboards show stale data</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id='p4-25-serving-patterns'>2.5 Serving patterns</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>When</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Batch</strong></td>
+<td>Predictions can be computed ahead, on a schedule</td>
+<td>ALF's runs every 1–3 hours; nightly scoring</td>
+</tr>
+<tr>
+<td><strong>Online (real-time)</strong></td>
+<td>A user or system waits for each answer</td>
+<td>A surrogate model answering a designer's query</td>
+</tr>
+<tr>
+<td><strong>Streaming</strong></td>
+<td>Each event must be scored as it arrives</td>
+<td>Fraud scoring on a payment stream</td>
+</tr>
+<tr>
+<td><strong>Edge / embedded</strong></td>
+<td>Inference on the device</td>
+<td>A model running inside a sensor gateway</td>
+</tr>
+</tbody>
+</table></div>
+<p>Azure Machine Learning makes the same split. Online endpoints are for real-time inference. Batch endpoints are for
+long-running batch inference, where each call creates a batch job. Models logged with MLflow can be deployed with no
+scoring script.</p>
+<h3 id='p4-26-monitoring-and-drift'>2.6 Monitoring and drift</h3>
+<ul>
+<li><strong>Data drift:</strong> the inputs change, for example a new pump schedule. Tools like Evidently compare a reference dataset
+  with current production data.</li>
+<li><strong>Concept drift:</strong> the relationship changes. The same inputs now lead to different outcomes.</li>
+<li><strong>Label delay:</strong> you often can't measure accuracy until long after the prediction. In ALF, a field outcome can take
+  weeks, so forecast error is the fast signal and field outcomes the slow one.</li>
+<li><strong>Service health:</strong> latency, error rates and saturation, usually exported to Prometheus and watched in Grafana.</li>
+</ul>
+<h2 id='p4-3-fastapi-for-ml-engineering'>3. FastAPI for ML engineering</h2>
+<h3 id='p4-31-why-ml-teams-pick-it'>3.1 Why ML teams pick it</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Strength</th>
+<th>Why it matters for models</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pydantic validation</td>
+<td>Bad inputs are refused with a clear 422 before they reach the model</td>
+</tr>
+<tr>
+<td>Automatic OpenAPI docs</td>
+<td>The interface is documented from the code, so it can't drift away from it</td>
+</tr>
+<tr>
+<td><code>def</code> / <code>async def</code></td>
+<td>CPU-bound inference runs in a thread pool; I/O-bound calls don't block the server</td>
+</tr>
+<tr>
+<td>Lifespan</td>
+<td>Models load once, before traffic arrives</td>
+</tr>
+<tr>
+<td>Dependency injection</td>
+<td>Auth, model stores and settings are injected, and easy to swap in tests</td>
+</tr>
+<tr>
+<td><code>TestClient</code></td>
+<td>Fast, realistic tests without starting a server</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id='p4-32-the-usual-mistakes'>3.2 The usual mistakes</h3>
+<ul>
+<li><strong>Loading the model per request.</strong> Slow, and wasteful of memory. Load it in the lifespan.</li>
+<li><strong>CPU-heavy work in <code>async def</code>.</strong> It blocks the event loop for every other request.</li>
+<li><strong>Many Uvicorn workers, each holding a copy of a large model.</strong> Memory multiplies. On Kubernetes, run one process
+  per container and scale with replicas.</li>
+<li><strong>No version in the response.</strong> You can't trace a bad prediction back to a model.</li>
+<li><strong>Long jobs in a request.</strong> Use 202, a job id and a queue, not a five-minute HTTP call.</li>
+<li><strong><code>BackgroundTasks</code> for heavy work.</strong> It runs in the same process; heavy jobs belong in a real queue.</li>
+</ul>
+<h2 id='p4-4-combining-them-three-ways-to-put-fastapi-inside-mlops'>4. Combining them: three ways to put FastAPI inside MLOps</h2>
+<h3 id='p4-41-your-own-fastapi-service-loading-from-the-registry-the-most-common'>4.1 Your own FastAPI service, loading from the registry (the most common)</h3>
+<p>The training pipeline (CT) registers a new model version and moves an alias such as <code>champion</code> only if the new
+version beats the current one. The FastAPI service resolves the alias <strong>once at start-up</strong>, pins that version, and
+reports it with every prediction. Releasing a model then means moving the alias and restarting pods. Rolling back
+means moving it back.</p>
+<p><strong>Concept before the code, step 1: the training job.</strong> Train, evaluate on a later slice, log everything to MLflow,
+register the version, and promote it only if it beats the champion.</p>
+<pre><code class="language-python">import mlflow                                               # experiment tracking and model registry
+from mlflow import MlflowClient                             # registry operations (aliases)
+import numpy as np                                          # arrays
+from sklearn.ensemble import RandomForestRegressor          # the candidate model
+from sklearn.metrics import mean_absolute_error             # the metric that decides promotion
+
+NAME = &quot;flow-F02&quot;                                           # one registered model per sensor
+rng = np.random.default_rng(0)                              # fixed seed
+X = rng.uniform(0, 1, (2000, 6))                            # stand-in features (lags + Fourier terms)
+y = 400 + 80 * np.sin(2 * np.pi * X[:, 0]) + rng.normal(0, 5, 2000)  # stand-in flow target
+X_tr, X_te, y_tr, y_te = X[:1500], X[1500:], y[:1500], y[1500:]  # earlier rows train, later rows test
+
+mlflow.set_experiment(&quot;alf-forecasting&quot;)                    # group runs by project
+with mlflow.start_run(run_name=&quot;rf-F02&quot;) as run:            # one tracked training run
+    model = RandomForestRegressor(n_estimators=100, random_state=0).fit(X_tr, y_tr)  # train
+    mae = mean_absolute_error(y_te, model.predict(X_te))    # evaluate on the later period
+    mlflow.log_params({&quot;n_estimators&quot;: 100, &quot;train_rows&quot;: 1500})  # what we trained with
+    mlflow.log_metric(&quot;mae&quot;, mae)                           # how well it did
+    info = mlflow.sklearn.log_model(model, name=&quot;model&quot;, registered_model_name=NAME,  # save + register
+                                    input_example=X_te[:2],  # records the input signature
+                                    skops_trusted_types=[&quot;sklearn.tree._tree.Tree&quot;])  # our own file: trusted
+
+client = MlflowClient()                                     # talk to the registry
+new_version = info.registered_model_version                 # the version just created
+try:                                                        # is there a champion already?
+    champ = client.get_model_version_by_alias(NAME, &quot;champion&quot;)  # current production version
+    champ_mae = client.get_run(champ.run_id).data.metrics[&quot;mae&quot;]  # its recorded error
+except mlflow.exceptions.MlflowException:                   # no champion yet
+    champ_mae = float(&quot;inf&quot;)                                # anything beats nothing
+if mae &lt; champ_mae:                                         # promotion gate: must beat the champion
+    client.set_registered_model_alias(NAME, &quot;champion&quot;, new_version)  # move the alias = release
+champ_now = client.get_model_version_by_alias(NAME, &quot;champion&quot;).version  # who serves now
+print(f&quot;version {new_version}: MAE {mae:.2f}; champion is now v{champ_now}&quot;)  # summary
+</code></pre>
+<p>When I ran it twice, version 1 became <code>champion</code> (MAE 4.38). Version 2 had the same error, so it <strong>wasn't</strong> promoted:
+the gate requires the new version to be strictly better.</p>
+<p>One real-world lesson from running it: MLflow 3 saves scikit-learn models with skops and refuses to load types you
+haven't declared as trusted. The forest's tree structure had to be listed explicitly. Model files are code, and the
+registry treats them that way.</p>
+<p><strong>Concept before the code, step 2: the service.</strong> Resolve the alias to a concrete version in the lifespan, load
+exactly that version, and put the version in every response and in the readiness check.</p>
+<pre><code class="language-python">from contextlib import asynccontextmanager                  # start-up / shut-down hook
+import mlflow                                               # to load the model from the registry
+from mlflow import MlflowClient                             # to resolve the alias to a version
+import numpy as np                                          # arrays for the model input
+from fastapi import FastAPI, HTTPException                  # the web framework
+from pydantic import BaseModel, Field                       # the data contract
+
+NAME, ALIAS = &quot;flow-F02&quot;, &quot;champion&quot;                        # which model, which alias
+
+class Features(BaseModel):                                  # one row of model inputs
+    values: list[float] = Field(min_length=6, max_length=6)  # exactly 6 features, as trained
+
+@asynccontextmanager                                        # makes the function a context manager
+async def lifespan(app: FastAPI):                           # load once, before any request
+    mv = MlflowClient().get_model_version_by_alias(NAME, ALIAS)  # alias -&gt; concrete version
+    app.state.version = mv.version                          # pin the version for this process
+    app.state.model = mlflow.pyfunc.load_model(f&quot;models:/{NAME}/{mv.version}&quot;)  # load that exact version
+    yield                                                   # serve requests
+    app.state.model = None                                  # release at shut-down
+
+app = FastAPI(title=&quot;Forecast service backed by the MLflow registry&quot;, lifespan=lifespan)  # app + lifespan
+
+@app.post(&quot;/v1/predict&quot;)                                    # plain def: CPU work goes to the thread pool
+def predict(body: Features):                                # body validated before this runs
+    if app.state.model is None:                             # not loaded (shouldn't happen after start-up)
+        raise HTTPException(status_code=503, detail=&quot;model not loaded&quot;)  # not ready
+    y = app.state.model.predict(np.array([body.values]))    # run the model
+    return {&quot;expected_flow&quot;: float(y[0]), &quot;model&quot;: NAME, &quot;version&quot;: app.state.version}  # version included
+
+@app.get(&quot;/ready&quot;)                                          # for the Kubernetes readiness probe
+def ready():                                                # no inputs needed
+    return {&quot;ready&quot;: app.state.model is not None, &quot;version&quot;: app.state.version}  # flag + version
+</code></pre>
+<p>When tested, the service loaded version 1, answered with <code>"version": 1</code> in the response, and refused an input with
+the wrong number of features with a 422.</p>
+<h3 id='p4-42-let-mlflow-build-the-fastapi-server-for-you'>4.2 Let MLflow build the FastAPI server for you</h3>
+<p><code>mlflow models serve -m models:/flow-F02@champion</code> starts a ready-made server. In MLflow 3 it's a FastAPI server with
+standard endpoints, while older versions used Flask. MLflow's own docs say it simply runs it with Uvicorn and doesn't
+support horizontal scaling out of the box. For high-scale production they point to MLServer on Kubernetes. It's great
+for a quick check, not a replacement for a designed service.</p>
+<h3 id='p4-43-scale-a-fastapi-app-with-ray-serve'>4.3 Scale a FastAPI app with Ray Serve</h3>
+<p>Ray Serve's <code>@serve.ingress</code> decorator wraps a FastAPI app inside a Ray Serve deployment. Its docs say existing
+middleware and automatic OpenAPI docs keep working, and Ray Serve adds replica autoscaling and model composition.
+It's useful when one request fans out to several models.</p>
+<h3 id='p4-44-which-one-when'>4.4 Which one, when</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>My choice</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A product API with business rules, auth, tenancy, several endpoints</td>
+<td>Own FastAPI service + registry (4.1)</td>
+</tr>
+<tr>
+<td>A quick check that a registered model serves correctly</td>
+<td><code>mlflow models serve</code> (4.2)</td>
+</tr>
+<tr>
+<td>Heavy GPU models, request fan-out, autoscaling replicas</td>
+<td>Ray Serve with FastAPI ingress (4.3), or KServe</td>
+</tr>
+<tr>
+<td>Long-running jobs (a CFD batch, a localisation run)</td>
+<td>FastAPI front door with 202 + a job queue and workers</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id='p4-5-a-combined-checklist-i-can-recite'>5. A combined checklist I can recite</h2>
+<ol>
+<li><strong>Contracts:</strong> Pydantic models for every input and output; units stated; ranges and grids checked.</li>
+<li><strong>Reproducibility:</strong> pinned dependencies, seeds, recorded data window, the same feature code in training and
+   serving.</li>
+<li><strong>Registry:</strong> every model versioned; production marked by an alias; promotion only through a gate.</li>
+<li><strong>Serving:</strong> model loaded in the lifespan; version in every response; <code>def</code> for CPU work; 202 for long jobs.</li>
+<li><strong>Packaging:</strong> one immutable image per release, promoted from DEV to QA to PRODUCTION; config via settings.</li>
+<li><strong>Platform:</strong> one process per container; startup, readiness and liveness probes; scale on the right signal.</li>
+<li><strong>Testing:</strong> data tests, model tests against a baseline and a replay set, API tests with <code>TestClient</code>.</li>
+<li><strong>Monitoring:</strong> service health, data drift, model quality, outcomes, each with an owner and an alert.</li>
+<li><strong>Feedback:</strong> outcomes recorded, including unresolved ones; retraining reviewed before promotion.</li>
+<li><strong>Safety:</strong> tenant from identity; secrets from a store; model files treated as code.</li>
+</ol>
+<h2 id='p4-6-how-this-maps-to-physicsx'>6. How this maps to PhysicsX</h2>
+<p>PhysicsX's public job adverts give a useful picture of the stack:</p>
+<ul>
+<li>One machine-learning role lists Python, PyTorch, Pandas, FastAPI, SciPy and Kubeflow.</li>
+<li>A forward-deployed engineering role describes building REST APIs with FastAPI and Python microservices to serve
+  Large Physics Models, deployed with Helm, Kubernetes, Terraform and AWS or Azure.</li>
+</ul>
+<p>So the same pattern applies, with a different serving style:</p>
+<blockquote>
+<p>"A wing surrogate that engineers query directly is an <strong>online</strong> endpoint, unlike ALF's batch runs. But the
+habits carry over. I'd validate the mesh at the door: format, cell types, units, coordinate ranges. I'd load the
+model once in the lifespan from the registry by alias, and return the prediction with the model version and an
+out-of-range flag when the geometry is outside the training envelope. Anything slow, like a batch of designs or a
+confirming CFD run, gets a job id and a queue. Kubeflow or a similar pipeline retrains and evaluates the surrogate,
+the registry promotes it only if it beats the current one on held-out designs, and monitoring watches the input
+geometry for drift away from the training set."</p>
+</blockquote>
+<h2 id='p4-7-quick-fire-questions'>7. Quick-fire questions</h2>
+<ul>
+<li><strong>"What's the difference between MLOps and DevOps?"</strong> DevOps versions and tests code. MLOps also versions and tests
+  data and models, and adds continuous training, because a model can degrade while its code stays the same.</li>
+<li><strong>"What is continuous training?"</strong> An automated pipeline that retrains and evaluates models on new data, gated
+  before release.</li>
+<li><strong>"Champion/challenger?"</strong> The champion serves production. A challenger runs alongside (in shadow or on a slice of
+  traffic) and replaces it only if it wins on the agreed metric.</li>
+<li><strong>"How do you roll back a model?"</strong> Move the registry alias back to the previous version and restart or redeploy.
+  The image doesn't change.</li>
+<li><strong>"Batch or online?"</strong> Batch if predictions can be computed ahead and latency doesn't matter. Online if someone is
+  waiting.</li>
+<li><strong>"Where does FastAPI fit in MLOps?"</strong> It's the serving and interface layer: validated inputs, a versioned model,
+  documented endpoints, health checks for the platform.</li>
+<li><strong>"Why one Uvicorn process per container on Kubernetes?"</strong> The cluster already handles replication, and one process
+  gives predictable memory per pod, which matters for models.</li>
+<li><strong>"How do you detect drift?"</strong> Compare current inputs with a reference window, per feature, on a schedule. Act on
+  persistent drift that comes with degraded quality, not on every statistical blip.</li>
+<li><strong>"What would you put in a model's release gate?"</strong> Beat the baseline and the current champion on a later period,
+  no regression on a replay set, a passing contract test, and the version recorded.</li>
+<li><strong>"How do MLflow aliases help?"</strong> Code refers to <code>models:/name@champion</code>, so promoting or rolling back a model is a
+  registry change, not a code change.</li>
+</ul>
+<h2 id='p4-sources'>Sources</h2>
+<ul>
+<li>📄 Google Cloud Architecture Center: MLOps: continuous delivery and automation pipelines in machine learning.
+  <a href="https://docs.cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning">https://docs.cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning</a></li>
+<li>📄 Microsoft Azure Architecture Center: Machine learning operations maturity model.
+  <a href="https://learn.microsoft.com/azure/architecture/ai-ml/guide/mlops-maturity-model">https://learn.microsoft.com/azure/architecture/ai-ml/guide/mlops-maturity-model</a></li>
+<li>📄 Breck, E. <em>et al.</em> (2017) The ML Test Score: a rubric for ML production readiness and technical debt reduction.
+  <a href="https://research.google/pubs/pub46555/">https://research.google/pubs/pub46555/</a></li>
+<li>📄 MLflow documentation: Model Registry (aliases). <a href="https://mlflow.org/docs/latest/ml/model-registry">https://mlflow.org/docs/latest/ml/model-registry</a></li>
+<li>📄 MLflow documentation: Model serving <a href="https://mlflow.org/docs/latest/genai/serving/">https://mlflow.org/docs/latest/genai/serving/</a>; local inference server
+  <a href="https://mlflow.org/docs/3.3.2/ml/deployment/deploy-model-locally">https://mlflow.org/docs/3.3.2/ml/deployment/deploy-model-locally</a></li>
+<li>📄 Ray Serve documentation: Set up FastAPI and HTTP. <a href="https://docs.ray.io/en/latest/serve/http-guide.html">https://docs.ray.io/en/latest/serve/http-guide.html</a></li>
+<li>📄 Azure Machine Learning: Endpoints for inference. <a href="https://learn.microsoft.com/azure/machine-learning/concept-endpoints">https://learn.microsoft.com/azure/machine-learning/concept-endpoints</a></li>
+<li>📄 Evidently <a href="https://github.com/evidentlyai/evidently">https://github.com/evidentlyai/evidently</a>; FastAPI documentation <a href="https://fastapi.tiangolo.com/">https://fastapi.tiangolo.com/</a></li>
+<li>📄 PhysicsX job adverts: <a href="https://job-boards.greenhouse.io/physicsx/jobs/4678291101">https://job-boards.greenhouse.io/physicsx/jobs/4678291101</a> and
+  <a href="https://simplify.jobs/p/124e2abb-68e6-427c-a182-372241113238/Forward-Deployed-Software-Engineer">https://simplify.jobs/p/124e2abb-68e6-427c-a182-372241113238/Forward-Deployed-Software-Engineer</a></li>
+</ul></main></div><script>
+const links = Array.from(document.querySelectorAll('aside a'));
+const box = document.getElementById('filter');
+box.addEventListener('input', () => {
+  const t = box.value.trim().toLowerCase();
+  links.forEach(a => { a.style.display = (!t || a.textContent.toLowerCase().includes(t)) ? '' : 'none'; });
+});
+document.getElementById('menu').addEventListener('click', () => {
+  document.querySelector('aside').classList.toggle('open');
+});
+links.forEach(a => a.addEventListener('click', () => document.querySelector('aside').classList.remove('open')));
+</script><a href="/" style="position:fixed;right:12px;bottom:12px;z-index:9;padding:6px 12px;border-radius:999px;background:#1f6fd0;color:#fff;font:14px system-ui,sans-serif;text-decoration:none;box-shadow:0 1px 4px rgba(0,0,0,.3)">Home</a></body></html>
