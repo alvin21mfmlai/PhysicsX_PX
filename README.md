@@ -21,3 +21,5 @@ Plain HTML pages, no build step. `vercel.json` tells Vercel to serve the files a
 - `wing-exercises.html` now also holds notebooks 09–14 (from `PhysicsX_Drills_AddOn.zip`): drill sets A–E with 69
   worked answers, each opening with the 🎯 Answer line, and Set F for the later rounds. New diagrams in `img/wing/`
   (`j_*.png`, `e14_gp_demo.png`). Rebuilt with the same `_tools/build_portal_pages.py`.
+- Later on 7 December: each drill fold now shows its 💡 concept note, and the worked code carries a comment on every line
+  (long lines wrap so the comments stay visible).

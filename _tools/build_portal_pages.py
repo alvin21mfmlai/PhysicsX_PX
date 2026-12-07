@@ -36,6 +36,8 @@ pre.out { background:transparent; border:1px dashed var(--line); color:var(--mut
 details.drill > summary { font-weight:600; }
 .drill-group { margin-top:18px; }
 .note { color:var(--muted); font-size:0.9rem; }
+.say.concept { border-left-color:#BA7517; }
+details pre, details pre code { white-space:pre-wrap; overflow-wrap:anywhere; }
 """
 
 
@@ -379,25 +381,36 @@ def notebook_section(path, number):
     return title, summary, parts, prefix
 
 
-DRILL_KEY = re.compile(r"^\*\*([A-E]\d+[a-c]?)(?: ·|\.)")
-
-
 def drill_questions(nb, start, stop):
-    """Part B questions: paragraph starting **A01 · ...** or **C1a.** -> {key: paragraph}."""
+    """Part B drill cells: '### <title>' heading, a 💡 concept, then the **question** paragraph.
+    Returns {title: (concept_md, question_md)}."""
     found = {}
     for c in nb.cells[start:stop]:
         if c.cell_type != "markdown":
             continue
-        for para in re.split(r"\n\s*\n", c.source):
-            para = para.strip()
-            m = DRILL_KEY.match(para)
-            if m:
-                key = m.group(1)
-                found[key] = para
-                short = re.match(r"^([A-E]\d)[a-c]$", key)
-                if short and short.group(1) not in found:
-                    found[short.group(1)] = para
+        lines = c.source.strip().split("\n")
+        m = re.match(r"^###\s+(.*)", lines[0]) if lines else None
+        if not m:
+            continue
+        body = "\n".join(lines[1:]).strip()
+        paras = re.split(r"\n\s*\n", body)
+        q_at = max((i for i, para in enumerate(paras) if para.strip().startswith("**")), default=None)
+        if q_at is None:
+            continue
+        concept = "\n\n".join(paras[:q_at]).strip()
+        question = "\n\n".join(paras[q_at:]).strip()
+        found[m.group(1).strip()] = (concept, question)
     return found
+
+
+def match_drill(title, found):
+    """The Part B entry whose title starts the Part C title (longest match wins)."""
+    best = None
+    for key in found:
+        if title == key or title.startswith(key + " ") or title.startswith(key + " ·"):
+            if best is None or len(key) > len(best):
+                best = key
+    return found.get(best) if best else None
 
 
 def short_output(cell, max_lines=14):
@@ -444,9 +457,7 @@ def drill_section(path, number):
                 buffer = []
                 close()
                 head = m.group(2).strip()
-                key = re.match(r"^([A-E]\d+[a-c]?|C\d|Q\d)\b", head)
-                current = {"kind": "item", "title": head, "blocks": [],
-                           "question": questions.get(key.group(1)) if key and number != "13" else None}
+                current = {"kind": "item", "title": head, "blocks": [], "qa": match_drill(head, questions)}
             else:
                 buffer.append(line)
         text = "\n".join(buffer).strip()
@@ -459,7 +470,7 @@ def drill_section(path, number):
     for e in entries:
         if not e["blocks"]:
             e["kind"] = "group"
-    drill_title = re.compile(r"^([A-E]\d+[a-c]?|C\d|Q\d)\b")
+    drill_title = re.compile(r"^([A-E]\d+[a-c]?|C\d|Q\d|Round \d · Q\d)\b")
     tail_parts = []
     kept = []
     for e in entries:
@@ -543,16 +554,19 @@ def render_section(title, summary, parts, prefix, toc):
             _, label, entries = p
             hid = slug(label, prefix)
             toc.append(("h2", hid, label))
-            items = ("<p class='note'>Each drill: the question, then the 🎯 Answer line, ⚡ Say this, the worked cell and "
-                     "its output. Open one only after your own timed attempt.</p>")
+            items = ("<p class='note'>Each drill: the 💡 concept, the question, then the 🎯 Answer line, ⚡ Say this, the "
+                     "worked cell (a comment on every line) and its output. Open one only after your own timed attempt.</p>")
             for e in entries:
                 head = md_to_html(e["title"])[3:-4]
                 if e["kind"] == "group":
                     items += f"<h3 class='drill-group'>{head}</h3>"
                     continue
                 inner = ""
-                if e.get("question"):
-                    inner += "<div class='say'><div class='from'>The question</div>" + md_to_html(e["question"]) + "</div>"
+                if e.get("qa"):
+                    concept, question = e["qa"]
+                    if concept:
+                        inner += "<div class='say concept'><div class='from'>The concept</div>" + wrap_tables(md_to_html(concept)) + "</div>"
+                    inner += "<div class='say'><div class='from'>The question</div>" + md_to_html(question) + "</div>"
                 for b in e["blocks"]:
                     if b[0] == "md":
                         inner += wrap_tables(md_to_html(b[1]))
